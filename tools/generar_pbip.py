@@ -362,7 +362,7 @@ RELATIONSHIPS = [
     ("PreciosDiarios", "id_producto", "Productos", "id_producto", True),
     ("PreciosDiarios", "fecha", "Calendario", "Fecha", True),
     ("Cambios", "id_producto", "Productos", "id_producto", True),
-    ("Cambios", "fecha", "Calendario", "Fecha", True),
+    ("Cambios", "Fecha del cambio", "Calendario", "Fecha", True),
     ("Catalogo", "id_producto", "Productos", "id_producto", True),
     ("Catalogo", "fecha_alta", "Calendario", "Fecha", True),
     ("Catalogo", "fecha_baja", "Calendario", "Fecha", False),

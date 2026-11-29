@@ -10,8 +10,8 @@ relationship bd50ec7d-02c8-59c6-8bf3-3a845ab0cb98
 	fromColumn: Cambios.id_producto
 	toColumn: Productos.id_producto
 
-relationship b07ec0e6-cdd1-5130-9350-9772503a4a02
-	fromColumn: Cambios.fecha
+relationship 63b5623c-94b1-5c7f-8faa-a5998c3174c0
+	fromColumn: Cambios.'Fecha del cambio'
 	toColumn: Calendario.Fecha
 
 relationship c0f02170-a7ad-5780-8a88-29b006bd0fd3
