@@ -297,6 +297,7 @@ MEASURES = [
     ("Fecha base", "CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ) )", DATE, "Técnicas"),
     ("Fecha final", "MAX ( PreciosDiarios[fecha] )", DATE, "Técnicas"),
     ("Precio", "AVERAGE ( PreciosDiarios[precio] )", EUR, "Productos"),
+    ("Precio del producto elegido", "IF ( HASONEVALUE ( Productos[Producto] ), [Precio] )", EUR, "Productos"),
     ("Producto seleccionado", 'SELECTEDVALUE ( Productos[Producto], "Varios productos" )', None, "Productos"),
     ("Formato seleccionado", 'SELECTEDVALUE ( Productos[Formato] )', None, "Productos"),
     ("Nivel de precios", index_measure("precio_comparable"), "0.0", "Precios"),
@@ -741,13 +742,16 @@ def build_pages() -> list[Page]:
     }, title="Detalle por subcategoría")
 
     p = page("productos", "Rankings", "Lo que más sube y lo que más baja",
-             "Pasa el ratón por un producto para ver cómo ha cambiado su precio.")
-    p.add("tableEx", X0, Y0, CW, CH, {"Values": [
+             "Haz clic en un producto para ver abajo cómo ha cambiado su precio.")
+    p.add("tableEx", X0, Y0, CW, 330, {"Values": [
         col("Productos", "Imagen"), col("Productos", "Producto"), col("Productos", "Marca"),
         col("Productos", "Formato"), mea("Precio al inicio"), mea("Precio ahora"),
         mea("Variación del precio")]},
         sort=(mea("Variación del precio"), "Descending"),
         objects=table_objects(40, ANCHO_PRODUCTO_RANKINGS), tooltip_page=TOOLTIP_PAGE)
+    p.add("lineChart", X0, Y0 + 346, CW, CH - 346, {"Category": [fecha],
+          "Y": [mea("Precio del producto elegido")]},
+          title="Evolución del precio del producto elegido (haz clic en la tabla)")
 
     p = page("evolucion", "Evolución por producto", "Busca un producto",
              "Elige categoría, subcategoría o escribe el nombre del producto.", slicers=("fecha",))
@@ -984,7 +988,7 @@ def write_report(base: Path) -> None:
             page_json.update({"displayOption": "ActualSize", "type": "Tooltip",
                               "visibility": "HiddenInViewMode",
                               "pageBinding": {"name": tag("binding", p.key), "type": "Tooltip",
-                                              "referenceScope": "Default"}})
+                                              "parameters": []}})
         write_json(folder / "page.json", page_json)
         for v in p.visuals:
             write_json(folder / "visuals" / v["name"] / "visual.json", v)

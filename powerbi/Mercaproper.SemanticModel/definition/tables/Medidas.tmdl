@@ -19,6 +19,12 @@ table Medidas
 		displayFolder: Productos
 		lineageTag: 7e88e661-ff7a-5fa3-8024-57160f739ae7
 
+	measure 'Precio del producto elegido' =
+			IF ( HASONEVALUE ( Productos[Producto] ), [Precio] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Productos
+		lineageTag: 95aec37e-0573-5515-ae49-2061b20c2e57
+
 	measure 'Producto seleccionado' =
 			SELECTEDVALUE ( Productos[Producto], "Varios productos" )
 		displayFolder: Productos

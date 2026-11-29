@@ -3,7 +3,7 @@
   "name": "productosv12",
   "position": {
     "x": 12,
-    "y": 384,
+    "y": 340,
     "z": 112,
     "width": 176,
     "height": 38,
@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Marca propia'"
+                  "Value": "'Cuándo cambian'"
                 }
               }
             },
@@ -293,7 +293,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'marcas'"
+                  "Value": "'patrones'"
                 }
               }
             }

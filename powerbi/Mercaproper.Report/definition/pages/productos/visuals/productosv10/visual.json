@@ -3,7 +3,7 @@
   "name": "productosv10",
   "position": {
     "x": 12,
-    "y": 296,
+    "y": 252,
     "z": 110,
     "width": 176,
     "height": 38,
@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cesta de la compra'"
+                  "Value": "'Evolución por producto'"
                 }
               }
             },
@@ -293,7 +293,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'cesta'"
+                  "Value": "'evolucion'"
                 }
               }
             }

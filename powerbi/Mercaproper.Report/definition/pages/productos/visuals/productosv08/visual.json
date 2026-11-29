@@ -3,7 +3,7 @@
   "name": "productosv08",
   "position": {
     "x": 12,
-    "y": 208,
+    "y": 164,
     "z": 108,
     "width": 176,
     "height": 38,
@@ -71,7 +71,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#108261'"
+                      "Value": "'#0A5848'"
                     }
                   }
                 }
@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rankings'"
+                  "Value": "'Categorías'"
                 }
               }
             },
@@ -141,7 +141,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E5EFE9'"
                     }
                   }
                 }
@@ -164,7 +164,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -293,7 +293,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'productos'"
+                  "Value": "'categorias'"
                 }
               }
             }

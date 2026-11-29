@@ -3,7 +3,7 @@
   "name": "productosv13",
   "position": {
     "x": 12,
-    "y": 428,
+    "y": 384,
     "z": 113,
     "width": 176,
     "height": 38,
@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reduflación y rebajas'"
+                  "Value": "'Marca propia'"
                 }
               }
             },
@@ -293,7 +293,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'reduflacion'"
+                  "Value": "'marcas'"
                 }
               }
             }

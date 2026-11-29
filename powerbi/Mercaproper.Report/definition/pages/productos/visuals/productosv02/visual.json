@@ -45,7 +45,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pasa el ratón por un producto para ver cómo ha cambiado su precio.",
+                    "value": "Haz clic en un producto para ver abajo cómo ha cambiado su precio.",
                     "textStyle": {
                       "fontFamily": "Lato",
                       "fontSize": "10pt",

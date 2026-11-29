@@ -3,7 +3,7 @@
   "name": "productosv11",
   "position": {
     "x": 12,
-    "y": 340,
+    "y": 296,
     "z": 111,
     "width": 176,
     "height": 38,
@@ -132,7 +132,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cuándo cambian'"
+                  "Value": "'Cesta de la compra'"
                 }
               }
             },
@@ -293,7 +293,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'patrones'"
+                  "Value": "'cesta'"
                 }
               }
             }
