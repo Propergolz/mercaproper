@@ -153,9 +153,9 @@ in
 
 M_CALENDARIO = """
 let
-    Capturas = LeerCsv("capturas.csv", {{"fecha", type date}}),
-    Inicio = List.Min(Capturas[fecha]),
-    Fin = List.Max(Capturas[fecha]),
+    TablaCapturas = LeerCsv("capturas.csv", {{"fecha", type date}}),
+    Inicio = List.Min(TablaCapturas[fecha]),
+    Fin = List.Max(TablaCapturas[fecha]),
     Lista = List.Dates(Inicio, Duration.Days(Fin - Inicio) + 1, #duration(1, 0, 0, 0)),
     Tabla = Table.FromList(Lista, Splitter.SplitByNothing(), {"Fecha"}),
     Tipado = Table.TransformColumnTypes(Tabla, {{"Fecha", type date}}),
