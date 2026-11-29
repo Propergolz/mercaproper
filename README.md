@@ -65,9 +65,13 @@ y una gota de mostaza, Montserrat en titulares y Lato en el texto, logo a color 
 presentes el primer y el último día del periodo elegido, ×100. Es el mismo método que usa el
 INE dentro de cada agregado elemental.
 
-El proyecto se genera con `python tools/generar_pbip.py`. Si retocas el informe en Desktop y
-guardas, los cambios quedan en `powerbi/` y **no** debes volver a ejecutar el generador
-(lo sobrescribe).
+Navegación: barra lateral verde con el logo arriba a la izquierda y un botón por página
+(en Desktop, Ctrl + clic; en Power BI Service, clic normal).
+
+**El informe ya se edita en Power BI Desktop**: `powerbi/` es la fuente buena.
+`tools/generar_pbip.py` creó la primera versión y **no** debe volver a ejecutarse (sobrescribe
+el informe). Los cambios por script se hacen sobre los ficheros existentes, como
+`tools/aplicar_navegacion.py`, que añade la barra lateral (cierra Desktop antes).
 
 ## Uso local
 

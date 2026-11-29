@@ -46,17 +46,17 @@ table Productos
 	column Imagen
 		dataType: string
 		lineageTag: 090d9f80-dddb-5a31-ab52-aa7732a8f510
+		dataCategory: ImageUrl
 		summarizeBy: none
 		sourceColumn: url_imagen
-		dataCategory: ImageUrl
 
-	column 'Categoría'
+	column Categoría
 		dataType: string
 		lineageTag: 9af669b3-6c9e-544a-a5e0-0055feb8f890
 		summarizeBy: none
 		sourceColumn: categoria
 
-	column 'Subcategoría'
+	column Subcategoría
 		dataType: string
 		lineageTag: d13fd844-7b33-59b5-b789-2c529f9d2d42
 		summarizeBy: none
@@ -129,3 +129,4 @@ table Productos
 				    Resultado
 
 	annotation PBI_ResultType = Table
+

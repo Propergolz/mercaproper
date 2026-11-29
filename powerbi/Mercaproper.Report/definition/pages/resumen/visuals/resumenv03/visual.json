@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "resumenv03",
   "position": {
     "x": 680,
     "y": 20,
     "z": 3000,
-    "width": 250,
     "height": 64,
+    "width": 250,
     "tabOrder": 3
   },
   "visual": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
+              "nativeQueryRef": "Fecha",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -48,6 +48,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

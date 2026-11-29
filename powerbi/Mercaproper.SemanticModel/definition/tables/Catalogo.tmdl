@@ -66,3 +66,4 @@ table Catalogo
 				    Origen
 
 	annotation PBI_ResultType = Table
+

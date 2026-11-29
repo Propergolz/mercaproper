@@ -69,3 +69,4 @@ table PreciosDiarios
 				    Resultado
 
 	annotation PBI_ResultType = Table
+

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "evolucionv08",
   "position": {
-    "x": 320,
+    "x": 465.87,
     "y": 104,
     "z": 8000,
-    "width": 936,
     "height": 250,
+    "width": 790.13,
     "tabOrder": 8
   },
   "visual": {
@@ -135,7 +135,6 @@
         "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "grid": [
         {
@@ -148,6 +147,27 @@
               }
             }
           }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "265.70615204538615D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Productos.Producto"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -172,6 +192,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "frecuenciav11",
   "position": {
-    "x": 648,
+    "x": 742.75,
     "y": 216,
     "z": 11000,
-    "width": 608,
     "height": 448,
+    "width": 513.25,
     "tabOrder": 11
   },
   "visual": {
@@ -107,7 +107,43 @@
         "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "236.87405973339614D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Productos.Producto"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "125.68921713803189D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Días medios con el mismo precio"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -129,6 +165,81 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "290bd02d96da615de95c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Productos"
+              }
+            },
+            "Property": "Producto"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3f7a3c780ce5e8fd232a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Nº cambios"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9d607311437062125606",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Subidas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f9d373fea3a98df51496",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Bajadas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "37e4fd081c0105f71323",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Días medios con el mismo precio"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

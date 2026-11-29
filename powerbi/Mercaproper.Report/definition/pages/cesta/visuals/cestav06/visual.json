@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav06",
   "position": {
-    "x": 856,
+    "x": 918.34,
     "y": 104,
     "z": 6000,
-    "width": 400,
+    "width": 337.66,
     "height": 96,
     "tabOrder": 6
   },

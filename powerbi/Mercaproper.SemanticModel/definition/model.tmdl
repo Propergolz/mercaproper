@@ -10,6 +10,8 @@ annotation PBI_QueryOrder = ["LeerCsv", "Productos", "PreciosDiarios", "Cambios"
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table Productos
 ref table PreciosDiarios
 ref table Cambios
@@ -19,3 +21,4 @@ ref table IPC
 ref table Cesta
 ref table Calendario
 ref table Medidas
+

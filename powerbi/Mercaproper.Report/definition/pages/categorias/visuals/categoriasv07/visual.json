@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "categoriasv07",
   "position": {
-    "x": 648,
+    "x": 742.75,
     "y": 104,
     "z": 7000,
-    "width": 608,
     "height": 560,
+    "width": 513.25,
     "tabOrder": 7
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Productos.Categoría",
-              "nativeQueryRef": "Categoría"
+              "nativeQueryRef": "Categoría",
+              "active": true
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Productos.Subcategoría",
-              "nativeQueryRef": "Subcategoría"
+              "nativeQueryRef": "Subcategoría",
+              "active": false
             }
           ]
         },
@@ -93,7 +95,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -115,6 +116,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

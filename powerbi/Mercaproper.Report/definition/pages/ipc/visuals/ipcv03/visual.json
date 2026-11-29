@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "ipcv03",
   "position": {
-    "x": 756,
+    "x": 833.92,
     "y": 680,
     "z": 3000,
-    "width": 500,
+    "width": 422.08,
     "height": 30,
     "tabOrder": 3
   },

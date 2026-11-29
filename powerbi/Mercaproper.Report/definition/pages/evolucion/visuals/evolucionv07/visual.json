@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "evolucionv07",
   "position": {
-    "x": 24,
+    "x": 216.0,
     "y": 256,
     "z": 7000,
-    "width": 280,
     "height": 408,
+    "width": 236.36,
     "tabOrder": 7
   },
   "visual": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "Productos.Producto",
-              "nativeQueryRef": "Producto"
+              "nativeQueryRef": "Producto",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -61,6 +61,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

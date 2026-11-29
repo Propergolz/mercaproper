@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Mercaproper"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "50418372-d245-4b51-9f7a-4de93363565c"
+  }
+}

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "frecuenciav06",
   "position": {
-    "x": 24,
+    "x": 216.0,
     "y": 104,
     "z": 6000,
-    "width": 296,
+    "width": 249.87,
     "height": 96,
     "tabOrder": 6
   },

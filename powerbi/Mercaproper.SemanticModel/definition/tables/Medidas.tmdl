@@ -1,20 +1,17 @@
 table Medidas
 	lineageTag: 27507c17-e9ed-584d-a7f4-4a098e2d24f2
 
-	measure 'Fecha base' =
-			CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ) )
+	measure 'Fecha base' = CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ) )
 		formatString: dd/mm/yyyy
 		displayFolder: Fechas
 		lineageTag: 1aa2eb99-951b-570b-b531-6f1d21b7a946
 
-	measure 'Fecha final' =
-			MAX ( PreciosDiarios[fecha] )
+	measure 'Fecha final' = MAX ( PreciosDiarios[fecha] )
 		formatString: dd/mm/yyyy
 		displayFolder: Fechas
 		lineageTag: aba2b055-9afb-535d-bd4a-a20fc1942d0a
 
-	measure 'Precio medio' =
-			AVERAGE ( PreciosDiarios[precio] )
+	measure 'Precio medio' = AVERAGE ( PreciosDiarios[precio] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Productos
 		lineageTag: 7fd2b433-3985-5a0e-a426-a824dceb40d2
@@ -51,14 +48,12 @@ table Medidas
 		displayFolder: Índices
 		lineageTag: a80acfcc-da64-568b-a5d9-c0cb335d5825
 
-	measure 'Variación índice %' =
-			VAR I = [Índice de precios] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )
+	measure 'Variación índice %' = VAR I = [Índice de precios] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Índices
 		lineageTag: 1da3f257-e674-51f5-ad3c-9770fb85c240
 
-	measure 'Variación precio por kg-l %' =
-			VAR I = [Índice precio por kg-l] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )
+	measure 'Variación precio por kg-l %' = VAR I = [Índice precio por kg-l] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Índices
 		lineageTag: c489cb92-c300-5790-9705-a590b5314c30
@@ -87,98 +82,82 @@ table Medidas
 		displayFolder: Productos
 		lineageTag: 4c0d0ded-dc43-55e3-bf77-13da9d0010b0
 
-	measure 'Productos en catálogo' =
-			DISTINCTCOUNT ( PreciosDiarios[id_producto] )
+	measure 'Productos en catálogo' = DISTINCTCOUNT ( PreciosDiarios[id_producto] )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: 7fd99c4b-754a-5990-a10b-81e81a9255d0
 
-	measure 'Productos activos' =
-			CALCULATE ( COUNTROWS ( Productos ), Productos[activo] = TRUE () )
+	measure 'Productos activos' = CALCULATE ( COUNTROWS ( Productos ), Productos[activo] = TRUE () )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: 6f8dbb5f-153d-58b6-803b-562b584a5c56
 
-	measure Altas =
-			CALCULATE ( COUNTROWS ( Catalogo ), Catalogo[alta_inicial] = FALSE () )
+	measure Altas = CALCULATE ( COUNTROWS ( Catalogo ), Catalogo[alta_inicial] = FALSE () )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: f0684ea6-92ce-5e75-b1c2-6cf177cd2cba
 
-	measure Bajas =
-			CALCULATE ( COUNTROWS ( Catalogo ), USERELATIONSHIP ( Catalogo[fecha_baja], Calendario[Fecha] ) )
+	measure Bajas = CALCULATE ( COUNTROWS ( Catalogo ), USERELATIONSHIP ( Catalogo[fecha_baja], Calendario[Fecha] ) )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: 1760f848-ee66-5ec6-86e5-3acc72a112fe
 
-	measure 'Nº cambios' =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] <> "sin cambio de precio" )
+	measure 'Nº cambios' = CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] <> "sin cambio de precio" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: 2eb2d418-511b-594d-aff1-c73fc7bc16a7
 
-	measure Subidas =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "subida" )
+	measure Subidas = CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "subida" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: ccdc7775-33a5-534f-843d-cffa692db600
 
-	measure Bajadas =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "bajada" )
+	measure Bajadas = CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "bajada" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: 568e6cb4-e36f-5ba1-a38a-ef604fcc3f91
 
-	measure '% subidas' =
-			DIVIDE ( [Subidas], [Subidas] + [Bajadas] )
+	measure '% subidas' = DIVIDE ( [Subidas], [Subidas] + [Bajadas] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Cambios
 		lineageTag: 5c09756f-9502-5e31-98c0-7600f9bb2d19
 
-	measure 'Variación media subidas' =
-			CALCULATE ( AVERAGE ( Cambios[variacion_pct] ), Cambios[tipo] = "subida" )
+	measure 'Variación media subidas' = CALCULATE ( AVERAGE ( Cambios[variacion_pct] ), Cambios[tipo] = "subida" )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Cambios
 		lineageTag: dea02006-a649-5bb7-847f-370c8bb6119f
 
-	measure 'Variación media bajadas' =
-			CALCULATE ( AVERAGE ( Cambios[variacion_pct] ), Cambios[tipo] = "bajada" )
+	measure 'Variación media bajadas' = CALCULATE ( AVERAGE ( Cambios[variacion_pct] ), Cambios[tipo] = "bajada" )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Cambios
 		lineageTag: a20d00d4-fe20-566d-9012-9d701989c6d8
 
-	measure 'Productos con cambios' =
-			CALCULATE ( DISTINCTCOUNT ( Cambios[id_producto] ), Cambios[tipo] <> "sin cambio de precio" )
+	measure 'Productos con cambios' = CALCULATE ( DISTINCTCOUNT ( Cambios[id_producto] ), Cambios[tipo] <> "sin cambio de precio" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: f056b8c5-4328-517c-8354-d7fc64e6bfa0
 
-	measure 'Cambios por producto' =
-			DIVIDE ( [Nº cambios], [Productos en catálogo] )
+	measure 'Cambios por producto' = DIVIDE ( [Nº cambios], [Productos en catálogo] )
 		formatString: 0.00
 		displayFolder: Cambios
 		lineageTag: 87ed8eca-4fe2-5e4b-a31b-1f9f6b009914
 
-	measure 'Días medios con el mismo precio' =
-			CALCULATE ( AVERAGE ( Cambios[dias_precio_anterior] ), Cambios[tipo] <> "sin cambio de precio" )
+	measure 'Días medios con el mismo precio' = CALCULATE ( AVERAGE ( Cambios[dias_precio_anterior] ), Cambios[tipo] <> "sin cambio de precio" )
 		formatString: 0
 		displayFolder: Cambios
 		lineageTag: b2d0886b-0042-5bcf-8e19-0a8438029cf7
 
-	measure Reduflaciones =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[reduflacion] = TRUE () )
+	measure Reduflaciones = CALCULATE ( COUNTROWS ( Cambios ), Cambios[reduflacion] = TRUE () )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: 35d23c92-6de0-5da6-984a-61050995a7b1
 
-	measure 'Rebajas temporales' =
-			CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "rebaja temporal" )
+	measure 'Rebajas temporales' = CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "rebaja temporal" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: 3b4ae498-dec6-5c54-9939-3e11d60f840d
 
-	measure 'Bajadas consolidadas' =
-			CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "bajada consolidada" )
+	measure 'Bajadas consolidadas' = CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "bajada consolidada" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: ca4646e5-128c-55d4-a974-ab6f3d168bcb
@@ -231,8 +210,7 @@ table Medidas
 		displayFolder: Cesta
 		lineageTag: 7e714b3f-a861-5354-b4d9-a4e5f5c76c03
 
-	measure 'Variación cesta %' =
-			VAR A = [Coste cesta] VAR B = [Coste cesta inicial] RETURN IF ( B > 0, A / B - 1 )
+	measure 'Variación cesta %' = VAR A = [Coste cesta] VAR B = [Coste cesta inicial] RETURN IF ( B > 0, A / B - 1 )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Cesta
 		lineageTag: a1985067-e854-5a7f-81ab-04b054728dfe
@@ -270,7 +248,7 @@ table Medidas
 
 	partition Medidas = m
 		mode: import
-		source =
-				#table(type table [Columna = text], {})
+		source = #table(type table [Columna = text], {})
 
 	annotation PBI_ResultType = Table
+

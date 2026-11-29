@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ipcv04",
   "position": {
-    "x": 24,
+    "x": 216.0,
     "y": 104,
     "z": 4000,
-    "width": 1232,
     "height": 560,
+    "width": 1040.0,
     "tabOrder": 4
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Calendario.Mes",
-              "nativeQueryRef": "Mes"
+              "nativeQueryRef": "Mes",
+              "active": true
             }
           ]
         },
@@ -79,7 +80,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -101,6 +101,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
