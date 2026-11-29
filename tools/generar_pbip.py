@@ -501,6 +501,13 @@ LOGO_BLANCO = "logo-ayuda-excel-blanco.png"
 THEME_FILE = "AyudaExcel.json"
 TOOLTIP_PAGE = "tooltipprecio"
 
+# Enlaces del pie de la barra lateral: (texto, URL, color del texto, sufijo del visual)
+LINKS = [
+    ("ayudaexcel.com", "https://ayudaexcel.com", "#F0B44C", "EnlaceWeb"),
+    ("LinkedIn  ›", "https://www.linkedin.com/in/sergiopropergol", "#E5EFE9", "EnlaceLinkedin"),
+    ("YouTube  ›", "https://www.youtube.com/@SergioPropergol", "#E5EFE9", "EnlaceYoutube"),
+]
+
 # Rejilla: barra lateral de 200 px; contenido con márgenes de 16/24 px
 RAIL = 200
 X0 = RAIL + 16
@@ -598,7 +605,7 @@ class Page:
     # -- piezas fijas -------------------------------------------------------
     def _slicers(self, which: tuple[str, ...]) -> int:
         spec = {
-            "fecha": (250, col("Calendario", "Fecha"), "Between"),
+            "fecha": (266, col("Calendario", "Fecha"), "Between"),
             "categoria": (180, col("Productos", "Categoría"), "Dropdown"),
             "marca": (160, col("Productos", "Tipo de marca"), "Dropdown"),
             "cesta": (180, col("Cestas", "Cesta"), "Dropdown"),
@@ -632,14 +639,46 @@ class Page:
         for p in pages:
             self._button(p, current=(p.key == self.key), y=y)
             y += 44
-        self.textbox(20, 672, RAIL - 40, 32, paragraphs(
-            ("ayudaexcel.com", TITULAR, "9pt", True, MOSTAZA)))
+        self.rail_links()
         self.textbox(W - 24 - 420, 676, 420, 28, [{"horizontalTextAlignment": "right", "textRuns": [
             {"value": "Datos: tienda.mercadona.es e INE  ·  ", "textStyle": {
                 "fontFamily": TEXTO, "fontSize": "8pt", "color": GRIS}},
             {"value": f"{number:02d}", "textStyle": {
                 "fontFamily": TITULAR, "fontSize": "9pt", "fontWeight": "bold", "color": VERDE_900}},
         ]}])
+
+    def rail_links(self) -> None:
+        """Enlaces al pie de la barra: web, LinkedIn y YouTube."""
+        for i, (label, url, font, name) in enumerate(LINKS):
+            self._raw(12, 596 + i * 34, RAIL - 24, 30, {
+                "visualType": "actionButton",
+                "objects": {
+                    "icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}},
+                             {"properties": {"show": lit("false"), "placement": lit("'left'")}}],
+                    "shape": [{"properties": {"tileShape": lit("'rectangleRounded'"),
+                                              "roundEdge": lit("15L")}},
+                              {"properties": {"tileShape": lit("'rectangleRounded'")},
+                               "selector": {"id": "default"}}],
+                    "outline": [{"properties": {"show": lit("false")}}],
+                    "fill": [
+                        {"properties": {"show": lit("true")}},
+                        {"properties": {"fillColor": color(VERDE_900), "transparency": lit("0D")},
+                         "selector": {"id": "default"}},
+                        {"properties": {"fillColor": color(VERDE_700), "transparency": lit("0D")},
+                         "selector": {"id": "hover"}},
+                    ],
+                    "text": [
+                        {"properties": {"show": lit("true")}},
+                        {"properties": {
+                            "text": text(label), "fontColor": color(font), "fontSize": lit("9D"),
+                            "fontFamily": lit("'Montserrat'"), "bold": lit("true"),
+                            "horizontalAlignment": lit("'left'"), "leftMargin": lit("12D"),
+                        }, "selector": {"id": "default"}},
+                    ],
+                },
+                "visualContainerObjects": {**PLAIN, "visualLink": [{"properties": {
+                    "show": lit("true"), "type": lit("'WebUrl'"), "webUrl": text(url)}}]},
+            }, name=f"{self.key}{name}", z=200 + i)
 
     def _button(self, target: "Page", current: bool, y: int) -> None:
         fill = VERDE_500 if current else VERDE_900
@@ -965,7 +1004,7 @@ def build_pages() -> list[Page]:
         ],
         idea="La del INE se parece a la inflación oficial. La de la OCU, a lo que notas en el ticket.",
     )
-    p.textbox(X0, Y1 + 6, CW - 440, 26, paragraphs(
+    p.textbox(X0, Y1 + 6, 830, 26, paragraphs(
         ("IPC (INE): pesos oficiales del gasto en supermercado, 100 € el primer día. Estilo OCU: "
          "un envase del producto más barato de cada tipo (la OCU no publica su lista).",
          TEXTO, "8pt", False, GRIS)))

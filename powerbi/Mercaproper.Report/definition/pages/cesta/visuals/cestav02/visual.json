@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cestav02",
   "position": {
     "x": 216,
     "y": 14,
     "z": 1022,
-    "width": 582,
     "height": 92,
+    "width": 582,
     "tabOrder": 2
   },
   "visual": {
@@ -21,10 +21,10 @@
                   {
                     "value": "MERCADONA",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Montserrat",
                       "fontSize": "9pt",
-                      "color": "#108261",
-                      "fontWeight": "bold"
+                      "color": "#108261"
                     }
                   }
                 ]
@@ -34,10 +34,10 @@
                   {
                     "value": "¿Cuánto cuesta la cesta de la compra?",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Montserrat",
                       "fontSize": "18pt",
-                      "color": "#0A5848",
-                      "fontWeight": "bold"
+                      "color": "#0a5848"
                     }
                   }
                 ]
@@ -49,7 +49,7 @@
                     "textStyle": {
                       "fontFamily": "Lato",
                       "fontSize": "10pt",
-                      "color": "#17241F"
+                      "color": "#17241f"
                     }
                   }
                 ]

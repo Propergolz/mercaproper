@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "patronesv01",
   "position": {
-    "x": 814,
-    "y": 22,
+    "x": 797.258245531751,
+    "y": 21.955476641149769,
     "z": 1011,
-    "width": 250,
-    "height": 64,
+    "height": 64.494212633377444,
+    "width": 266.21015427394093,
     "tabOrder": 1
   },
   "visual": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
+              "nativeQueryRef": "Fecha",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -48,6 +48,25 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fe06e99864db7ce3a88e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendario"
+              }
+            },
+            "Property": "Fecha"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

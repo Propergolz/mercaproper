@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cestav18",
   "position": {
-    "x": 216,
+    "x": 216.36363636363635,
     "y": 670,
     "z": 1198,
-    "width": 600,
-    "height": 26,
+    "height": 26.36363636363636,
+    "width": 829.99999999999989,
     "tabOrder": 18
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Lato",
                       "fontSize": "8pt",
-                      "color": "#5B6B64"
+                      "color": "#5b6b64"
                     }
                   }
                 ]

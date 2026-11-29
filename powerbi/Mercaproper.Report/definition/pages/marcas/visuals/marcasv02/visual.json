@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "marcasv02",
   "position": {
     "x": 216,
     "y": 112,
     "z": 1022,
-    "width": 680,
     "height": 552,
+    "width": 680,
     "tabOrder": 2
   },
   "visual": {
@@ -27,25 +27,8 @@
                 }
               },
               "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Nivel de precios"
-                }
-              },
-              "queryRef": "Medidas.Nivel de precios",
-              "nativeQueryRef": "Nivel de precios"
+              "nativeQueryRef": "Fecha",
+              "active": true
             }
           ]
         },
@@ -66,10 +49,27 @@
               "nativeQueryRef": "Tipo de marca"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Nivel de precios"
+                }
+              },
+              "queryRef": "Medidas.Nivel de precios",
+              "nativeQueryRef": "Nivel de precios"
+            }
+          ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -91,6 +91,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

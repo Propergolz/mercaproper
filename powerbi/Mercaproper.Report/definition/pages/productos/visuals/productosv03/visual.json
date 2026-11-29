@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "productosv03",
   "position": {
     "x": 216,
     "y": 112,
     "z": 1033,
-    "width": 1040,
     "height": 330,
+    "width": 1040,
     "tabOrder": 3
   },
   "visual": {
@@ -135,7 +135,6 @@
         "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "grid": [
         {
@@ -164,6 +163,11 @@
           "selector": {
             "metadata": "Productos.Producto"
           }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -195,6 +199,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

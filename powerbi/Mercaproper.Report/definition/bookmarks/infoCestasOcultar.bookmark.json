@@ -1,8 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
   "displayName": "Cerrar ¿En qué se diferencian las dos cestas?",
   "name": "infoCestasOcultar",
   "options": {
+    "applyOnlyToTargetVisuals": true,
     "targetVisualNames": [
       "infoCestasFondo",
       "infoCestasTitulo",
@@ -13,12 +14,11 @@
       "infoCestasIdea",
       "infoCestasBotonActivo"
     ],
-    "applyOnlyToTargetVisuals": true,
-    "suppressData": true,
-    "suppressActiveSection": true
+    "suppressActiveSection": true,
+    "suppressData": true
   },
   "explorationState": {
-    "version": "1.3",
+    "version": "1.0",
     "activeSection": "cesta",
     "sections": {
       "cesta": {

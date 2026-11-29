@@ -1,12 +1,6 @@
 table CestaDiaria
 	lineageTag: 12aff30e-3e2d-568f-b08b-f776bf2f6abc
 
-	column clave
-		dataType: string
-		lineageTag: 9650c728-2172-5646-b922-57e4c23bdb5e
-		summarizeBy: none
-		sourceColumn: clave
-
 	column fecha
 		dataType: dateTime
 		formatString: dd/mm/yyyy
@@ -16,19 +10,25 @@ table CestaDiaria
 
 		annotation UnderlyingDateTimeDataType = Date
 
-	column precio_unidad
-		dataType: double
-		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
-		lineageTag: 6a1923bf-c162-5556-bfa3-486b95675e05
-		summarizeBy: none
-		sourceColumn: precio_unidad
-
 	column coste
 		dataType: double
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		lineageTag: d3e69ee3-ec83-57ee-92bf-31c6a58aee1f
 		summarizeBy: none
 		sourceColumn: coste
+
+	column clave
+		dataType: string
+		lineageTag: 9650c728-2172-5646-b922-57e4c23bdb5e
+		summarizeBy: none
+		sourceColumn: clave
+
+	column precio_unidad
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: 6a1923bf-c162-5556-bfa3-486b95675e05
+		summarizeBy: none
+		sourceColumn: precio_unidad
 
 	partition CestaDiaria = m
 		mode: import
@@ -40,3 +40,4 @@ table CestaDiaria
 				    Origen
 
 	annotation PBI_ResultType = Table
+

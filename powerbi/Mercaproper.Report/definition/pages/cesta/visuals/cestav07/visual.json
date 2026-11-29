@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cestav07",
   "position": {
     "x": 216,
     "y": 220,
     "z": 1077,
-    "width": 512,
     "height": 444,
+    "width": 512,
     "tabOrder": 7
   },
   "visual": {
@@ -27,25 +27,8 @@
                 }
               },
               "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Evolución de la cesta (100 = primer día)"
-                }
-              },
-              "queryRef": "Medidas.Evolución de la cesta (100 = primer día)",
-              "nativeQueryRef": "Evolución de la cesta (100 = primer día)"
+              "nativeQueryRef": "Fecha",
+              "active": true
             }
           ]
         },
@@ -66,10 +49,27 @@
               "nativeQueryRef": "Cesta"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Evolución de la cesta (100 = primer día)"
+                }
+              },
+              "queryRef": "Medidas.Evolución de la cesta (100 = primer día)",
+              "nativeQueryRef": "Evolución de la cesta (100 = primer día)"
+            }
+          ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -91,6 +91,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

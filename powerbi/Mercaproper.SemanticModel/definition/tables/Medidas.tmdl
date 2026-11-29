@@ -1,37 +1,41 @@
 table Medidas
 	lineageTag: 27507c17-e9ed-584d-a7f4-4a098e2d24f2
 
-	measure 'Fecha base' =
-			CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ) )
+	measure 'Fecha base' = CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ) )
 		formatString: dd/mm/yyyy
 		displayFolder: Técnicas
 		lineageTag: 1aa2eb99-951b-570b-b531-6f1d21b7a946
 
-	measure 'Fecha final' =
-			MAX ( PreciosDiarios[fecha] )
+	measure 'Fecha final' = MAX ( PreciosDiarios[fecha] )
 		formatString: dd/mm/yyyy
 		displayFolder: Técnicas
 		lineageTag: aba2b055-9afb-535d-bd4a-a20fc1942d0a
 
-	measure Precio =
-			AVERAGE ( PreciosDiarios[precio] )
+	measure Subidas = CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "subida" )
+		formatString: #,0
+		displayFolder: Cambios
+		lineageTag: ccdc7775-33a5-534f-843d-cffa692db600
+
+	measure Bajadas = CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "bajada" )
+		formatString: #,0
+		displayFolder: Cambios
+		lineageTag: 568e6cb4-e36f-5ba1-a38a-ef604fcc3f91
+
+	measure 'Cambios por producto' = DIVIDE ( [Cambios de precio], [Productos a la venta] )
+		formatString: 0.00
+		displayFolder: Cambios
+		lineageTag: 87ed8eca-4fe2-5e4b-a31b-1f9f6b009914
+
+	measure Precio = AVERAGE ( PreciosDiarios[precio] )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Productos
 		lineageTag: 7e88e661-ff7a-5fa3-8024-57160f739ae7
 
-	measure 'Precio del producto elegido' =
-			IF ( HASONEVALUE ( Productos[Producto] ), [Precio] )
-		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
-		displayFolder: Productos
-		lineageTag: 95aec37e-0573-5515-ae49-2061b20c2e57
-
-	measure 'Producto seleccionado' =
-			SELECTEDVALUE ( Productos[Producto], "Varios productos" )
+	measure 'Producto seleccionado' = SELECTEDVALUE ( Productos[Producto], "Varios productos" )
 		displayFolder: Productos
 		lineageTag: 4757da76-e457-5909-84c2-9199bf1b945c
 
-	measure 'Formato seleccionado' =
-			SELECTEDVALUE ( Productos[Formato] )
+	measure 'Formato seleccionado' = SELECTEDVALUE ( Productos[Formato] )
 		displayFolder: Productos
 		lineageTag: a5f807fa-019c-5f48-ab1d-07c98b032f76
 
@@ -67,8 +71,7 @@ table Medidas
 		displayFolder: Técnicas
 		lineageTag: 8ca6c776-01fd-5797-a2b0-9b5b2a908883
 
-	measure 'Subida de precios' =
-			VAR I = [Nivel de precios] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )
+	measure 'Subida de precios' = VAR I = [Nivel de precios] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Precios
 		lineageTag: ceda7841-fec0-59e5-a287-4d7477d48ea6
@@ -97,70 +100,40 @@ table Medidas
 		displayFolder: Productos
 		lineageTag: 02671419-ae90-515d-b2fc-c2a456ce2f28
 
-	measure 'Productos a la venta' =
-			DISTINCTCOUNT ( PreciosDiarios[id_producto] )
+	measure 'Productos a la venta' = DISTINCTCOUNT ( PreciosDiarios[id_producto] )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: 03525f45-1a51-500f-a949-37543532d9fe
 
-	measure 'Productos nuevos' =
-			CALCULATE ( COUNTROWS ( Catalogo ), Catalogo[alta_inicial] = FALSE () )
+	measure 'Productos nuevos' = CALCULATE ( COUNTROWS ( Catalogo ), Catalogo[alta_inicial] = FALSE () )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: 0005986f-1761-501c-b707-7370ff07966a
 
-	measure 'Productos retirados' =
-			CALCULATE ( COUNTROWS ( Catalogo ), USERELATIONSHIP ( Catalogo[fecha_baja], Calendario[Fecha] ) )
+	measure 'Productos retirados' = CALCULATE ( COUNTROWS ( Catalogo ), USERELATIONSHIP ( Catalogo[fecha_baja], Calendario[Fecha] ) )
 		formatString: #,0
 		displayFolder: Catálogo
 		lineageTag: ca49dc07-3c6f-5e51-b27e-7ff28fbc2fd4
 
-	measure 'Cambios de precio' =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] <> "sin cambio de precio" )
+	measure 'Cambios de precio' = CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] <> "sin cambio de precio" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: fb6e7dae-f628-541c-bd66-8470dd3d4833
 
-	measure Subidas =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "subida" )
-		formatString: #,0
-		displayFolder: Cambios
-		lineageTag: ccdc7775-33a5-534f-843d-cffa692db600
-
-	measure Bajadas =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[tipo] = "bajada" )
-		formatString: #,0
-		displayFolder: Cambios
-		lineageTag: 568e6cb4-e36f-5ba1-a38a-ef604fcc3f91
-
-	measure '% de subidas' =
-			DIVIDE ( [Subidas], [Subidas] + [Bajadas] )
+	measure '% de subidas' = DIVIDE ( [Subidas], [Subidas] + [Bajadas] )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Cambios
 		lineageTag: f8523af6-8a3b-5af7-838d-3418d158bdd6
 
-	measure 'Cambios por producto' =
-			DIVIDE ( [Cambios de precio], [Productos a la venta] )
-		formatString: 0.00
-		displayFolder: Cambios
-		lineageTag: 87ed8eca-4fe2-5e4b-a31b-1f9f6b009914
-
-	measure 'Días sin cambiar de precio' =
-			CALCULATE ( AVERAGE ( Cambios[dias_precio_anterior] ), Cambios[tipo] <> "sin cambio de precio" )
+	measure 'Días sin cambiar de precio' = CALCULATE ( AVERAGE ( Cambios[dias_precio_anterior] ), Cambios[tipo] <> "sin cambio de precio" )
 		formatString: 0
 		displayFolder: Cambios
 		lineageTag: 694c09de-666f-5089-862b-74a857acfcf4
 
-	measure 'Casos de reduflación' =
-			CALCULATE ( COUNTROWS ( Cambios ), Cambios[reduflacion] = TRUE () )
+	measure 'Casos de reduflación' = CALCULATE ( COUNTROWS ( Cambios ), Cambios[reduflacion] = TRUE () )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: 0bc99e50-b908-5913-8f8c-2c55d3ece65c
-
-	measure 'Cesta elegida' =
-			CALCULATE ( SELECTEDVALUE ( Cestas[Cesta], "IPC (INE)" ), ALLSELECTED ( Cestas ) )
-		displayFolder: Cesta
-		lineageTag: 1af9f007-3b7c-5613-bbd1-7ae9871b9fd5
 
 	measure 'Cesta ahora' =
 			VAR C = [Cesta elegida]
@@ -169,16 +142,6 @@ table Medidas
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Cesta
 		lineageTag: 2b3d6316-6511-548f-954f-0826bd957781
-
-	measure 'Evolución de la cesta (100 = primer día)' =
-			VAR F = MAX ( CestaDiaria[fecha] )
-			VAR F0 = CALCULATE ( MIN ( CestaDiaria[fecha] ), ALLSELECTED ( Calendario ) )
-			VAR Ahora = CALCULATE ( SUM ( CestaDiaria[coste] ), CestaDiaria[fecha] = F )
-			VAR Inicio = CALCULATE ( SUM ( CestaDiaria[coste] ), REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F0 )
-			RETURN IF ( Inicio > 0, 100 * Ahora / Inicio )
-		formatString: 0.0
-		displayFolder: Cesta
-		lineageTag: dedd00ea-0f36-5318-8f67-3b93177ce329
 
 	measure 'Cesta al inicio' =
 			VAR C = [Cesta elegida]
@@ -189,8 +152,7 @@ table Medidas
 		displayFolder: Cesta
 		lineageTag: 671d8660-623c-5857-a281-bb3b2b1b32ba
 
-	measure 'Variación de la cesta' =
-			VAR A = [Cesta ahora] VAR B = [Cesta al inicio] RETURN IF ( B > 0, A / B - 1 )
+	measure 'Variación de la cesta' = VAR A = [Cesta ahora] VAR B = [Cesta al inicio] RETURN IF ( B > 0, A / B - 1 )
 		formatString: 0.0%;-0.0%;0.0%
 		displayFolder: Cesta
 		lineageTag: e024e4d3-30bc-5864-b512-e7d9c46376c9
@@ -207,6 +169,25 @@ table Medidas
 		displayFolder: IPC
 		lineageTag: 44d3c257-3ab5-5fb3-9df9-aa0cc0cb9404
 
+	measure 'Precio del producto elegido' = IF ( HASONEVALUE ( Productos[Producto] ), [Precio] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Productos
+		lineageTag: 95aec37e-0573-5515-ae49-2061b20c2e57
+
+	measure 'Cesta elegida' = CALCULATE ( SELECTEDVALUE ( Cestas[Cesta], "IPC (INE)" ), ALLSELECTED ( Cestas ) )
+		displayFolder: Cesta
+		lineageTag: 1af9f007-3b7c-5613-bbd1-7ae9871b9fd5
+
+	measure 'Evolución de la cesta (100 = primer día)' =
+			VAR F = MAX ( CestaDiaria[fecha] )
+			VAR F0 = CALCULATE ( MIN ( CestaDiaria[fecha] ), ALLSELECTED ( Calendario ) )
+			VAR Ahora = CALCULATE ( SUM ( CestaDiaria[coste] ), CestaDiaria[fecha] = F )
+			VAR Inicio = CALCULATE ( SUM ( CestaDiaria[coste] ), REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F0 )
+			RETURN IF ( Inicio > 0, 100 * Ahora / Inicio )
+		formatString: 0.0
+		displayFolder: Cesta
+		lineageTag: dedd00ea-0f36-5318-8f67-3b93177ce329
+
 	column Columna
 		dataType: string
 		isHidden
@@ -216,7 +197,7 @@ table Medidas
 
 	partition Medidas = m
 		mode: import
-		source =
-				#table(type table [Columna = text], {})
+		source = #table(type table [Columna = text], {})
 
 	annotation PBI_ResultType = Table
+

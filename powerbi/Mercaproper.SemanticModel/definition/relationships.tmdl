@@ -34,3 +34,4 @@ relationship e6be98bc-90df-5dfa-8785-7e34477df335
 relationship b4d13115-85ff-57f5-aedc-2a6ade9c1540
 	fromColumn: CestaDiaria.clave
 	toColumn: Cestas.clave
+
