@@ -6,11 +6,9 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["LeerCsv", "Productos", "PreciosDiarios", "Cambios", "Catalogo", "Capturas", "IPC", "Cesta", "Calendario", "Medidas"]
+annotation PBI_QueryOrder = ["LeerCsv", "Productos", "PreciosDiarios", "Cambios", "Catalogo", "Capturas", "IPC", "CestaDiaria", "Calendario", "Medidas"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
-
-annotation PBI_ProTooling = ["DevMode"]
 
 ref table Productos
 ref table PreciosDiarios
@@ -18,7 +16,6 @@ ref table Cambios
 ref table Catalogo
 ref table Capturas
 ref table IPC
-ref table Cesta
+ref table CestaDiaria
 ref table Calendario
 ref table Medidas
-

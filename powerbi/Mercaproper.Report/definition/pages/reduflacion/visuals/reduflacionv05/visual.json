@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "reduflacionv05",
   "position": {
-    "x": 833.92,
-    "y": 680,
-    "z": 5000,
-    "width": 422.08,
-    "height": 30,
+    "x": 744,
+    "y": 388,
+    "z": 1055,
+    "width": 512,
+    "height": 276,
     "tabOrder": 5
   },
   "visual": {
@@ -17,28 +17,161 @@
           "properties": {
             "paragraphs": [
               {
-                "horizontalTextAlignment": "right",
                 "textRuns": [
                   {
-                    "value": "Datos: tienda.mercadona.es (CP 46001) e INE  ·  ",
-                    "textStyle": {
-                      "fontFamily": "Lato",
-                      "fontSize": "8pt",
-                      "color": "#5B6B64"
-                    }
-                  },
-                  {
-                    "value": "08",
+                    "value": "CÓMO LEERLO",
                     "textStyle": {
                       "fontFamily": "Montserrat",
                       "fontSize": "9pt",
-                      "fontWeight": "bold",
-                      "color": "#0A5848"
+                      "color": "#108261",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Rebaja temporal",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "12pt",
+                      "color": "#0A5848",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "El precio baja y en menos de 30 días vuelve a subir.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "11pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Bajada consolidada",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "12pt",
+                      "color": "#0A5848",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "El precio baja y se mantiene más de 30 días.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "11pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "En observación",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "12pt",
+                      "color": "#0A5848",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Aún no han pasado 30 días desde la bajada.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "11pt",
+                      "color": "#17241F"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

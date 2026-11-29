@@ -1,100 +1,39 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "ipcv04",
   "position": {
-    "x": 216.0,
-    "y": 104,
-    "z": 4000,
-    "height": 560,
-    "width": 1040.0,
+    "x": 20,
+    "y": 20,
+    "z": 6,
+    "width": 160,
+    "height": 63,
     "tabOrder": 4
   },
   "visual": {
-    "visualType": "lineChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Mes"
-                }
-              },
-              "queryRef": "Calendario.Mes",
-              "nativeQueryRef": "Mes",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Índice de precios"
-                }
-              },
-              "queryRef": "Medidas.Índice de precios",
-              "nativeQueryRef": "Índice de precios"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "IPC alimentos España"
-                }
-              },
-              "queryRef": "Medidas.IPC alimentos España",
-              "nativeQueryRef": "IPC alimentos España"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "IPC alimentos C. Valenciana"
-                }
-              },
-              "queryRef": "Medidas.IPC alimentos C. Valenciana",
-              "nativeQueryRef": "IPC alimentos C. Valenciana"
-            }
-          ]
-        }
-      }
-    },
-    "visualContainerObjects": {
-      "title": [
+    "visualType": "image",
+    "objects": {
+      "general": [
         {
           "properties": {
-            "show": {
+            "imageUrl": {
               "expr": {
-                "Literal": {
-                  "Value": "true"
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo-ayuda-excel-blanco.png"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
               "expr": {
                 "Literal": {
-                  "Value": "'Índice Mercadona frente a IPC de alimentos'"
+                  "Value": "'Fit'"
                 }
               }
             }
@@ -102,6 +41,72 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

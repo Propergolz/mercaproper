@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "catalogov03",
   "position": {
-    "x": 680,
-    "y": 20,
-    "z": 3000,
-    "height": 64,
-    "width": 250,
+    "x": 216,
+    "y": 112,
+    "z": 1033,
+    "width": 512,
+    "height": 552,
     "tabOrder": 3
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -23,32 +23,70 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Fecha"
+                  "Property": "Mes"
                 }
               },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha",
-              "active": true
+              "queryRef": "Calendario.Mes",
+              "nativeQueryRef": "Mes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productos nuevos"
+                }
+              },
+              "queryRef": "Medidas.Productos nuevos",
+              "nativeQueryRef": "Productos nuevos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Productos retirados"
+                }
+              },
+              "queryRef": "Medidas.Productos retirados",
+              "nativeQueryRef": "Productos retirados"
             }
           ]
         }
       }
     },
-    "objects": {
-      "data": [
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
-            "mode": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nuevos y retirados por mes'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

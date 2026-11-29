@@ -1,0 +1,56 @@
+table CestaDiaria
+	lineageTag: 12aff30e-3e2d-568f-b08b-f776bf2f6abc
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: aade8db4-ab54-55fe-bc10-29a12599a44e
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_producto
+		dataType: string
+		lineageTag: c7765818-e4ca-5fa2-a8c3-cd5c8e1e42ad
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column 'Producto de la cesta'
+		dataType: string
+		lineageTag: 30b99aa0-a242-59b6-ad6e-2a62356313ab
+		summarizeBy: none
+		sourceColumn: producto
+
+	column Unidades
+		dataType: double
+		formatString: 0.##
+		lineageTag: 23e15cc6-64e8-574c-9a73-6bcd5c491bc9
+		summarizeBy: none
+		sourceColumn: unidades
+
+	column precio
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: 3f4a46b3-a01d-5091-acaf-7f9d73d67ec8
+		summarizeBy: none
+		sourceColumn: precio
+
+	column coste
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: d3e69ee3-ec83-57ee-92bf-31c6a58aee1f
+		summarizeBy: none
+		sourceColumn: coste
+
+	partition CestaDiaria = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("cesta_diaria.csv", {
+				        {"fecha", type date}, {"unidades", type number}, {"precio", type number},
+				        {"coste", type number}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

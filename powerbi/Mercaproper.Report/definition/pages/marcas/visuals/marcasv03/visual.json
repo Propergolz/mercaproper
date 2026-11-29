@@ -1,54 +1,78 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "marcasv03",
   "position": {
-    "x": 680,
-    "y": 20,
-    "z": 3000,
-    "height": 64,
-    "width": 250,
+    "x": 912,
+    "y": 112,
+    "z": 1033,
+    "width": 344,
+    "height": 552,
     "tabOrder": 3
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Productos"
                     }
                   },
-                  "Property": "Fecha"
+                  "Property": "Tipo de marca"
                 }
               },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha",
-              "active": true
+              "queryRef": "Productos.Tipo de marca",
+              "nativeQueryRef": "Tipo de marca"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Subida de precios"
+                }
+              },
+              "queryRef": "Medidas.Subida de precios",
+              "nativeQueryRef": "Subida de precios"
             }
           ]
         }
       }
     },
-    "objects": {
-      "data": [
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
-            "mode": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Subida en el periodo'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

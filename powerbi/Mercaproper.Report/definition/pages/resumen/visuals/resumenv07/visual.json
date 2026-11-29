@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "resumenv07",
   "position": {
-    "x": 426.19,
-    "y": 104,
-    "z": 7000,
-    "width": 196.69,
-    "height": 96,
+    "x": 1060,
+    "y": 112,
+    "z": 1077,
+    "width": 195,
+    "height": 92,
     "tabOrder": 7
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Variación índice %"
+                  "Property": "Bajadas"
                 }
               },
-              "queryRef": "Medidas.Variación índice %",
-              "nativeQueryRef": "Variación índice %"
+              "queryRef": "Medidas.Bajadas",
+              "nativeQueryRef": "Bajadas"
             }
           ]
         }

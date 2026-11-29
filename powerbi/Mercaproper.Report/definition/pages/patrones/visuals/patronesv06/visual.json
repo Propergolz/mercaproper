@@ -1,38 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv06",
   "position": {
-    "x": 216.0,
-    "y": 104,
-    "z": 6000,
-    "height": 260,
-    "width": 1040.0,
+    "x": 1008,
+    "y": 112,
+    "z": 1066,
+    "width": 248,
+    "height": 92,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Fecha"
-                }
-              },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -42,51 +23,15 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Subidas"
+                  "Property": "Días sin cambiar de precio"
                 }
               },
-              "queryRef": "Medidas.Subidas",
-              "nativeQueryRef": "Subidas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Bajadas"
-                }
-              },
-              "queryRef": "Medidas.Bajadas",
-              "nativeQueryRef": "Bajadas"
+              "queryRef": "Medidas.Días sin cambiar de precio",
+              "nativeQueryRef": "Días sin cambiar de precio"
             }
           ]
         }
       }
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Cambios por día (oleadas)'"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "drillFilterOtherVisuals": true
   }

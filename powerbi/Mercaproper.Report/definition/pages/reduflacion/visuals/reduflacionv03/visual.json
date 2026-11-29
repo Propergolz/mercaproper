@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "reduflacionv03",
   "position": {
-    "x": 680,
-    "y": 20,
-    "z": 3000,
-    "height": 64,
-    "width": 250,
+    "x": 216,
+    "y": 112,
+    "z": 1033,
+    "width": 1040,
+    "height": 260,
     "tabOrder": 3
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
         "Values": {
@@ -20,28 +20,112 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Productos"
                     }
                   },
-                  "Property": "Fecha"
+                  "Property": "Imagen"
                 }
               },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha",
-              "active": true
+              "queryRef": "Productos.Imagen",
+              "nativeQueryRef": "Imagen"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productos"
+                    }
+                  },
+                  "Property": "Producto"
+                }
+              },
+              "queryRef": "Productos.Producto",
+              "nativeQueryRef": "Producto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Fecha del cambio"
+                }
+              },
+              "queryRef": "Cambios.Fecha del cambio",
+              "nativeQueryRef": "Fecha del cambio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Cantidad antes"
+                }
+              },
+              "queryRef": "Cambios.Cantidad antes",
+              "nativeQueryRef": "Cantidad antes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Cantidad ahora"
+                }
+              },
+              "queryRef": "Cambios.Cantidad ahora",
+              "nativeQueryRef": "Cantidad ahora"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Precio antes"
+                }
+              },
+              "queryRef": "Cambios.Precio antes",
+              "nativeQueryRef": "Precio antes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Precio ahora"
+                }
+              },
+              "queryRef": "Cambios.Precio ahora",
+              "nativeQueryRef": "Precio ahora"
             }
           ]
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
-      "data": [
+      "grid": [
         {
           "properties": {
-            "mode": {
+            "imageHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
+                  "Value": "40D"
                 }
               }
             }
@@ -49,6 +133,84 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Casos de reduflación'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "soloReduflacion",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Cambios"
+              }
+            },
+            "Property": "reduflacion"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Cambios",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "reduflacion"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

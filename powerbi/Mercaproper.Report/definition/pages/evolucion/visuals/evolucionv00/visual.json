@@ -2,59 +2,49 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "evolucionv00",
   "position": {
-    "x": 216,
-    "y": 14,
-    "z": 0,
-    "width": 624,
-    "height": 88,
+    "x": 1006,
+    "y": 22,
+    "z": 1000,
+    "width": 250,
+    "height": 64,
     "tabOrder": 0
   },
   "visual": {
-    "visualType": "textbox",
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
-      "general": [
+      "data": [
         {
           "properties": {
-            "paragraphs": [
-              {
-                "textRuns": [
-                  {
-                    "value": "MERCADONA · VALENCIA",
-                    "textStyle": {
-                      "fontFamily": "Montserrat",
-                      "fontSize": "9pt",
-                      "fontWeight": "bold",
-                      "color": "#108261"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Evolución por categoría y producto",
-                    "textStyle": {
-                      "fontFamily": "Montserrat",
-                      "fontSize": "20pt",
-                      "fontWeight": "bold",
-                      "color": "#0A5848"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Elige una categoría, una subcategoría o productos concretos. Puedes buscar por nombre.",
-                    "textStyle": {
-                      "fontFamily": "Lato",
-                      "fontSize": "10pt",
-                      "color": "#17241F"
-                    }
-                  }
-                ]
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Between'"
+                }
               }
-            ]
+            }
           }
         }
       ]

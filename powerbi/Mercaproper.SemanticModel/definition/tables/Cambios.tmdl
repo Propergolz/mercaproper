@@ -137,8 +137,8 @@ table Cambios
 
 	column 'Orden tramo'
 		dataType: int64
-		isHidden
 		formatString: 0
+		isHidden
 		lineageTag: a49156f4-2d90-5abe-85bb-eff160667c75
 		summarizeBy: none
 		sourceColumn: Orden tramo
@@ -176,4 +176,3 @@ table Cambios
 				    Resultado
 
 	annotation PBI_ResultType = Table
-

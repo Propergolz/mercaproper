@@ -2,46 +2,37 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv05",
   "position": {
-    "x": 833.92,
-    "y": 680,
-    "z": 5000,
-    "width": 422.08,
-    "height": 30,
+    "x": 744,
+    "y": 112,
+    "z": 1055,
+    "width": 248,
+    "height": 92,
     "tabOrder": 5
   },
   "visual": {
-    "visualType": "textbox",
-    "objects": {
-      "general": [
-        {
-          "properties": {
-            "paragraphs": [
-              {
-                "horizontalTextAlignment": "right",
-                "textRuns": [
-                  {
-                    "value": "Datos: tienda.mercadona.es (CP 46001) e INE  ·  ",
-                    "textStyle": {
-                      "fontFamily": "Lato",
-                      "fontSize": "8pt",
-                      "color": "#5B6B64"
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
                     }
                   },
-                  {
-                    "value": "06",
-                    "textStyle": {
-                      "fontFamily": "Montserrat",
-                      "fontSize": "9pt",
-                      "fontWeight": "bold",
-                      "color": "#0A5848"
-                    }
-                  }
-                ]
-              }
-            ]
-          }
+                  "Property": "Bajadas"
+                }
+              },
+              "queryRef": "Medidas.Bajadas",
+              "nativeQueryRef": "Bajadas"
+            }
+          ]
         }
-      ]
-    }
+      }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

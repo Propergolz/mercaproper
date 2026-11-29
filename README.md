@@ -31,10 +31,11 @@ guardar nada, para no registrar bajas falsas. Si el Action falla, GitHub te avis
 | `catalogo.csv` | periodo continuo de un producto en el catálogo | Altas y bajas (`alta_inicial` = ya estaba el primer día) |
 | `cambios.csv` | cambio de precio o de cantidad | Subidas, bajadas, reduflación, tipo de bajada, días con el precio anterior |
 | `ipc.csv` | mes y ámbito | IPC de alimentos y bebidas no alcohólicas (INE), nacional y Comunitat Valenciana |
-| `cesta.csv` | producto de la cesta tipo | **Edítala** con tus productos (`id_producto`, `unidades`) |
+| `cesta.csv` | producto de la cesta tipo | **Edítala** con tus productos (`id_producto`, `unidades`, `descripcion`) |
+| `cesta_diaria.csv` | día y producto de la cesta | Coste de la cesta cada día (último precio conocido) |
 
-`precios.csv`, `capturas.csv` y `productos.csv` son la fuente. `catalogo.csv` y `cambios.csv`
-se regeneran enteros en cada captura.
+`precios.csv`, `capturas.csv` y `productos.csv` son la fuente. `catalogo.csv`, `cambios.csv` y
+`cesta_diaria.csv` se regeneran enteros en cada captura.
 
 ### Definiciones
 
@@ -53,13 +54,14 @@ Es un proyecto **PBIP**: abre `powerbi/Mercaproper.pbip` con Power BI Desktop. L
 desde `raw.githubusercontent.com`, así que en Power BI Service puedes programar la
 actualización diaria (por ejemplo a las 09:00) sin gateway.
 
-Páginas: Resumen (índice de precios), Categorías, Rankings, Evolución por categoría y
-producto (con imagen del producto), Frecuencia de cambios, Cuándo y cuánto suben (oleadas,
-día de la semana, tamaño del cambio, precios psicológicos), Marca propia, Reduflación y
-rebajas, Catálogo, Cesta de la compra y Mercadona frente al IPC.
+Páginas, pensadas para quien no es experto: Resumen, Categorías, Rankings (al pasar el ratón
+por un producto sale la evolución de su precio), Evolución por producto (con foto), Cesta de
+la compra, Cuándo cambian los precios, Marca propia, Reduflación y rebajas, Catálogo y
+Mercadona frente al IPC.
 
-Estilo: kit de marca de Ayuda Excel (tema `AyudaExcel.json` del informe): fondo crema, verdes
-y una gota de mostaza, Montserrat en titulares y Lato en el texto, logo a color en el pie.
+Estilo: kit de marca de Ayuda Excel (tema `AyudaExcel.json`): fondo crema, verdes y una gota de
+mostaza, Montserrat en titulares y Lato en el texto. Barra lateral verde con el logo y un
+botón por página (en Desktop, Ctrl + clic; en Power BI Service, clic normal).
 
 **Índice de precios**: media geométrica de (precio final / precio inicial) de los productos
 presentes el primer y el último día del periodo elegido, ×100. Es el mismo método que usa el
@@ -68,10 +70,9 @@ INE dentro de cada agregado elemental.
 Navegación: barra lateral verde con el logo arriba a la izquierda y un botón por página
 (en Desktop, Ctrl + clic; en Power BI Service, clic normal).
 
-**El informe ya se edita en Power BI Desktop**: `powerbi/` es la fuente buena.
-`tools/generar_pbip.py` creó la primera versión y **no** debe volver a ejecutarse (sobrescribe
-el informe). Los cambios por script se hacen sobre los ficheros existentes, como
-`tools/aplicar_navegacion.py`, que añade la barra lateral (cierra Desktop antes).
+El informe se genera con `python tools/generar_pbip.py` (cierra Power BI Desktop antes). Si
+cambias algo a mano en Desktop, dilo antes de volver a generarlo: el generador sobrescribe
+`powerbi/` y hay que pasar esos cambios al código.
 
 ## Uso local
 

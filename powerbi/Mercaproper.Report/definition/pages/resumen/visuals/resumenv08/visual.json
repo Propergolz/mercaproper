@@ -2,18 +2,36 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "resumenv08",
   "position": {
-    "x": 636.39,
-    "y": 104,
-    "z": 8000,
-    "width": 196.69,
-    "height": 96,
+    "x": 216,
+    "y": 220,
+    "z": 1088,
+    "width": 1040,
+    "height": 444,
     "tabOrder": 8
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
+            }
+          ]
+        },
+        "Y": {
           "projections": [
             {
               "field": {
@@ -23,16 +41,38 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Productos en catálogo"
+                  "Property": "Nivel de precios"
                 }
               },
-              "queryRef": "Medidas.Productos en catálogo",
-              "nativeQueryRef": "Productos en catálogo"
+              "queryRef": "Medidas.Nivel de precios",
+              "nativeQueryRef": "Nivel de precios"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nivel de precios (100 = primer día)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

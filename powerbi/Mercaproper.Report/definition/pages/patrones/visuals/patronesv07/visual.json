@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv07",
   "position": {
-    "x": 216.0,
-    "y": 380,
-    "z": 7000,
-    "height": 284,
-    "width": 337.66,
+    "x": 216,
+    "y": 220,
+    "z": 1077,
+    "width": 1040,
+    "height": 220,
     "tabOrder": 7
   },
   "visual": {
@@ -23,12 +23,11 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Día semana"
+                  "Property": "Fecha"
                 }
               },
-              "queryRef": "Calendario.Día semana",
-              "nativeQueryRef": "Día semana",
-              "active": true
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
             }
           ]
         },
@@ -66,6 +65,7 @@
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -80,14 +80,13 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Por día de la semana'"
+                  "Value": "'Cambios de precio cada día'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

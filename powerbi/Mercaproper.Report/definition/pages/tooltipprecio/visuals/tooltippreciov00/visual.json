@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tooltippreciov00",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "width": 320,
+    "height": 60,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Producto seleccionado"
+                }
+              },
+              "queryRef": "Medidas.Producto seleccionado",
+              "nativeQueryRef": "Producto seleccionado"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

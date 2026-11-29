@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "productosv01",
   "position": {
-    "x": 1114,
-    "y": 20,
-    "z": 1000,
+    "x": 814,
+    "y": 22,
+    "z": 1011,
+    "width": 250,
     "height": 64,
-    "width": 142,
     "tabOrder": 1
   },
   "visual": {
@@ -20,20 +20,20 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Productos"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "Tipo de marca"
+                  "Property": "Fecha"
                 }
               },
-              "queryRef": "Productos.Tipo de marca",
-              "nativeQueryRef": "Tipo de marca",
-              "active": true
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
             }
           ]
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -41,14 +41,13 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Between'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

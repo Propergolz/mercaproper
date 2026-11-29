@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv09",
   "position": {
-    "x": 918.34,
-    "y": 380,
-    "z": 9000,
-    "height": 284,
-    "width": 337.66,
+    "x": 744,
+    "y": 456,
+    "z": 1099,
+    "width": 512,
+    "height": 208,
     "tabOrder": 9
   },
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,12 +23,11 @@
                       "Entity": "Productos"
                     }
                   },
-                  "Property": "Terminación precio"
+                  "Property": "Categoría"
                 }
               },
-              "queryRef": "Productos.Terminación precio",
-              "nativeQueryRef": "Terminación precio",
-              "active": true
+              "queryRef": "Productos.Categoría",
+              "nativeQueryRef": "Categoría"
             }
           ]
         },
@@ -42,16 +41,35 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Productos activos"
+                  "Property": "Cambios por producto"
                 }
               },
-              "queryRef": "Medidas.Productos activos",
-              "nativeQueryRef": "Productos activos"
+              "queryRef": "Medidas.Cambios por producto",
+              "nativeQueryRef": "Cambios por producto"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Cambios por producto"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -66,14 +84,13 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Último dígito del precio actual'"
+                  "Value": "'Categorías que más cambian'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

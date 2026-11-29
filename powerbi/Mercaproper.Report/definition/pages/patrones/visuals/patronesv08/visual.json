@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv08",
   "position": {
-    "x": 567.17,
-    "y": 380,
-    "z": 8000,
-    "height": 284,
-    "width": 337.66,
+    "x": 216,
+    "y": 456,
+    "z": 1088,
+    "width": 512,
+    "height": 208,
     "tabOrder": 8
   },
   "visual": {
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Cambios"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "Tramo variación"
+                  "Property": "Día semana"
                 }
               },
-              "queryRef": "Cambios.Tramo variación",
-              "nativeQueryRef": "Tramo variación",
-              "active": true
+              "queryRef": "Calendario.Día semana",
+              "nativeQueryRef": "Día semana"
             }
           ]
         },
@@ -42,16 +41,31 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Nº cambios"
+                  "Property": "Subidas"
                 }
               },
-              "queryRef": "Medidas.Nº cambios",
-              "nativeQueryRef": "Nº cambios"
+              "queryRef": "Medidas.Subidas",
+              "nativeQueryRef": "Subidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Bajadas"
+                }
+              },
+              "queryRef": "Medidas.Bajadas",
+              "nativeQueryRef": "Bajadas"
             }
           ]
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -66,14 +80,13 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tamaño del cambio'"
+                  "Value": "'Por día de la semana'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

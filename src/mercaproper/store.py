@@ -89,6 +89,7 @@ def save(precios: pd.DataFrame, capturas: pd.DataFrame, productos: pd.DataFrame)
     write_csv(productos[PRODUCTOS_COLUMNS], "productos.csv")
     write_csv(catalogo, "catalogo.csv")
     write_csv(cambios, "cambios.csv")
+    write_csv(derive_cesta(precios, capturas), "cesta_diaria.csv")
 
 
 def _id_sort_key(series: pd.Series) -> pd.Series:
@@ -355,6 +356,38 @@ def _classify_drops(cambios: pd.DataFrame, precios: pd.DataFrame, variable: pd.S
         else:
             result[idx] = "en observación"
     return result
+
+
+def derive_cesta(precios: pd.DataFrame, capturas: pd.DataFrame) -> pd.DataFrame:
+    """Coste de cada producto de data/cesta.csv cada día capturado.
+
+    Si un día el producto no está a la venta se usa su último precio conocido, para que la
+    cesta no "abarate" por un producto que falta.
+    """
+    columns = ["fecha", "id_producto", "producto", "unidades", "precio", "coste"]
+    path = DATA / "cesta.csv"
+    if not path.exists() or precios.empty:
+        return pd.DataFrame(columns=columns)
+    cesta = pd.read_csv(path, dtype={"id_producto": str})
+    dates = pd.DataFrame({"fecha": sorted(capturas["fecha"])})
+    rows = []
+    for item in cesta.itertuples(index=False):
+        tramos = precios[precios["id_producto"] == item.id_producto].sort_values("fecha_desde")
+        if tramos.empty:
+            continue
+        joined = pd.merge_asof(
+            dates.assign(_f=pd.to_datetime(dates["fecha"])),
+            tramos.assign(_f=pd.to_datetime(tramos["fecha_desde"]))[["_f", "precio"]],
+            on="_f", direction="backward",
+        ).dropna(subset=["precio"])
+        joined["id_producto"] = item.id_producto
+        joined["producto"] = item.descripcion
+        joined["unidades"] = item.unidades
+        joined["coste"] = (joined["precio"] * item.unidades).round(2)
+        rows.append(joined[columns])
+    if not rows:
+        return pd.DataFrame(columns=columns)
+    return pd.concat(rows, ignore_index=True).sort_values(["fecha", "id_producto"])
 
 
 def finalize_productos(

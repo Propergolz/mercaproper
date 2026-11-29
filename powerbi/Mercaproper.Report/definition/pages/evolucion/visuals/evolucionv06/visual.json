@@ -1,19 +1,55 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "evolucionv06",
   "position": {
-    "x": 216.0,
-    "y": 180,
-    "z": 6000,
-    "height": 64,
-    "width": 236.36,
+    "x": 492,
+    "y": 368,
+    "z": 1066,
+    "width": 764,
+    "height": 296,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Precio"
+                }
+              },
+              "queryRef": "Medidas.Precio",
+              "nativeQueryRef": "Precio"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -23,32 +59,38 @@
                       "Entity": "Productos"
                     }
                   },
-                  "Property": "Subcategoría"
+                  "Property": "Producto"
                 }
               },
-              "queryRef": "Productos.Subcategoría",
-              "nativeQueryRef": "Subcategoría",
-              "active": true
+              "queryRef": "Productos.Producto",
+              "nativeQueryRef": "Producto"
             }
           ]
         }
       }
     },
-    "objects": {
-      "data": [
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
-            "mode": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Precio de cada producto (€)'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

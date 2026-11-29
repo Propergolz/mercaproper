@@ -1,19 +1,55 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "marcasv02",
   "position": {
-    "x": 942,
-    "y": 20,
-    "z": 2000,
-    "height": 64,
-    "width": 160,
+    "x": 216,
+    "y": 112,
+    "z": 1022,
+    "width": 680,
+    "height": 552,
     "tabOrder": 2
   },
   "visual": {
-    "visualType": "slicer",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Nivel de precios"
+                }
+              },
+              "queryRef": "Medidas.Nivel de precios",
+              "nativeQueryRef": "Nivel de precios"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -23,32 +59,38 @@
                       "Entity": "Productos"
                     }
                   },
-                  "Property": "Categoría"
+                  "Property": "Tipo de marca"
                 }
               },
-              "queryRef": "Productos.Categoría",
-              "nativeQueryRef": "Categoría",
-              "active": true
+              "queryRef": "Productos.Tipo de marca",
+              "nativeQueryRef": "Tipo de marca"
             }
           ]
         }
       }
     },
-    "objects": {
-      "data": [
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
-            "mode": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nivel de precios (100 = primer día)'"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

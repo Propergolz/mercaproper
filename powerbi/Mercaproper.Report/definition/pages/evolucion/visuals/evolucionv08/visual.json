@@ -1,198 +1,112 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "evolucionv08",
   "position": {
-    "x": 465.87,
-    "y": 104,
-    "z": 8000,
-    "height": 250,
-    "width": 790.13,
+    "x": 20,
+    "y": 20,
+    "z": 10,
+    "width": 160,
+    "height": 63,
     "tabOrder": 8
   },
   "visual": {
-    "visualType": "tableEx",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "Imagen"
-                }
-              },
-              "queryRef": "Productos.Imagen",
-              "nativeQueryRef": "Imagen"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "Producto"
-                }
-              },
-              "queryRef": "Productos.Producto",
-              "nativeQueryRef": "Producto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "Marca"
-                }
-              },
-              "queryRef": "Productos.Marca",
-              "nativeQueryRef": "Marca"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "Formato"
-                }
-              },
-              "queryRef": "Productos.Formato",
-              "nativeQueryRef": "Formato"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Precio inicial"
-                }
-              },
-              "queryRef": "Medidas.Precio inicial",
-              "nativeQueryRef": "Precio inicial"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Precio final"
-                }
-              },
-              "queryRef": "Medidas.Precio final",
-              "nativeQueryRef": "Precio final"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Variación producto %"
-                }
-              },
-              "queryRef": "Medidas.Variación producto %",
-              "nativeQueryRef": "Variación producto %"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Variación producto %"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
-      }
-    },
+    "visualType": "image",
     "objects": {
-      "grid": [
+      "general": [
         {
           "properties": {
-            "imageHeight": {
+            "imageUrl": {
               "expr": {
-                "Literal": {
-                  "Value": "64D"
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo-ayuda-excel-blanco.png"
                 }
               }
             }
           }
         }
       ],
-      "columnWidth": [
+      "imageScaling": [
         {
           "properties": {
-            "value": {
+            "imageScalingType": {
               "expr": {
                 "Literal": {
-                  "Value": "265.70615204538615D"
+                  "Value": "'Fit'"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "Productos.Producto"
           }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {}
         }
       ]
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Productos de la selección'"
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

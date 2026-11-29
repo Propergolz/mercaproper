@@ -2,153 +2,30 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "reduflacionv06",
   "position": {
-    "x": 216.0,
-    "y": 104,
-    "z": 6000,
-    "width": 1040.0,
-    "height": 250,
+    "x": 0,
+    "y": 0,
+    "z": 7,
+    "width": 200,
+    "height": 720,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "tableEx",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "Imagen"
-                }
-              },
-              "queryRef": "Productos.Imagen",
-              "nativeQueryRef": "Imagen"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "Producto"
-                }
-              },
-              "queryRef": "Productos.Producto",
-              "nativeQueryRef": "Producto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "Fecha del cambio"
-                }
-              },
-              "queryRef": "Cambios.Fecha del cambio",
-              "nativeQueryRef": "Fecha del cambio"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "Cantidad antes"
-                }
-              },
-              "queryRef": "Cambios.Cantidad antes",
-              "nativeQueryRef": "Cantidad antes"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "Cantidad ahora"
-                }
-              },
-              "queryRef": "Cambios.Cantidad ahora",
-              "nativeQueryRef": "Cantidad ahora"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "Precio antes"
-                }
-              },
-              "queryRef": "Cambios.Precio antes",
-              "nativeQueryRef": "Precio antes"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "Precio ahora"
-                }
-              },
-              "queryRef": "Cambios.Precio ahora",
-              "nativeQueryRef": "Precio ahora"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "Variación precio por kg-l"
-                }
-              },
-              "queryRef": "Cambios.Variación precio por kg-l",
-              "nativeQueryRef": "Variación precio por kg-l"
-            }
-          ]
-        }
-      }
-    },
-    "drillFilterOtherVisuals": true,
+    "visualType": "shape",
     "objects": {
-      "grid": [
+      "shape": [
         {
           "properties": {
-            "imageHeight": {
+            "tileShape": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "'rectangle'"
                 }
               }
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
+      ],
+      "fill": [
         {
           "properties": {
             "show": {
@@ -157,11 +34,109 @@
                   "Value": "true"
                 }
               }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0A5848'"
+                    }
+                  }
+                }
+              }
             },
-            "text": {
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "'Casos de reduflación'"
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -169,62 +144,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "soloReduflacion",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Cambios"
-              }
-            },
-            "Property": "reduflacion"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Cambios",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "reduflacion"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "true"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }
