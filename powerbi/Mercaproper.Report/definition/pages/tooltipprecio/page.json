@@ -6,5 +6,10 @@
   "height": 240,
   "width": 320,
   "type": "Tooltip",
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "pageBinding": {
+    "name": "bb091b53-3596-54ac-901e-4925e0d52005",
+    "type": "Tooltip",
+    "referenceScope": "Default"
+  }
 }

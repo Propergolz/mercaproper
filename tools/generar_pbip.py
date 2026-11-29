@@ -980,8 +980,11 @@ def write_report(base: Path) -> None:
                      "displayName": p.display, "displayOption": "FitToPage",
                      "height": p.height, "width": p.width}
         if p.kind == "tooltip":
+            # Microsoft: las páginas de tooltip necesitan un pageBinding con nombre único.
             page_json.update({"displayOption": "ActualSize", "type": "Tooltip",
-                              "visibility": "HiddenInViewMode"})
+                              "visibility": "HiddenInViewMode",
+                              "pageBinding": {"name": tag("binding", p.key), "type": "Tooltip",
+                                              "referenceScope": "Default"}})
         write_json(folder / "page.json", page_json)
         for v in p.visuals:
             write_json(folder / "visuals" / v["name"] / "visual.json", v)
