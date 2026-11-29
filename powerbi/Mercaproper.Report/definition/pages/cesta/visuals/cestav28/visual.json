@@ -3,7 +3,7 @@
   "name": "cestav28",
   "position": {
     "x": 12,
-    "y": 472,
+    "y": 428,
     "z": 128,
     "width": 176,
     "height": 38,
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Catálogo'"
+                  "Value": "'Reduflación y rebajas'"
                 }
               }
             },
@@ -334,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'catalogo'"
+                  "Value": "'reduflacion'"
                 }
               }
             }

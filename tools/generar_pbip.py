@@ -823,7 +823,13 @@ class Page:
         ox, oy, ow, oh = opener
         self.button(ox, oy, ow, oh, opener_label, {
             "show": lit("true"), "type": lit("'Bookmark'"), "bookmark": lit(f"'{on}'")},
-            fill=VERDE_100, font=VERDE_900, hover=LINEA, z=z0 - 1)
+            fill=VERDE_100, font=VERDE_900, hover=LINEA, z=z0 - 2)
+        # Mismo botón encima, en verde oscuro, visible solo con el panel abierto: al pulsarlo
+        # otra vez se cierra (Power BI no tiene botones de alternar).
+        self.button(ox, oy, ow, oh, opener_label, {
+            "show": lit("true"), "type": lit("'Bookmark'"), "bookmark": lit(f"'{off}'")},
+            fill=VERDE_900, font=BLANCO, hover=VERDE_700, name=nm("BotonActivo"), hidden=True,
+            z=z0 - 1)
 
         types = {v["name"]: v["visual"]["visualType"] for v in self.visuals if v["name"] in names}
         for bm, display_name, hide in ((on, opener_label, False), (off, "Cerrar " + title, True)):

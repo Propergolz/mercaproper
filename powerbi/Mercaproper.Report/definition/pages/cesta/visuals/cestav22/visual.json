@@ -3,7 +3,7 @@
   "name": "cestav22",
   "position": {
     "x": 12,
-    "y": 208,
+    "y": 164,
     "z": 122,
     "width": 176,
     "height": 38,
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Rankings'"
+                  "Value": "'Categorías'"
                 }
               }
             },
@@ -334,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'productos'"
+                  "Value": "'categorias'"
                 }
               }
             }

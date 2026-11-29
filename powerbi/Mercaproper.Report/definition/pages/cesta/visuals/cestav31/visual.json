@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav31",
   "position": {
-    "x": 836,
-    "y": 676,
+    "x": 20,
+    "y": 672,
     "z": 1341,
-    "width": 420,
-    "height": 28,
+    "width": 160,
+    "height": 32,
     "tabOrder": 31
   },
   "visual": {
@@ -17,23 +17,14 @@
           "properties": {
             "paragraphs": [
               {
-                "horizontalTextAlignment": "right",
                 "textRuns": [
                   {
-                    "value": "Datos: tienda.mercadona.es e INE  ·  ",
-                    "textStyle": {
-                      "fontFamily": "Lato",
-                      "fontSize": "8pt",
-                      "color": "#5B6B64"
-                    }
-                  },
-                  {
-                    "value": "05",
+                    "value": "ayudaexcel.com",
                     "textStyle": {
                       "fontFamily": "Montserrat",
                       "fontSize": "9pt",
-                      "fontWeight": "bold",
-                      "color": "#0A5848"
+                      "color": "#F0B44C",
+                      "fontWeight": "bold"
                     }
                   }
                 ]

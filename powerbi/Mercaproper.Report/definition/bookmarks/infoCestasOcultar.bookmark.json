@@ -10,7 +10,8 @@
       "infoCestasCol0",
       "infoCestasCol1",
       "infoCestasIdeaFondo",
-      "infoCestasIdea"
+      "infoCestasIdea",
+      "infoCestasBotonActivo"
     ],
     "applyOnlyToTargetVisuals": true,
     "suppressData": true,
@@ -79,6 +80,15 @@
           "infoCestasIdea": {
             "singleVisual": {
               "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "infoCestasBotonActivo": {
+            "singleVisual": {
+              "visualType": "actionButton",
               "objects": {},
               "display": {
                 "mode": "hidden"
