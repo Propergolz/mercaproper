@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Power BI: caché local y ajustes de usuario del proyecto PBIP
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

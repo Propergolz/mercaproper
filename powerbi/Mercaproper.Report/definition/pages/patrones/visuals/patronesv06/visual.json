@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "patronesv06",
+  "position": {
+    "x": 433,
+    "y": 420,
+    "z": 6000,
+    "width": 413,
+    "height": 290,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Tramo variación"
+                }
+              },
+              "queryRef": "Cambios.Tramo variación",
+              "nativeQueryRef": "Tramo variación"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Nº cambios"
+                }
+              },
+              "queryRef": "Medidas.Nº cambios",
+              "nativeQueryRef": "Nº cambios"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tamaño del cambio'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

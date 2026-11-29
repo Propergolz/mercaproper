@@ -1,0 +1,71 @@
+table PreciosDiarios
+	lineageTag: cfa40758-a7ca-5942-9a23-eea43c3ab8e4
+
+	column id_producto
+		dataType: string
+		lineageTag: 3c34a933-7d0b-5663-a010-64ecaad01c23
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 56a4bd80-1861-5ad3-ad1a-7b120306d070
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column precio
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: e968b788-d364-5f80-9a64-a92a186b5fe2
+		summarizeBy: none
+		sourceColumn: precio
+
+	column precio_referencia
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: 46188c32-2680-5b1c-afd3-b0210b4b68e4
+		summarizeBy: none
+		sourceColumn: precio_referencia
+
+	column precio_comparable
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: bec87064-c4ad-5368-b800-d0f0891cecd9
+		summarizeBy: none
+		sourceColumn: precio_comparable
+
+	column cantidad_unidad
+		dataType: double
+		formatString: 0.###
+		lineageTag: daa4b092-cdb1-582d-ac62-e2488fda2260
+		summarizeBy: none
+		sourceColumn: cantidad_unidad
+
+	partition PreciosDiarios = m
+		mode: import
+		source =
+				let
+				    Tramos = LeerCsv("precios.csv", {
+				        {"fecha_desde", type date}, {"fecha_hasta", type date}, {"precio", type number},
+				        {"precio_referencia", type number}, {"cantidad_unidad", type number}}),
+				    Variables = List.Buffer(
+				        Table.SelectRows(
+				            LeerCsv("productos.csv", {{"peso_variable", type logical}}),
+				            each [peso_variable] = true)[id_producto]),
+				    Comparable = Table.AddColumn(Tramos, "precio_comparable",
+				        each if List.Contains(Variables, [id_producto]) then [precio_referencia] else [precio],
+				        type number),
+				    Fechas = Table.AddColumn(Comparable, "fecha",
+				        each List.Dates([fecha_desde], Duration.Days([fecha_hasta] - [fecha_desde]) + 1,
+				            #duration(1, 0, 0, 0))),
+				    Expandido = Table.ExpandListColumn(Fechas, "fecha"),
+				    Tipado = Table.TransformColumnTypes(Expandido, {{"fecha", type date}}),
+				    Resultado = Table.SelectColumns(Tipado, {"id_producto", "fecha", "precio",
+				        "precio_referencia", "precio_comparable", "cantidad_unidad"})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table

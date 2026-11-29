@@ -1,0 +1,28 @@
+relationship f4c55d8b-c250-5234-b00e-3e833fc08b28
+	fromColumn: PreciosDiarios.id_producto
+	toColumn: Productos.id_producto
+
+relationship df116a56-9208-51f6-ad90-3f6760185eda
+	fromColumn: PreciosDiarios.fecha
+	toColumn: Calendario.Fecha
+
+relationship bd50ec7d-02c8-59c6-8bf3-3a845ab0cb98
+	fromColumn: Cambios.id_producto
+	toColumn: Productos.id_producto
+
+relationship b07ec0e6-cdd1-5130-9350-9772503a4a02
+	fromColumn: Cambios.fecha
+	toColumn: Calendario.Fecha
+
+relationship c0f02170-a7ad-5780-8a88-29b006bd0fd3
+	fromColumn: Catalogo.id_producto
+	toColumn: Productos.id_producto
+
+relationship 259dfd84-d5a5-5753-ad7d-412f0ec4c9b3
+	fromColumn: Catalogo.fecha_alta
+	toColumn: Calendario.Fecha
+
+relationship 9f208bd5-f4b0-5b78-ba0f-60be8fc34424
+	isActive: false
+	fromColumn: Catalogo.fecha_baja
+	toColumn: Calendario.Fecha

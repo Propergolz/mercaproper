@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "marcasv06",
+  "position": {
+    "x": 840,
+    "y": 430,
+    "z": 6000,
+    "width": 430,
+    "height": 280,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Productos"
+                    }
+                  },
+                  "Property": "Tipo de marca"
+                }
+              },
+              "queryRef": "Productos.Tipo de marca",
+              "nativeQueryRef": "Tipo de marca"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% subidas"
+                }
+              },
+              "queryRef": "Medidas.% subidas",
+              "nativeQueryRef": "% subidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cambios por producto"
+                }
+              },
+              "queryRef": "Medidas.Cambios por producto",
+              "nativeQueryRef": "Cambios por producto"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Subidas y cambios'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+table IPC
+	lineageTag: 62fa7524-ad38-5c32-a249-276b74b1791c
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 23aa914a-c59c-5691-a556-c70456d24414
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ambito
+		dataType: string
+		lineageTag: e913a14c-9284-5bc6-9950-63f97eada523
+		summarizeBy: none
+		sourceColumn: ambito
+
+	column serie
+		dataType: string
+		lineageTag: 130cc772-b8f8-5e05-8174-a25e8fe0c459
+		summarizeBy: none
+		sourceColumn: serie
+
+	column indice
+		dataType: double
+		formatString: 0.000
+		lineageTag: c457a41f-4747-547f-ab2d-c9ef230b8a18
+		summarizeBy: none
+		sourceColumn: indice
+
+	partition IPC = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("ipc.csv", {{"fecha", type date}, {"indice", type number}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

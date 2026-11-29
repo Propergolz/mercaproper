@@ -1,0 +1,21 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["LeerCsv", "Productos", "PreciosDiarios", "Cambios", "Catalogo", "Capturas", "IPC", "Cesta", "Calendario", "Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Productos
+ref table PreciosDiarios
+ref table Cambios
+ref table Catalogo
+ref table Capturas
+ref table IPC
+ref table Cesta
+ref table Calendario
+ref table Medidas

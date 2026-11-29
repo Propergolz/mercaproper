@@ -1,0 +1,31 @@
+table Cesta
+	lineageTag: a731acb3-d1ad-577e-9ec8-443ec3b52702
+
+	column id_producto
+		dataType: string
+		lineageTag: 3a91dfd3-7143-5c37-b681-0c3058d1b0bf
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column unidades
+		dataType: double
+		formatString: 0.##
+		lineageTag: 683cd931-04b5-5110-8a50-e545a2fe86bb
+		summarizeBy: none
+		sourceColumn: unidades
+
+	column descripcion
+		dataType: string
+		lineageTag: c85e6516-2e5f-5676-88ad-4bf6d0d49767
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	partition Cesta = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("cesta.csv", {{"unidades", type number}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

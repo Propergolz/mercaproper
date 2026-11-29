@@ -1,0 +1,68 @@
+table Catalogo
+	lineageTag: bb120869-2471-5781-9173-fc2204f13998
+
+	column id_producto
+		dataType: string
+		lineageTag: dff6c909-9521-52c0-b8c1-7df069a9bd48
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column periodo
+		dataType: int64
+		formatString: 0
+		lineageTag: 00ef7b19-8531-55f9-9d64-8f7559b1e2fc
+		summarizeBy: none
+		sourceColumn: periodo
+
+	column fecha_alta
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0ba31239-851c-5ed5-8a33-74d51d9b2d57
+		summarizeBy: none
+		sourceColumn: fecha_alta
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultima_fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6f70f49a-d702-5ec1-bd3c-d52f68e1d4e4
+		summarizeBy: none
+		sourceColumn: ultima_fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fecha_baja
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9163f862-f93f-5798-8108-f11897618f54
+		summarizeBy: none
+		sourceColumn: fecha_baja
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column alta_inicial
+		dataType: boolean
+		lineageTag: a061f6f8-413b-56c1-b0cb-3fc5893550b5
+		summarizeBy: none
+		sourceColumn: alta_inicial
+
+	column dias_en_catalogo
+		dataType: int64
+		formatString: 0
+		lineageTag: 870fbbad-003e-5904-b677-9b8362f71d59
+		summarizeBy: none
+		sourceColumn: dias_en_catalogo
+
+	partition Catalogo = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("catalogo.csv", {
+				        {"periodo", Int64.Type}, {"fecha_alta", type date}, {"ultima_fecha", type date},
+				        {"fecha_baja", type date}, {"alta_inicial", type logical},
+				        {"dias_en_catalogo", Int64.Type}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,124 @@
+table Productos
+	lineageTag: b3c053a2-1417-5c44-96d6-a28cf8472732
+
+	column id_producto
+		dataType: string
+		lineageTag: 258afe06-9954-5077-89b5-f888fb1e0e4d
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column producto
+		dataType: string
+		lineageTag: 2561b733-f45d-5f8e-ba79-636653fc11f6
+		summarizeBy: none
+		sourceColumn: producto
+
+	column marca
+		dataType: string
+		lineageTag: 87a57137-00a7-543f-9076-901d19d931d8
+		summarizeBy: none
+		sourceColumn: marca
+
+	column 'Tipo de marca'
+		dataType: string
+		lineageTag: 1c0b4f90-9871-5392-a713-e60192254b59
+		summarizeBy: none
+		sourceColumn: Tipo de marca
+
+	column peso_variable
+		dataType: boolean
+		lineageTag: bad1966d-549d-59ca-af86-4a40275a8db3
+		summarizeBy: none
+		sourceColumn: peso_variable
+
+	column formato_envase
+		dataType: string
+		lineageTag: 1299a873-180c-5ff0-8fd6-09f530cc1515
+		summarizeBy: none
+		sourceColumn: formato_envase
+
+	column unidad_venta
+		dataType: string
+		lineageTag: a4273958-20d5-5c02-8028-ec74a6b12af3
+		summarizeBy: none
+		sourceColumn: unidad_venta
+
+	column categoria
+		dataType: string
+		lineageTag: de051580-e9ea-5112-ae63-58260e542f2a
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column subcategoria
+		dataType: string
+		lineageTag: c608fcff-4fbe-5a78-9151-52c1969ace44
+		summarizeBy: none
+		sourceColumn: subcategoria
+
+	column primera_fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ce3f9ea3-4d0f-5df5-897d-7252c213fc85
+		summarizeBy: none
+		sourceColumn: primera_fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ultima_fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 830c39e6-88cb-5730-88f9-8c2e6dc84274
+		summarizeBy: none
+		sourceColumn: ultima_fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column activo
+		dataType: boolean
+		lineageTag: d4e0330e-8c24-52ba-b7fd-cc660cdb164c
+		summarizeBy: none
+		sourceColumn: activo
+
+	column precio_actual
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: 8af241a8-0960-5e4f-8c29-89808d33174e
+		summarizeBy: none
+		sourceColumn: precio_actual
+
+	column precio_referencia_actual
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: d417b65a-a546-5a95-8e03-9264c69fbbdc
+		summarizeBy: none
+		sourceColumn: precio_referencia_actual
+
+	column 'Terminación precio'
+		dataType: int64
+		formatString: 0
+		lineageTag: b80c46ef-2fec-56cd-b26c-62e704a6c946
+		summarizeBy: none
+		sourceColumn: Terminación precio
+
+	partition Productos = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("productos.csv", {
+				        {"marca_propia", type logical}, {"peso_variable", type logical}, {"activo", type logical},
+				        {"primera_fecha", type date}, {"ultima_fecha", type date},
+				        {"precio_actual", type number}, {"precio_referencia_actual", type number}}),
+				    Marca = Table.ReplaceValue(Origen, null, "(sin marca)", Replacer.ReplaceValue, {"marca"}),
+				    TipoMarca = Table.AddColumn(Marca, "Tipo de marca",
+				        each if [marca_propia] = true then "Marca propia" else "Otras marcas", type text),
+				    Terminacion = Table.AddColumn(TipoMarca, "Terminación precio",
+				        each if [precio_actual] = null then null
+				             else Number.Mod(Number.Round([precio_actual] * 100), 10), Int64.Type),
+				    Resultado = Table.SelectColumns(Terminacion, {"id_producto", "producto", "marca", "Tipo de marca",
+				        "peso_variable", "formato_envase", "unidad_venta", "categoria", "subcategoria",
+				        "primera_fecha", "ultima_fecha", "activo", "precio_actual", "precio_referencia_actual",
+				        "Terminación precio"})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table

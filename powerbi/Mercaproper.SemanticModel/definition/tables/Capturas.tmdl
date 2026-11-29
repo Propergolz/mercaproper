@@ -1,0 +1,28 @@
+table Capturas
+	lineageTag: 09e5b606-d5f4-5fff-acc7-fb782e544c36
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3fd64443-ab53-5ebc-a658-f421e5a39d3a
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column productos
+		dataType: int64
+		formatString: 0
+		lineageTag: 72cb1f53-1a5f-5918-9f2b-3d1062f51c5c
+		summarizeBy: none
+		sourceColumn: productos
+
+	partition Capturas = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("capturas.csv", {{"fecha", type date}, {"productos", Int64.Type}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

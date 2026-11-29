@@ -1,0 +1,178 @@
+table Cambios
+	lineageTag: 0d04052c-9b75-5c4f-8abc-a56b642b8bf7
+
+	column id_producto
+		dataType: string
+		lineageTag: 1bc73064-6689-5d72-a468-e33b0e4b9cac
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d86e3004-be35-5a77-ad6d-c516f45d31e4
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column peso_variable
+		dataType: boolean
+		lineageTag: c8bef6d2-f79a-5f51-abb7-3a36125e3989
+		summarizeBy: none
+		sourceColumn: peso_variable
+
+	column precio_anterior
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: dd04cb35-147b-5206-a591-a3fcca97eb63
+		summarizeBy: none
+		sourceColumn: precio_anterior
+
+	column precio_nuevo
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: c7ebf00d-f4e9-53c3-af2d-91498ae7550e
+		summarizeBy: none
+		sourceColumn: precio_nuevo
+
+	column diferencia
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: df3255bb-5404-5c2f-afad-d6b2e8455fed
+		summarizeBy: none
+		sourceColumn: diferencia
+
+	column variacion_pct
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bd8fd0c1-9c61-5a14-b8b7-db8b5234b91a
+		summarizeBy: none
+		sourceColumn: variacion_pct
+
+	column precio_referencia_anterior
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: a64cdb5c-0692-52a3-9ed9-f8631e240183
+		summarizeBy: none
+		sourceColumn: precio_referencia_anterior
+
+	column precio_referencia_nuevo
+		dataType: double
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		lineageTag: ca58176b-38cb-5a32-8891-ec52f0e638ea
+		summarizeBy: none
+		sourceColumn: precio_referencia_nuevo
+
+	column variacion_referencia_pct
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 60553962-6ed5-55b9-9fe9-f6a78db5ee53
+		summarizeBy: none
+		sourceColumn: variacion_referencia_pct
+
+	column cantidad_anterior
+		dataType: double
+		formatString: 0.###
+		lineageTag: 4c26025c-1e18-5fd7-b030-cad5522130b5
+		summarizeBy: none
+		sourceColumn: cantidad_anterior
+
+	column cantidad_nueva
+		dataType: double
+		formatString: 0.###
+		lineageTag: 57332404-d337-5095-9b2e-9e8ab6933cf0
+		summarizeBy: none
+		sourceColumn: cantidad_nueva
+
+	column formato_cantidad
+		dataType: string
+		lineageTag: 909422a8-e234-5017-8cc3-39b645eca3df
+		summarizeBy: none
+		sourceColumn: formato_cantidad
+
+	column tipo
+		dataType: string
+		lineageTag: b92342c6-1381-51ee-9449-6e3db7fd746d
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column cambio_cantidad
+		dataType: boolean
+		lineageTag: 251045b5-259f-5bd0-bcd3-3ec0077be95d
+		summarizeBy: none
+		sourceColumn: cambio_cantidad
+
+	column reduflacion
+		dataType: boolean
+		lineageTag: de90442a-b164-59d6-8f70-c1d6e0006347
+		summarizeBy: none
+		sourceColumn: reduflacion
+
+	column dias_precio_anterior
+		dataType: int64
+		formatString: 0
+		lineageTag: 6218431a-d94f-598a-a714-a5ace4c60d37
+		summarizeBy: none
+		sourceColumn: dias_precio_anterior
+
+	column tras_ausencia
+		dataType: boolean
+		lineageTag: 8831a3cb-6cf5-5461-bf22-f593243a0441
+		summarizeBy: none
+		sourceColumn: tras_ausencia
+
+	column resultado_bajada
+		dataType: string
+		lineageTag: ec039f1f-458e-5943-ba41-448bc28e8df1
+		summarizeBy: none
+		sourceColumn: resultado_bajada
+
+	column 'Tramo variación'
+		dataType: string
+		lineageTag: 065e44cd-c36f-58c2-af06-b5346969e21e
+		summarizeBy: none
+		sourceColumn: Tramo variación
+		sortByColumn: 'Orden tramo'
+
+	column 'Orden tramo'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a49156f4-2d90-5abe-85bb-eff160667c75
+		summarizeBy: none
+		sourceColumn: Orden tramo
+
+	partition Cambios = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("cambios.csv", {
+				        {"fecha", type date}, {"peso_variable", type logical},
+				        {"precio_anterior", type number}, {"precio_nuevo", type number},
+				        {"diferencia", type number}, {"variacion_pct", type number},
+				        {"precio_referencia_anterior", type number}, {"precio_referencia_nuevo", type number},
+				        {"variacion_referencia_pct", type number}, {"cantidad_anterior", type number},
+				        {"cantidad_nueva", type number}, {"cambio_cantidad", type logical},
+				        {"reduflacion", type logical}, {"dias_precio_anterior", Int64.Type},
+				        {"tras_ausencia", type logical}}),
+				    Orden = Table.AddColumn(Origen, "Orden tramo", each
+				        let v = [variacion_pct] in
+				        if v = null or v = 0 then null
+				        else if v < -0.2 then 1 else if v < -0.1 then 2 else if v < -0.05 then 3
+				        else if v < 0 then 4 else if v <= 0.05 then 5 else if v <= 0.1 then 6
+				        else if v <= 0.2 then 7 else 8, Int64.Type),
+				    Tramo = Table.AddColumn(Orden, "Tramo variación", each
+				        if [Orden tramo] = null then null else
+				        {"< -20 %", "-20 a -10 %", "-10 a -5 %", "-5 a 0 %", "0 a 5 %", "5 a 10 %",
+				         "10 a 20 %", "> 20 %"}{[Orden tramo] - 1}, type text),
+				    Resultado = Table.SelectColumns(Tramo, {"id_producto", "fecha", "peso_variable",
+				        "precio_anterior", "precio_nuevo", "diferencia", "variacion_pct",
+				        "precio_referencia_anterior", "precio_referencia_nuevo", "variacion_referencia_pct",
+				        "cantidad_anterior", "cantidad_nueva", "formato_cantidad", "tipo", "cambio_cantidad",
+				        "reduflacion", "dias_precio_anterior", "tras_ausencia", "resultado_bajada",
+				        "Tramo variación", "Orden tramo"})
+				in
+				    Resultado
+
+	annotation PBI_ResultType = Table

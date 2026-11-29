@@ -1,0 +1,72 @@
+table Calendario
+	lineageTag: cc4ab18e-ae75-53ad-ad3b-807e0631b24e
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 02def1dc-0907-5747-8e5d-a133edc95dfc
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Año'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26e4cb06-e9b4-5ec7-84f0-94d838f05cb0
+		summarizeBy: none
+		sourceColumn: Año
+
+	column Mes
+		dataType: string
+		lineageTag: eec9581b-0bc0-51c7-98d5-4c506d2c8b13
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column 'Inicio de mes'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 173bd8dc-cd4a-5d72-93fc-01c1de0b55b8
+		summarizeBy: none
+		sourceColumn: Inicio de mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Día semana num'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 37f5a1d2-a1e9-5306-aa27-73491b9a4678
+		summarizeBy: none
+		sourceColumn: Día semana num
+
+	column 'Día semana'
+		dataType: string
+		lineageTag: 0a842f81-688e-5531-90d0-33f9643fed13
+		summarizeBy: none
+		sourceColumn: Día semana
+		sortByColumn: 'Día semana num'
+
+	partition Calendario = m
+		mode: import
+		source =
+				let
+				    Capturas = LeerCsv("capturas.csv", {{"fecha", type date}}),
+				    Inicio = List.Min(Capturas[fecha]),
+				    Fin = List.Max(Capturas[fecha]),
+				    Lista = List.Dates(Inicio, Duration.Days(Fin - Inicio) + 1, #duration(1, 0, 0, 0)),
+				    Tabla = Table.FromList(Lista, Splitter.SplitByNothing(), {"Fecha"}),
+				    Tipado = Table.TransformColumnTypes(Tabla, {{"Fecha", type date}}),
+				    Anio = Table.AddColumn(Tipado, "Año", each Date.Year([Fecha]), Int64.Type),
+				    Mes = Table.AddColumn(Anio, "Mes", each Text.From(Date.Year([Fecha])) & "-"
+				        & Text.PadStart(Text.From(Date.Month([Fecha])), 2, "0"), type text),
+				    InicioMes = Table.AddColumn(Mes, "Inicio de mes", each Date.StartOfMonth([Fecha]), type date),
+				    DiaNum = Table.AddColumn(InicioMes, "Día semana num",
+				        each Date.DayOfWeek([Fecha], Day.Monday) + 1, Int64.Type),
+				    Dia = Table.AddColumn(DiaNum, "Día semana", each
+				        {"lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"}
+				        {Date.DayOfWeek([Fecha], Day.Monday)}, type text)
+				in
+				    Dia
+
+	annotation PBI_ResultType = Table

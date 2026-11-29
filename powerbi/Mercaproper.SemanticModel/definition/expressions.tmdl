@@ -1,0 +1,16 @@
+expression LeerCsv =
+		(archivo as text, tipos as list) as table =>
+		let
+		    Origen = Csv.Document(
+		        Web.Contents("https://raw.githubusercontent.com",
+		            [RelativePath = "Propergolz/mercaproper/main/data/" & archivo]),
+		        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Cabeceras = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+		    SinVacios = Table.ReplaceValue(Cabeceras, "", null, Replacer.ReplaceValue,
+		        Table.ColumnNames(Cabeceras)),
+		    Tipado = Table.TransformColumnTypes(SinVacios, tipos, "en-US")
+		in
+		    Tipado
+	lineageTag: 1050f71c-2103-55f1-bc52-cf46bbf77d82
+
+	annotation PBI_ResultType = Function
