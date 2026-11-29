@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.0.0/schema.json",
+  "displayName": "ⓘ  ¿En qué se diferencian?",
+  "name": "infoCestasMostrar",
+  "options": {
+    "targetVisualNames": [
+      "infoCestasFondo",
+      "infoCestasTitulo",
+      "infoCestasCerrar",
+      "infoCestasCol0",
+      "infoCestasCol1",
+      "infoCestasIdeaFondo",
+      "infoCestasIdea"
+    ],
+    "applyOnlyToTargetVisuals": true,
+    "suppressData": true,
+    "suppressActiveSection": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "cesta",
+    "sections": {
+      "cesta": {
+        "visualContainers": {
+          "infoCestasFondo": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "infoCestasTitulo": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "infoCestasCerrar": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "infoCestasCol0": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "infoCestasCol1": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "infoCestasIdeaFondo": {
+            "singleVisual": {
+              "visualType": "shape",
+              "objects": {}
+            }
+          },
+          "infoCestasIdea": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

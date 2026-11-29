@@ -586,6 +586,7 @@ class Page:
         self.key, self.display, self.title = key, display, title
         self.kind, self.width, self.height = kind, width, height
         self.visuals: list[dict] = []
+        self.bookmarks: list[dict] = []
         if kind == "normal":
             right = self._slicers(slicers)
             self.textbox(X0, 14, right - X0 - 16, 92, paragraphs(
@@ -678,10 +679,11 @@ class Page:
         }, z=100)
 
     # -- visuales -----------------------------------------------------------
-    def textbox(self, x: int, y: int, w: int, h: int, paras: list) -> None:
+    def textbox(self, x: int, y: int, w: int, h: int, paras: list, *, name: str | None = None,
+                hidden: bool = False, z: int | None = None) -> None:
         self._raw(x, y, w, h, {"visualType": "textbox",
                                "objects": {"general": [{"properties": {"paragraphs": paras}}]},
-                               "visualContainerObjects": PLAIN})
+                               "visualContainerObjects": PLAIN}, name=name, hidden=hidden, z=z)
 
     def add(self, vtype: str, x: int, y: int, w: int, h: int, buckets: dict, *,
             title: str | None = None, sort: tuple[dict, str] | None = None,
@@ -711,24 +713,135 @@ class Page:
             visual["visualContainerObjects"] = vco
         self._raw(x, y, w, h, visual, filters=filters)
 
-    def cards(self, measures: list[str], y: int = Y0, h: int = 92) -> None:
-        w = split(len(measures))
+    def cards(self, measures: list[str], y: int = Y0, h: int = 92, total: int = CW) -> None:
+        w = split(len(measures), total)
         for i, m in enumerate(measures):
             self.add("card", X0 + i * (w + G), y, w, h, {"Values": [mea(m)]})
 
     def _raw(self, x: float, y: float, w: float, h: float, visual: dict,
-             filters: list | None = None, z: int | None = None) -> None:
+             filters: list | None = None, z: int | None = None, name: str | None = None,
+             hidden: bool = False) -> None:
         n = len(self.visuals)
         container = {
             "$schema": f"{SCHEMA}/visualContainer/1.0.0/schema.json",
-            "name": f"{self.key}v{n:02d}",
+            "name": name or f"{self.key}v{n:02d}",
             "position": {"x": x, "y": y, "z": (z if z is not None else 1000 + n * 10) + n,
                          "width": w, "height": h, "tabOrder": n},
             "visual": visual,
         }
         if filters:
             container["filterConfig"] = {"filters": filters}
+        if hidden:
+            container["isHidden"] = True
         self.visuals.append(container)
+
+    # -- botones y panel desplegable -------------------------------------------
+    def button(self, x: int, y: int, w: int, h: int, label: str, link: dict, *, fill: str,
+               font: str, hover: str, name: str | None = None, hidden: bool = False,
+               z: int | None = None) -> None:
+        """Botón con texto, esquinas suaves y una acción (marcador o página)."""
+        self._raw(x, y, w, h, {
+            "visualType": "actionButton",
+            "objects": {
+                "icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}},
+                         {"properties": {"show": lit("false"), "placement": lit("'left'")}}],
+                "shape": [{"properties": {"tileShape": lit("'rectangleRounded'"),
+                                          "roundEdge": lit("3L")}},
+                          {"properties": {"tileShape": lit("'rectangleRounded'")},
+                           "selector": {"id": "default"}}],
+                "outline": [{"properties": {"show": lit("false")}}],
+                "fill": [
+                    {"properties": {"show": lit("true")}},
+                    {"properties": {"fillColor": color(fill), "transparency": lit("0D")},
+                     "selector": {"id": "default"}},
+                    {"properties": {"fillColor": color(hover), "transparency": lit("0D")},
+                     "selector": {"id": "hover"}},
+                ],
+                "text": [
+                    {"properties": {"show": lit("true")}},
+                    {"properties": {
+                        "text": text(label), "fontColor": color(font), "fontSize": lit("10D"),
+                        "fontFamily": lit("'Montserrat'"), "bold": lit("true"),
+                        "horizontalAlignment": lit("'center'"),
+                    }, "selector": {"id": "default"}},
+                ],
+            },
+            "visualContainerObjects": {**PLAIN, "visualLink": [{"properties": link}]},
+        }, name=name, hidden=hidden, z=z)
+
+    def info_panel(self, key: str, x: int, y: int, w: int, h: int, opener: tuple[int, int, int, int],
+                   opener_label: str, title: str, columns: list[tuple[str, list[tuple[str, str]]]],
+                   idea: str) -> None:
+        """Panel oculto que se despliega con un botón y se cierra con otro (dos marcadores)."""
+        on, off = f"{key}Mostrar", f"{key}Ocultar"
+        names: list[str] = []
+
+        def nm(suffix: str) -> str:
+            names.append(f"{key}{suffix}")
+            return names[-1]
+
+        z0 = 50000
+        self._raw(x, y, w, h, {"visualType": "shape", "objects": {
+            "shape": [{"properties": {"tileShape": lit("'rectangle'")}}],
+            "fill": [{"properties": {"show": lit("true")}},
+                     {"properties": {"fillColor": color(BLANCO), "transparency": lit("0D")},
+                      "selector": {"id": "default"}}],
+            "outline": [{"properties": {"show": lit("true"), "lineColor": color(VERDE_900),
+                                        "weight": lit("2D")}}],
+        }, "visualContainerObjects": PLAIN}, name=nm("Fondo"), hidden=True, z=z0)
+        self.textbox(x + 24, y + 16, w - 200, 40, paragraphs(
+            (title, TITULAR, "16pt", True, VERDE_900)), name=nm("Titulo"), hidden=True, z=z0 + 1)
+        self.button(x + w - 140, y + 18, 116, 34, "Cerrar  ✕", {
+            "show": lit("true"), "type": lit("'Bookmark'"), "bookmark": lit(f"'{off}'")},
+            fill=VERDE_900, font=BLANCO, hover=VERDE_700, name=nm("Cerrar"), hidden=True, z=z0 + 2)
+        col_w = (w - 24 * 2 - 32) // len(columns)
+        body_h = h - 16 - 56 - 96
+        for i, (heading, items) in enumerate(columns):
+            paras = [{"textRuns": [{"value": heading, "textStyle": {
+                "fontFamily": TITULAR, "fontSize": "10pt", "fontWeight": "bold", "color": VERDE_500}}]}]
+            for label, value in items:
+                paras.append({"textRuns": [
+                    {"value": f"{label}: ", "textStyle": {"fontFamily": TEXTO, "fontSize": "10pt",
+                                                          "fontWeight": "bold", "color": VERDE_900}},
+                    {"value": value, "textStyle": {"fontFamily": TEXTO, "fontSize": "10pt",
+                                                   "color": TINTA}},
+                ]})
+            self.textbox(x + 24 + i * (col_w + 32), y + 64, col_w, body_h, paras,
+                         name=nm(f"Col{i}"), hidden=True, z=z0 + 3 + i)
+        iy = y + h - 88
+        self._raw(x + 24, iy, w - 48, 72, {"visualType": "shape", "objects": {
+            "shape": [{"properties": {"tileShape": lit("'rectangle'")}}],
+            "fill": [{"properties": {"show": lit("true")}},
+                     {"properties": {"fillColor": color(VERDE_900), "transparency": lit("0D")},
+                      "selector": {"id": "default"}}],
+            "outline": [{"properties": {"show": lit("false")}}],
+        }, "visualContainerObjects": PLAIN}, name=nm("IdeaFondo"), hidden=True, z=z0 + 10)
+        self.textbox(x + 44, iy + 10, w - 88, 56, paragraphs(
+            ("QUÉDATE CON ESTA IDEA", TITULAR, "8pt", True, MOSTAZA),
+            (idea, TITULAR, "11pt", True, BLANCO)), name=nm("Idea"), hidden=True, z=z0 + 11)
+
+        ox, oy, ow, oh = opener
+        self.button(ox, oy, ow, oh, opener_label, {
+            "show": lit("true"), "type": lit("'Bookmark'"), "bookmark": lit(f"'{on}'")},
+            fill=VERDE_100, font=VERDE_900, hover=LINEA, z=z0 - 1)
+
+        types = {v["name"]: v["visual"]["visualType"] for v in self.visuals if v["name"] in names}
+        for bm, display_name, hide in ((on, opener_label, False), (off, "Cerrar " + title, True)):
+            containers = {}
+            for n in names:
+                single = {"visualType": types[n], "objects": {}}
+                if hide:
+                    single["display"] = {"mode": "hidden"}
+                containers[n] = {"singleVisual": single}
+            self.bookmarks.append({
+                "$schema": f"{SCHEMA}/bookmark/1.0.0/schema.json",
+                "displayName": display_name,
+                "name": bm,
+                "options": {"targetVisualNames": names, "applyOnlyToTargetVisuals": True,
+                            "suppressData": True, "suppressActiveSection": True},
+                "explorationState": {"version": "1.3", "activeSection": self.key,
+                                     "sections": {self.key: {"visualContainers": containers}}},
+            })
 
 
 def bool_filter(name: str, entity: str, prop: str) -> dict:
@@ -811,7 +924,8 @@ def build_pages() -> list[Page]:
     p = page("cesta", "Cesta de la compra", "¿Cuánto cuesta la cesta de la compra?",
              "Elige la cesta arriba: la del IPC del INE o una al estilo de la OCU.",
              slicers=("fecha", "cesta"))
-    p.cards(["Cesta elegida", "Cesta al inicio", "Cesta ahora", "Variación de la cesta"])
+    p.cards(["Cesta elegida", "Cesta al inicio", "Cesta ahora", "Variación de la cesta"],
+            total=CW - 232)
     p.add("lineChart", X0, Y0 + 108, half, CH - 108, {"Category": [fecha],
           "Y": [mea("Evolución de la cesta (100 = primer día)")], "Series": [col("Cestas", "Cesta")]},
           title="Las dos cestas (100 = primer día)")
@@ -819,6 +933,32 @@ def build_pages() -> list[Page]:
         col("Cestas", "Partida"), col("Cestas", "Producto de la cesta"),
         mea("Cesta al inicio"), mea("Cesta ahora"), mea("Variación de la cesta")]},
         sort=(mea("Variación de la cesta"), "Descending"), title="Producto a producto")
+    p.info_panel(
+        "infoCestas", X0 + 40, Y0 + 8, CW - 80, CH - 8,
+        opener=(W - 24 - 216, Y0 + 26, 216, 40), opener_label="ⓘ  ¿En qué se diferencian?",
+        title="¿En qué se diferencian las dos cestas?",
+        columns=[
+            ("CESTA IPC (INE)", [
+                ("Qué mide", "cuánto cambia el gasto en el súper de un hogar medio."),
+                ("Qué lleva", "87 productos: alimentación, bebidas, limpieza, papel, higiene "
+                              "y mascotas."),
+                ("Cuánto pesa cada uno", "lo mismo que ese gasto en el IPC oficial de 2026. "
+                                         "La carne fresca pesa unas 20 veces más que el azúcar."),
+                ("Cantidades", "proporciones sobre 100 € el primer día, no una compra real."),
+                ("Responde a", "si compro como la familia media, ¿cuánto más pago?"),
+            ]),
+            ("CESTA ESTILO OCU", [
+                ("Qué mide", "cuánto cuesta una compra básica concreta."),
+                ("Qué lleva", "54 productos básicos, uno de cada tipo y siempre el más barato."),
+                ("Cuánto pesa cada uno", "lo que cuesta su envase. El aceite cuenta lo que su "
+                                         "botella y la sal, lo que su paquete."),
+                ("Criterio", "el de la cesta económica de la OCU. Su lista no es pública, así "
+                             "que es una aproximación."),
+                ("Responde a", "si compro lo básico y lo más barato, ¿cuánto me cuesta?"),
+            ]),
+        ],
+        idea="La del INE se parece a la inflación oficial. La de la OCU, a lo que notas en el ticket.",
+    )
     p.textbox(X0, Y1 + 6, CW - 440, 26, paragraphs(
         ("IPC (INE): pesos oficiales del gasto en supermercado, 100 € el primer día. Estilo OCU: "
          "un envase del producto más barato de cada tipo (la OCU no publica su lista).",
@@ -1020,6 +1160,13 @@ def write_report(base: Path) -> None:
     write_json(definition / "pages" / "pages.json", {
         "$schema": f"{SCHEMA}/pagesMetadata/1.0.0/schema.json",
         "pageOrder": [p.key for p in pages], "activePageName": pages[0].key})
+    bookmarks = [b for p in pages for b in p.bookmarks]
+    if bookmarks:
+        write_json(definition / "bookmarks" / "bookmarks.json", {
+            "$schema": f"{SCHEMA}/bookmarksMetadata/1.0.0/schema.json",
+            "items": [{"name": b["name"]} for b in bookmarks]})
+        for b in bookmarks:
+            write_json(definition / "bookmarks" / f"{b['name']}.bookmark.json", b)
     for p in pages:
         folder = definition / "pages" / p.key
         page_json = {"$schema": f"{SCHEMA}/page/2.0.0/schema.json", "name": p.key,

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "cestav15",
+  "name": "infoCestasCerrar",
   "position": {
-    "x": 12,
-    "y": 252,
-    "z": 115,
-    "width": 176,
-    "height": 38,
-    "tabOrder": 15
+    "x": 1076,
+    "y": 138,
+    "z": 50013,
+    "width": 116,
+    "height": 34,
+    "tabOrder": 11
   },
   "visual": {
     "visualType": "actionButton",
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolución por producto'"
+                  "Value": "'Cerrar  ✕'"
                 }
               }
             },
@@ -182,7 +182,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E5EFE9'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -205,45 +205,20 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "leftMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "'center'"
                 }
               }
             }
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "hover"
           }
         }
       ]
@@ -327,14 +302,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'PageNavigation'"
+                  "Value": "'Bookmark'"
                 }
               }
             },
-            "navigationSection": {
+            "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'evolucion'"
+                  "Value": "'infoCestasOcultar'"
                 }
               }
             }
@@ -342,5 +317,6 @@
         }
       ]
     }
-  }
+  },
+  "isHidden": true
 }

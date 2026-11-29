@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav16",
   "position": {
-    "x": 12,
-    "y": 296,
-    "z": 116,
-    "width": 176,
-    "height": 38,
+    "x": 1040,
+    "y": 138,
+    "z": 50015,
+    "width": 216,
+    "height": 40,
     "tabOrder": 16
   },
   "visual": {
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#108261'"
+                      "Value": "'#E5EFE9'"
                     }
                   }
                 }
@@ -137,7 +137,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D6B57'"
+                      "Value": "'#DFE5E1'"
                     }
                   }
                 }
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cesta de la compra'"
+                  "Value": "'ⓘ  ¿En qué se diferencian?'"
                 }
               }
             },
@@ -182,7 +182,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#0A5848'"
                     }
                   }
                 }
@@ -212,38 +212,13 @@
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            },
-            "leftMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "'center'"
                 }
               }
             }
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "hover"
           }
         }
       ]
@@ -327,14 +302,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'PageNavigation'"
+                  "Value": "'Bookmark'"
                 }
               }
             },
-            "navigationSection": {
+            "bookmark": {
               "expr": {
                 "Literal": {
-                  "Value": "'cesta'"
+                  "Value": "'infoCestasMostrar'"
                 }
               }
             }

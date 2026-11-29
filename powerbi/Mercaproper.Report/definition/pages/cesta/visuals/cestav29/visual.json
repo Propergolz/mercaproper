@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "cestav13",
+  "name": "cestav29",
   "position": {
     "x": 12,
-    "y": 164,
-    "z": 113,
+    "y": 516,
+    "z": 129,
     "width": 176,
     "height": 38,
-    "tabOrder": 13
+    "tabOrder": 29
   },
   "visual": {
     "visualType": "actionButton",
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorías'"
+                  "Value": "'Mercadona frente al IPC'"
                 }
               }
             },
@@ -334,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'categorias'"
+                  "Value": "'ipc'"
                 }
               }
             }

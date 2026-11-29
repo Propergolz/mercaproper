@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "cestav12",
+  "name": "cestav28",
   "position": {
     "x": 12,
-    "y": 120,
-    "z": 112,
+    "y": 472,
+    "z": 128,
     "width": 176,
     "height": 38,
-    "tabOrder": 12
+    "tabOrder": 28
   },
   "visual": {
     "visualType": "actionButton",
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Resumen'"
+                  "Value": "'Catálogo'"
                 }
               }
             },
@@ -334,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'resumen'"
+                  "Value": "'catalogo'"
                 }
               }
             }

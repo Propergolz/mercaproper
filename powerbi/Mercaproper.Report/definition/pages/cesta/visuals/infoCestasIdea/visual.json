@@ -1,42 +1,48 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
-  "name": "cestav11",
+  "name": "infoCestasIdea",
   "position": {
-    "x": 20,
-    "y": 20,
-    "z": 13,
-    "width": 160,
-    "height": 63,
-    "tabOrder": 11
+    "x": 300,
+    "y": 586,
+    "z": 50026,
+    "width": 872,
+    "height": 56,
+    "tabOrder": 15
   },
   "visual": {
-    "visualType": "image",
+    "visualType": "textbox",
     "objects": {
       "general": [
         {
           "properties": {
-            "imageUrl": {
-              "expr": {
-                "ResourcePackageItem": {
-                  "PackageName": "RegisteredResources",
-                  "PackageType": 1,
-                  "ItemName": "logo-ayuda-excel-blanco.png"
-                }
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "QUÉDATE CON ESTA IDEA",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "8pt",
+                      "color": "#F0B44C",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "La del INE se parece a la inflación oficial. La de la OCU, a lo que notas en el ticket.",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "11pt",
+                      "color": "#FFFFFF",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
               }
-            }
-          }
-        }
-      ],
-      "imageScaling": [
-        {
-          "properties": {
-            "imageScalingType": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Fit'"
-                }
-              }
-            }
+            ]
           }
         }
       ]
@@ -108,5 +114,6 @@
         }
       ]
     }
-  }
+  },
+  "isHidden": true
 }

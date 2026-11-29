@@ -3,7 +3,7 @@
   "name": "cestav21",
   "position": {
     "x": 12,
-    "y": 516,
+    "y": 164,
     "z": 121,
     "width": 176,
     "height": 38,
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mercadona frente al IPC'"
+                  "Value": "'Categorías'"
                 }
               }
             },
@@ -334,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'ipc'"
+                  "Value": "'categorias'"
                 }
               }
             }

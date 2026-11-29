@@ -1,0 +1,211 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "infoCestasCol0",
+  "position": {
+    "x": 280,
+    "y": 184,
+    "z": 50015,
+    "width": 440,
+    "height": 376,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "CESTA IPC (INE)",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#108261"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué mide: ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  },
+                  {
+                    "value": "cuánto cambia el gasto en el súper de un hogar medio.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Qué lleva: ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  },
+                  {
+                    "value": "87 productos: alimentación, bebidas, limpieza, papel, higiene y mascotas.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cuánto pesa cada uno: ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  },
+                  {
+                    "value": "lo mismo que ese gasto en el IPC oficial de 2026. La carne fresca pesa unas 20 veces más que el azúcar.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Cantidades: ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  },
+                  {
+                    "value": "proporciones sobre 100 € el primer día, no una compra real.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Responde a: ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  },
+                  {
+                    "value": "si compro como la familia media, ¿cuánto más pago?",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}
