@@ -650,7 +650,7 @@ class Page:
                 "icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}},
                          {"properties": {"show": lit("false"), "placement": lit("'left'")}}],
                 "shape": [{"properties": {"tileShape": lit("'rectangleRounded'"),
-                                          "roundEdge": lit("3L")}},
+                                          "roundEdge": lit("15L")}},
                           {"properties": {"tileShape": lit("'rectangleRounded'")},
                            "selector": {"id": "default"}}],
                 "outline": [{"properties": {"show": lit("false")}}],
