@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav04",
   "position": {
-    "x": 920,
+    "x": 480,
     "y": 112,
     "z": 1044,
-    "width": 336,
+    "width": 248,
     "height": 92,
     "tabOrder": 4
   },
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Variación de la cesta"
+                  "Property": "Cesta al inicio"
                 }
               },
-              "queryRef": "Medidas.Variación de la cesta",
-              "nativeQueryRef": "Variación de la cesta"
+              "queryRef": "Medidas.Cesta al inicio",
+              "nativeQueryRef": "Cesta al inicio"
             }
           ]
         }

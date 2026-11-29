@@ -359,35 +359,34 @@ def _classify_drops(cambios: pd.DataFrame, precios: pd.DataFrame, variable: pd.S
 
 
 def derive_cesta(precios: pd.DataFrame, capturas: pd.DataFrame) -> pd.DataFrame:
-    """Coste de cada producto de data/cesta.csv cada día capturado.
+    """Coste diario de cada producto de las cestas de data/cestas.csv.
 
-    Si un día el producto no está a la venta se usa su último precio conocido, para que la
-    cesta no "abarate" por un producto que falta.
+    coste = cantidad fija (kg, l o ud) × precio por kg, l o ud de ese día. Así la cesta nota
+    también la reduflación. Si un día el producto no está a la venta se usa su último precio
+    conocido, para que la cesta no "abarate" por un producto que falta.
     """
-    columns = ["fecha", "id_producto", "producto", "unidades", "precio", "coste"]
-    path = DATA / "cesta.csv"
+    columns = ["clave", "fecha", "precio_unidad", "coste"]
+    path = DATA / "cestas.csv"
     if not path.exists() or precios.empty:
         return pd.DataFrame(columns=columns)
-    cesta = pd.read_csv(path, dtype={"id_producto": str})
+    cestas = pd.read_csv(path, dtype={"id_producto": str})
     dates = pd.DataFrame({"fecha": sorted(capturas["fecha"])})
+    dates["_f"] = pd.to_datetime(dates["fecha"])
     rows = []
-    for item in cesta.itertuples(index=False):
+    for item in cestas.itertuples(index=False):
         tramos = precios[precios["id_producto"] == item.id_producto].sort_values("fecha_desde")
         if tramos.empty:
             continue
-        joined = pd.merge_asof(
-            dates.assign(_f=pd.to_datetime(dates["fecha"])),
-            tramos.assign(_f=pd.to_datetime(tramos["fecha_desde"]))[["_f", "precio"]],
-            on="_f", direction="backward",
-        ).dropna(subset=["precio"])
-        joined["id_producto"] = item.id_producto
-        joined["producto"] = item.descripcion
-        joined["unidades"] = item.unidades
-        joined["coste"] = (joined["precio"] * item.unidades).round(2)
+        tramos = tramos.assign(_f=pd.to_datetime(tramos["fecha_desde"]))
+        joined = pd.merge_asof(dates, tramos[["_f", "precio_referencia"]], on="_f",
+                               direction="backward").dropna(subset=["precio_referencia"])
+        joined["clave"] = item.clave
+        joined["precio_unidad"] = joined["precio_referencia"]
+        joined["coste"] = (joined["precio_referencia"] * item.cantidad).round(4)
         rows.append(joined[columns])
     if not rows:
         return pd.DataFrame(columns=columns)
-    return pd.concat(rows, ignore_index=True).sort_values(["fecha", "id_producto"])
+    return pd.concat(rows, ignore_index=True).sort_values(["clave", "fecha"])
 
 
 def finalize_productos(

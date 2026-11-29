@@ -3,7 +3,7 @@
   "name": "cestav12",
   "position": {
     "x": 12,
-    "y": 252,
+    "y": 120,
     "z": 112,
     "width": 176,
     "height": 38,
@@ -35,7 +35,48 @@
                   "Value": "false"
                 }
               }
+            },
+            "placement": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
             }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -132,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolución por producto'"
+                  "Value": "'Resumen'"
                 }
               }
             },
@@ -293,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'evolucion'"
+                  "Value": "'resumen'"
                 }
               }
             }

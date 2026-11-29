@@ -30,3 +30,7 @@ relationship 9f208bd5-f4b0-5b78-ba0f-60be8fc34424
 relationship e6be98bc-90df-5dfa-8785-7e34477df335
 	fromColumn: CestaDiaria.fecha
 	toColumn: Calendario.Fecha
+
+relationship b4d13115-85ff-57f5-aedc-2a6ade9c1540
+	fromColumn: CestaDiaria.clave
+	toColumn: Cestas.clave

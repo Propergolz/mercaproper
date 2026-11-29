@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav03",
   "position": {
-    "x": 568,
+    "x": 216,
     "y": 112,
     "z": 1033,
-    "width": 336,
+    "width": 248,
     "height": 92,
     "tabOrder": 3
   },
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Cesta ahora"
+                  "Property": "Cesta elegida"
                 }
               },
-              "queryRef": "Medidas.Cesta ahora",
-              "nativeQueryRef": "Cesta ahora"
+              "queryRef": "Medidas.Cesta elegida",
+              "nativeQueryRef": "Cesta elegida"
             }
           ]
         }

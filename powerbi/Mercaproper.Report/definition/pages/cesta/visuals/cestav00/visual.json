@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav00",
   "position": {
-    "x": 1006,
+    "x": 1076,
     "y": 22,
     "z": 1000,
-    "width": 250,
+    "width": 180,
     "height": 64,
     "tabOrder": 0
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Cestas"
                     }
                   },
-                  "Property": "Fecha"
+                  "Property": "Cesta"
                 }
               },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
+              "queryRef": "Cestas.Cesta",
+              "nativeQueryRef": "Cesta"
             }
           ]
         }
@@ -41,7 +41,20 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

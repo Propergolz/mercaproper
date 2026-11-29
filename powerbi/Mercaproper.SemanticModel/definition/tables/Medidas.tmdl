@@ -157,16 +157,34 @@ table Medidas
 		displayFolder: Cambios
 		lineageTag: 0bc99e50-b908-5913-8f8c-2c55d3ece65c
 
+	measure 'Cesta elegida' =
+			CALCULATE ( SELECTEDVALUE ( Cestas[Cesta], "IPC (INE)" ), ALLSELECTED ( Cestas ) )
+		displayFolder: Cesta
+		lineageTag: 1af9f007-3b7c-5613-bbd1-7ae9871b9fd5
+
 	measure 'Cesta ahora' =
+			VAR C = [Cesta elegida]
 			VAR F = MAX ( CestaDiaria[fecha] )
-			RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), CestaDiaria[fecha] = F )
+			RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), KEEPFILTERS ( Cestas[Cesta] = C ), CestaDiaria[fecha] = F )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Cesta
 		lineageTag: 2b3d6316-6511-548f-954f-0826bd957781
 
+	measure 'Evolución de la cesta (100 = primer día)' =
+			VAR F = MAX ( CestaDiaria[fecha] )
+			VAR F0 = CALCULATE ( MIN ( CestaDiaria[fecha] ), ALLSELECTED ( Calendario ) )
+			VAR Ahora = CALCULATE ( SUM ( CestaDiaria[coste] ), CestaDiaria[fecha] = F )
+			VAR Inicio = CALCULATE ( SUM ( CestaDiaria[coste] ), REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F0 )
+			RETURN IF ( Inicio > 0, 100 * Ahora / Inicio )
+		formatString: 0.0
+		displayFolder: Cesta
+		lineageTag: dedd00ea-0f36-5318-8f67-3b93177ce329
+
 	measure 'Cesta al inicio' =
+			VAR C = [Cesta elegida]
 			VAR F = CALCULATE ( MIN ( CestaDiaria[fecha] ), ALLSELECTED ( Calendario ) )
-			RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F )
+			RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), KEEPFILTERS ( Cestas[Cesta] = C ),
+			    REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Cesta
 		lineageTag: 671d8660-623c-5857-a281-bb3b2b1b32ba

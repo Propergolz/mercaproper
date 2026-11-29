@@ -3,7 +3,7 @@
   "name": "cestav18",
   "position": {
     "x": 12,
-    "y": 516,
+    "y": 384,
     "z": 118,
     "width": 176,
     "height": 38,
@@ -35,7 +35,48 @@
                   "Value": "false"
                 }
               }
+            },
+            "placement": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
             }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -132,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mercadona frente al IPC'"
+                  "Value": "'Marca propia'"
                 }
               }
             },
@@ -293,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'ipc'"
+                  "Value": "'marcas'"
                 }
               }
             }

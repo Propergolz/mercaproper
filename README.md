@@ -31,10 +31,10 @@ guardar nada, para no registrar bajas falsas. Si el Action falla, GitHub te avis
 | `catalogo.csv` | periodo continuo de un producto en el catálogo | Altas y bajas (`alta_inicial` = ya estaba el primer día) |
 | `cambios.csv` | cambio de precio o de cantidad | Subidas, bajadas, reduflación, tipo de bajada, días con el precio anterior |
 | `ipc.csv` | mes y ámbito | IPC de alimentos y bebidas no alcohólicas (INE), nacional y Comunitat Valenciana |
-| `cesta.csv` | producto de la cesta tipo | **Edítala** con tus productos (`id_producto`, `unidades`, `descripcion`) |
-| `cesta_diaria.csv` | día y producto de la cesta | Coste de la cesta cada día (último precio conocido) |
+| `cestas.csv` | producto de cada cesta | Dos cestas fijas: **IPC (INE)** (pesos oficiales del gasto, 100 € el primer día) y **Estilo OCU** (un envase del más barato de cada tipo). Se crean con `tools/crear_cestas.py` |
+| `cesta_diaria.csv` | línea de cesta y día | Coste diario: cantidad fija × precio por kg, l o ud de ese día |
 
-`precios.csv`, `capturas.csv` y `productos.csv` son la fuente. `catalogo.csv`, `cambios.csv` y
+`precios.csv`, `capturas.csv`, `productos.csv` y `cestas.csv` son la fuente. `catalogo.csv`, `cambios.csv` y
 `cesta_diaria.csv` se regeneran enteros en cada captura.
 
 ### Definiciones
@@ -73,6 +73,21 @@ Navegación: barra lateral verde con el logo arriba a la izquierda y un botón p
 El informe se genera con `python tools/generar_pbip.py` (cierra Power BI Desktop antes). Si
 cambias algo a mano en Desktop, dilo antes de volver a generarlo: el generador sobrescribe
 `powerbi/` y hay que pasar esos cambios al código.
+
+### Las dos cestas
+
+- **IPC (INE)**: una partida por cada tipo de gasto del IPC que se compra en un supermercado
+  (alimentación, bebidas, limpieza, papel, higiene y mascotas) con las ponderaciones oficiales
+  de 2026 (INE, tabla 76159). Cada partida se representa con el producto de Mercadona más
+  barato por kilo, litro o unidad que encaja. Las cantidades hacen que el primer día cada
+  partida pese lo mismo que en el IPC, sobre un total de 100 €.
+- **Estilo OCU**: la OCU no publica la lista de su cesta (es contenido para socios). Se imita
+  el criterio de su "cesta económica": un envase del producto más barato que cumple cada
+  definición ("1 litro de leche entera UHT", "huevos M, docena"...), con los productos que la
+  OCU cita en su estudio de 2026. Es una aproximación propia, no la cesta oficial de la OCU.
+
+Las cantidades no cambian: si un envase trae menos producto, la cesta lo nota porque se valora
+con el precio por kilo o litro.
 
 ## Uso local
 

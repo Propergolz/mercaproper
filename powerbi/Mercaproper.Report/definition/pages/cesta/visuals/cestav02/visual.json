@@ -3,36 +3,128 @@
   "name": "cestav02",
   "position": {
     "x": 216,
-    "y": 112,
+    "y": 14,
     "z": 1022,
-    "width": 336,
+    "width": 582,
     "height": 92,
     "tabOrder": 2
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "MERCADONA",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "9pt",
+                      "color": "#108261",
+                      "fontWeight": "bold"
                     }
-                  },
-                  "Property": "Cesta al inicio"
-                }
+                  }
+                ]
               },
-              "queryRef": "Medidas.Cesta al inicio",
-              "nativeQueryRef": "Cesta al inicio"
-            }
-          ]
+              {
+                "textRuns": [
+                  {
+                    "value": "¿Cuánto cuesta la cesta de la compra?",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "18pt",
+                      "color": "#0A5848",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Elige la cesta arriba: la del IPC del INE o una al estilo de la OCU.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "10pt",
+                      "color": "#17241F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         }
-      }
+      ]
     },
-    "drillFilterOtherVisuals": true
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

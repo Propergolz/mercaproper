@@ -144,11 +144,17 @@ in
     Origen
 """
 
+M_CESTAS = """
+let
+    Origen = LeerCsv("cestas.csv", {{"peso", type number}, {"cantidad", type number}})
+in
+    Origen
+"""
+
 M_CESTA = """
 let
     Origen = LeerCsv("cesta_diaria.csv", {
-        {"fecha", type date}, {"unidades", type number}, {"precio", type number},
-        {"coste", type number}})
+        {"fecha", type date}, {"precio_unidad", type number}, {"coste", type number}})
 in
     Origen
 """
@@ -237,11 +243,15 @@ TABLES = {
         ("fecha", DT, DATE, {}), ("ambito", S, None, {}), ("serie", S, None, {}),
         ("indice", D, "0.000", {}),
     ]),
+    "Cestas": (M_CESTAS, [
+        ("clave", S, None, {}), ("Cesta", S, None, {"src": "cesta"}),
+        ("Partida", S, None, {"src": "grupo"}), ("Peso en el IPC", D, PCT, {"src": "peso"}),
+        ("id_producto", S, None, {}), ("Producto de la cesta", S, None, {"src": "producto"}),
+        ("Cantidad", D, "0.###", {"src": "cantidad"}), ("Unidad", S, None, {"src": "unidad"}),
+    ]),
     "CestaDiaria": (M_CESTA, [
-        ("fecha", DT, DATE, {}), ("id_producto", S, None, {}),
-        ("Producto de la cesta", S, None, {"src": "producto"}),
-        ("Unidades", D, "0.##", {"src": "unidades"}), ("precio", D, EUR, {}),
-        ("coste", D, EUR, {}),
+        ("clave", S, None, {}), ("fecha", DT, DATE, {}),
+        ("precio_unidad", D, EUR, {}), ("coste", D, EUR, {}),
     ]),
     "Calendario": (M_CALENDARIO, [
         ("Fecha", DT, DATE, {}), ("Año", I, "0", {}), ("Mes", S, None, {}),
@@ -281,14 +291,29 @@ RETURN
 """
 
 
+# La cesta elegida en el selector; si no se elige ninguna, la del INE.
+CESTA_ELEGIDA = 'CALCULATE ( SELECTEDVALUE ( Cestas[Cesta], "IPC (INE)" ), ALLSELECTED ( Cestas ) )'
+
 CESTA_AHORA = """
+VAR C = [Cesta elegida]
 VAR F = MAX ( CestaDiaria[fecha] )
-RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), CestaDiaria[fecha] = F )
+RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), KEEPFILTERS ( Cestas[Cesta] = C ), CestaDiaria[fecha] = F )
 """
 
 CESTA_INICIO = """
+VAR C = [Cesta elegida]
 VAR F = CALCULATE ( MIN ( CestaDiaria[fecha] ), ALLSELECTED ( Calendario ) )
-RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F )
+RETURN CALCULATE ( SUM ( CestaDiaria[coste] ), KEEPFILTERS ( Cestas[Cesta] = C ),
+    REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F )
+"""
+
+# Para comparar las dos cestas en un mismo gráfico (una línea por cesta)
+CESTA_INDICE = """
+VAR F = MAX ( CestaDiaria[fecha] )
+VAR F0 = CALCULATE ( MIN ( CestaDiaria[fecha] ), ALLSELECTED ( Calendario ) )
+VAR Ahora = CALCULATE ( SUM ( CestaDiaria[coste] ), CestaDiaria[fecha] = F )
+VAR Inicio = CALCULATE ( SUM ( CestaDiaria[coste] ), REMOVEFILTERS ( Calendario ), CestaDiaria[fecha] = F0 )
+RETURN IF ( Inicio > 0, 100 * Ahora / Inicio )
 """
 
 # (nombre, DAX, formato, carpeta). Nombres pensados para quien no es experto: son los
@@ -328,7 +353,9 @@ RETURN IF ( PrecioIni > 0 && PrecioFin > 0, PrecioFin / PrecioIni - 1 )
     ("Cambios por producto", "DIVIDE ( [Cambios de precio], [Productos a la venta] )", "0.00", "Cambios"),
     ("Días sin cambiar de precio", f"CALCULATE ( AVERAGE ( Cambios[dias_precio_anterior] ), {NO_CAMBIO} )", "0", "Cambios"),
     ("Casos de reduflación", "CALCULATE ( COUNTROWS ( Cambios ), Cambios[reduflacion] = TRUE () )", "#,0", "Cambios"),
+    ("Cesta elegida", CESTA_ELEGIDA, None, "Cesta"),
     ("Cesta ahora", CESTA_AHORA, EUR, "Cesta"),
+    ("Evolución de la cesta (100 = primer día)", CESTA_INDICE, "0.0", "Cesta"),
     ("Cesta al inicio", CESTA_INICIO, EUR, "Cesta"),
     ("Variación de la cesta", "VAR A = [Cesta ahora] VAR B = [Cesta al inicio] RETURN IF ( B > 0, A / B - 1 )", PCT, "Cesta"),
     ("IPC de alimentos (INE)", ipc_measure("Nacional"), "0.0", "IPC"),
@@ -343,6 +370,7 @@ RELATIONSHIPS = [
     ("Catalogo", "fecha_alta", "Calendario", "Fecha", True),
     ("Catalogo", "fecha_baja", "Calendario", "Fecha", False),
     ("CestaDiaria", "fecha", "Calendario", "Fecha", True),
+    ("CestaDiaria", "clave", "Cestas", "clave", True),
 ]
 
 
@@ -572,13 +600,17 @@ class Page:
             "fecha": (250, col("Calendario", "Fecha"), "Between"),
             "categoria": (180, col("Productos", "Categoría"), "Dropdown"),
             "marca": (160, col("Productos", "Tipo de marca"), "Dropdown"),
+            "cesta": (180, col("Cestas", "Cesta"), "Dropdown"),
         }
         x = W - 24
-        for key in reversed(("fecha", "categoria", "marca")):
+        for key in reversed(("fecha", "categoria", "marca", "cesta")):
             if key in which:
                 width, field, mode = spec[key]
                 x -= width
-                self.add("slicer", x, 22, width, 64, {"Values": [field]}, objects=slicer_objects(mode))
+                objects = slicer_objects(mode)
+                if key == "cesta":
+                    objects["selection"] = [{"properties": {"singleSelect": lit("true")}}]
+                self.add("slicer", x, 22, width, 64, {"Values": [field]}, objects=objects)
                 x -= 12
         return x + 12
 
@@ -615,7 +647,11 @@ class Page:
             "visualType": "actionButton",
             "objects": {
                 "icon": [{"properties": {"shapeType": lit("'blank'")}, "selector": {"id": "default"}},
-                         {"properties": {"show": lit("false")}}],
+                         {"properties": {"show": lit("false"), "placement": lit("'left'")}}],
+                "shape": [{"properties": {"tileShape": lit("'rectangleRounded'"),
+                                          "roundEdge": lit("8L")}},
+                          {"properties": {"tileShape": lit("'rectangleRounded'")},
+                           "selector": {"id": "default"}}],
                 "outline": [{"properties": {"show": lit("false")}}],
                 "fill": [
                     {"properties": {"show": lit("true")}},
@@ -773,14 +809,20 @@ def build_pages() -> list[Page]:
           title="Precio de cada producto (€)")
 
     p = page("cesta", "Cesta de la compra", "¿Cuánto cuesta la cesta de la compra?",
-             "21 productos básicos. Puedes cambiarlos en data/cesta.csv.", slicers=("fecha",))
-    p.cards(["Cesta al inicio", "Cesta ahora", "Variación de la cesta"])
-    p.add("lineChart", X0, Y0 + 108, half, CH - 108, {"Category": [fecha], "Y": [mea("Cesta ahora")]},
-          title="Lo que cuesta la cesta cada día (€)")
+             "Elige la cesta arriba: la del IPC del INE o una al estilo de la OCU.",
+             slicers=("fecha", "cesta"))
+    p.cards(["Cesta elegida", "Cesta al inicio", "Cesta ahora", "Variación de la cesta"])
+    p.add("lineChart", X0, Y0 + 108, half, CH - 108, {"Category": [fecha],
+          "Y": [mea("Evolución de la cesta (100 = primer día)")], "Series": [col("Cestas", "Cesta")]},
+          title="Las dos cestas (100 = primer día)")
     p.add("tableEx", X0 + half + G, Y0 + 108, half, CH - 108, {"Values": [
-        col("CestaDiaria", "Producto de la cesta"), col("CestaDiaria", "Unidades"),
+        col("Cestas", "Partida"), col("Cestas", "Producto de la cesta"),
         mea("Cesta al inicio"), mea("Cesta ahora"), mea("Variación de la cesta")]},
         sort=(mea("Variación de la cesta"), "Descending"), title="Producto a producto")
+    p.textbox(X0, Y1 + 6, CW - 440, 26, paragraphs(
+        ("IPC (INE): pesos oficiales del gasto en supermercado, 100 € el primer día. Estilo OCU: "
+         "un envase del producto más barato de cada tipo (la OCU no publica su lista).",
+         TEXTO, "8pt", False, GRIS)))
 
     p = page("patrones", "Cuándo cambian", "¿Cuándo cambian los precios?",
              "Días con muchos cambios a la vez, día de la semana y categorías más movidas.")

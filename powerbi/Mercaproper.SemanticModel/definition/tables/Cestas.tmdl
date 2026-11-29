@@ -1,0 +1,62 @@
+table Cestas
+	lineageTag: 86ce47ab-d565-54c8-b63c-b5e1e7f50e89
+
+	column clave
+		dataType: string
+		lineageTag: 501b8474-42d4-5b39-ba7f-e7a067342659
+		summarizeBy: none
+		sourceColumn: clave
+
+	column Cesta
+		dataType: string
+		lineageTag: b37153dc-8281-590d-ad58-ed252c764a65
+		summarizeBy: none
+		sourceColumn: cesta
+
+	column Partida
+		dataType: string
+		lineageTag: 2f7c4f9c-4fea-52b7-a131-663434c1c5bd
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column 'Peso en el IPC'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 65201cbd-f9b5-5721-954f-ab273b7d21b6
+		summarizeBy: none
+		sourceColumn: peso
+
+	column id_producto
+		dataType: string
+		lineageTag: 82808179-08a7-5039-84c9-1823acf71403
+		summarizeBy: none
+		sourceColumn: id_producto
+
+	column 'Producto de la cesta'
+		dataType: string
+		lineageTag: 3c2f2247-e0cb-5bc1-bfb8-77db053d51ea
+		summarizeBy: none
+		sourceColumn: producto
+
+	column Cantidad
+		dataType: double
+		formatString: 0.###
+		lineageTag: db729511-fe33-5a55-a5cc-c52ecc64812c
+		summarizeBy: none
+		sourceColumn: cantidad
+
+	column Unidad
+		dataType: string
+		lineageTag: a29653cd-816f-5051-9c9b-e4ba188616f4
+		summarizeBy: none
+		sourceColumn: unidad
+
+	partition Cestas = m
+		mode: import
+		source =
+				let
+				    Origen = LeerCsv("cestas.csv", {{"peso", type number}, {"cantidad", type number}})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table

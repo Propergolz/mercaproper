@@ -1,0 +1,142 @@
+clave,cesta,grupo,peso,id_producto,producto,cantidad,unidad
+INE-001,IPC (INE),Pan y productos de panadería,0.077199,83202.1,Barra de pan,3.859929,kg
+INE-002,IPC (INE),Cereales,0.003913,5044,Arroz redondo Hacendado,0.326048,kg
+INE-003,IPC (INE),Harina de cereales,0.001218,29106,Harina de trigo grande Hacendado,0.206503,kg
+INE-004,IPC (INE),Cereales de desayuno,0.003241,22966,Cereales copos de maíz Corn Flakes Hacendado 0% azúcares añadidos,0.108044,kg
+INE-005,IPC (INE),Pastas alimenticias,0.005908,6250,Macarrón Hacendado,0.492328,kg
+INE-006,IPC (INE),Otros productos a base de cereales,0.005968,14102,Galletas María Hacendado,0.353119,kg
+INE-007,IPC (INE),Carne fresca,0.105281,3682,Pechugas enteras familiar de pollo,0.584893,kg
+INE-008,IPC (INE),Carne fresca,0.105281,4590,Lomo de cerdo trozo,0.708962,kg
+INE-009,IPC (INE),Carne fresca,0.105281,2867,Preparado de carne picada cerdo,0.638066,kg
+INE-010,IPC (INE),Carne curada y fiambres,0.069295,58293,Jamón serrano Incarlopsa,0.241615,kg
+INE-011,IPC (INE),Carne curada y fiambres,0.069295,54105,Chorizo de Tarancón Bricio,0.757325,kg
+INE-012,IPC (INE),Carne curada y fiambres,0.069295,13988,Jamón cocido sándwich Hacendado lonchas,0.296134,kg
+INE-013,IPC (INE),Preparados de carne,0.01331,53141,Salchichas cocidas estilo Frankfurt Hacendado de pollo y cerdo sabor ahumado,0.492967,kg
+INE-014,IPC (INE),Pescado fresco o congelado,0.039585,87240,Porciones de merluza,0.146885,kg
+INE-015,IPC (INE),"Pescado seco, salado o ahumado",0.005246,26995,Migas de bacalao desaladas Hacendado,0.020572,kg
+INE-016,IPC (INE),Preparados de pescado,0.015986,18018,Atún claro al natural Hacendado,0.182696,kg
+INE-017,IPC (INE),Marisco,0.013508,62401,Mejillón de Chile entero cocido Hacendado ultracongelado,0.187089,kg
+INE-018,IPC (INE),Preparados de marisco,0.008037,18615,Mejillones de Chile en escabeche Hacendado pequeños,0.106164,kg
+INE-019,IPC (INE),Leche entera,0.007821,10380,Leche entera Hacendado,0.81464,l
+INE-020,IPC (INE),Leche desnatada y semidesnatada,0.010965,10382,Leche semidesnatada Hacendado,1.305395,l
+INE-021,IPC (INE),Bebidas vegetales,0.002179,14707,Bebida de soja con calcio y vitaminas sin azúcares añadidos Hacendado,0.335272,l
+INE-022,IPC (INE),Queso,0.027052,50478,Queso tierno gouda de vaca Hacendado,0.184532,kg
+INE-023,IPC (INE),Queso,0.027052,51182,Queso lonchas fundido suave mezcla Hacendado,0.319768,kg
+INE-024,IPC (INE),Yogur,0.014073,22313,Yogur natural Hacendado,1.058143,kg
+INE-025,IPC (INE),Postres lácteos,0.004786,68106,Flan de vainilla con caramelo Hacendado,0.261537,kg
+INE-026,IPC (INE),Huevos,0.010685,31505,Huevos medianos M,4.273944,ud
+INE-027,IPC (INE),Aceites,0.029747,4241,"Aceite de oliva 0,4º Hacendado",0.396621,l
+INE-028,IPC (INE),Aceites,0.029747,4041,"Aceite de girasol refinado 0,2º Hacendado",0.895981,l
+INE-029,IPC (INE),Mantequilla,0.002313,20716,Mantequilla sin sal añadida Hacendado,0.027531,kg
+INE-030,IPC (INE),Plátanos y frutas tropicales,0.016519,3819,Plátano de Canarias IGP,0.569629,kg
+INE-031,IPC (INE),Cítricos,0.010469,3485,Naranjas,1.046877,kg
+INE-032,IPC (INE),Fruta de hueso y pepita,0.014368,3269,Manzanas Golden,0.718378,kg
+INE-033,IPC (INE),Bayas,0.005306,5507,Arándanos,0.053056,kg
+INE-034,IPC (INE),Otras frutas,0.011701,3506,Melón piel de sapo,0.668625,kg
+INE-035,IPC (INE),Frutos secos,0.004331,34820,Cacahuete frito con sal Hacendado pelado,0.120304,kg
+INE-036,IPC (INE),Fruta en conserva,0.009706,60918,Melocotón en almíbar Hacendado,0.418343,kg
+INE-037,IPC (INE),Hortalizas de hoja,0.01103,69121,Lechugas corazón romana,1.253373,ud
+INE-038,IPC (INE),Hortalizas de fruto,0.015807,69912,Tomate pera,0.250899,kg
+INE-039,IPC (INE),Hortalizas de fruto,0.015807,69310,Pimiento rojo,0.250899,kg
+INE-040,IPC (INE),Hortalizas de fruto,0.015807,69338,Calabacín verde,0.284804,kg
+INE-041,IPC (INE),Judías verdes,0.002703,69889,Judía verde plana,0.068789,kg
+INE-042,IPC (INE),Otras hortalizas,0.012345,69586,Zanahorias,0.514358,kg
+INE-043,IPC (INE),Otras hortalizas,0.012345,69079,Cebollas,0.342906,kg
+INE-044,IPC (INE),Patatas,0.010561,69099,Patatas,0.942922,kg
+INE-045,IPC (INE),Legumbres,0.002538,26019,Alubia cocida blanca Hacendado,0.192264,kg
+INE-046,IPC (INE),Verdura congelada,0.003071,61282,Judía verde redonda Hacendado ultracongelada,0.236247,kg
+INE-047,IPC (INE),Patatas fritas y tomate frito,0.022804,22245,Patatas fritas clásicas Hacendado,0.38007,kg
+INE-048,IPC (INE),Azúcar,0.001926,19897,Azúcar blanco Hacendado,0.214045,kg
+INE-049,IPC (INE),Mermelada y miel,0.003986,15076,Mermelada de naranja amarga Hacendado,0.129841,kg
+INE-050,IPC (INE),Chocolate y cacao,0.015636,15101,Chocolate con leche classic Hacendado extrafino,0.088844,kg
+INE-051,IPC (INE),Chocolate y cacao,0.015636,11609,Cacao en polvo a la taza Hacendado,0.168861,kg
+INE-052,IPC (INE),Helados,0.007411,64214,"Barra de helado sabor vainilla, chocolate y nata Hacendado",0.390071,l
+INE-053,IPC (INE),Golosinas y otros dulces,0.00828,9792,Cono de golosinas celebración Hacendado,0.331212,ud
+INE-054,IPC (INE),Golosinas y otros dulces,0.00828,65311,Caramelos blandos Fruits Hacendado,0.077676,kg
+INE-055,IPC (INE),Platos preparados,0.037567,63597,Pizzas tomate y queso Hacendado ultracongeladas,0.446165,kg
+INE-056,IPC (INE),Platos preparados,0.037567,80771,Tortilla de patata Hacendado,0.433801,kg
+INE-057,IPC (INE),Alimentación infantil,0.003513,22189,Papilla fruta variada Hacendado +4 meses,0.064098,kg
+INE-058,IPC (INE),Salsas y condimentos,0.011807,23579,Ketchup Hacendado,0.307466,kg
+INE-059,IPC (INE),Salsas y condimentos,0.011807,19731,Sal fina Hacendado,1.475835,kg
+INE-060,IPC (INE),Especias,0.003416,60573,Pimentón dulce Hacendado,0.019712,kg
+INE-061,IPC (INE),Caldos y otros alimentos,0.002993,7313,Caldo de pollo Hacendado,0.399073,l
+INE-062,IPC (INE),Zumos,0.005899,39010,Zumo pura naranja Hacendado,0.318851,l
+INE-063,IPC (INE),Café,0.020942,11178,Café molido natural Hacendado,0.23269,kg
+INE-064,IPC (INE),Té e infusiones,0.003936,52967,Té negro PG tips,0.017562,kg
+INE-065,IPC (INE),Agua,0.013857,28060,Agua mineral grande Cortes,11.54768,l
+INE-066,IPC (INE),Refrescos,0.02097,21726,Refresco cola Hacendado,2.621216,l
+INE-067,IPC (INE),Refrescos,0.02097,21730,Refresco de naranja Hacendado zero fresh gas,2.32997,l
+INE-068,IPC (INE),Otras bebidas sin alcohol,0.002708,11509,Bebida isotónica Zero sabor cítrico Iso drink,0.404179,l
+INE-069,IPC (INE),Bebidas espirituosas,0.017099,35919,Ron blanco superior La Recompensa,0.217539,l
+INE-070,IPC (INE),Vino,0.020174,66211,Vino tinto Casón Histórico,0.877145,l
+INE-071,IPC (INE),Vino,0.020174,66127,Vino blanco Casón Histórico,1.061807,l
+INE-072,IPC (INE),Cerveza,0.028882,66465,Cerveza Clásica Steinburg,3.209136,l
+INE-073,IPC (INE),Otras bebidas con alcohol,0.00212,28515,Sidra asturiana El Mayu,0.099507,l
+INE-074,IPC (INE),Limpieza del hogar,0.028891,40530,Detergente ropa Prendas Delicadas Bosque Verde líquido,0.573243,l
+INE-075,IPC (INE),Limpieza del hogar,0.028891,35998,Lavavajillas Ultra concentrado Bosque Verde,0.494716,l
+INE-076,IPC (INE),Limpieza del hogar,0.028891,43011,Lejía normal Tradicional Bosque Verde,1.900751,l
+INE-077,IPC (INE),Limpieza del hogar,0.028891,7963,Friegasuelos Floral Bosque Verde líquido,1.146485,l
+INE-078,IPC (INE),Papel y otros artículos del hogar,0.011223,47835,Papel higiénico doble hoja Bosque Verde,2.672091,ud
+INE-079,IPC (INE),Papel y otros artículos del hogar,0.011223,22985,Bolsas de basura 5L Bosque Verde perfumadas,14.028478,ud
+INE-080,IPC (INE),Higiene y cuidado personal,0.076086,46567,Gel de baño frescor azul Deliplus piel normal,0.998503,l
+INE-081,IPC (INE),Higiene y cuidado personal,0.076086,35419,Champú protección y brillo Deliplus todo tipo de cabello,0.874551,l
+INE-082,IPC (INE),Higiene y cuidado personal,0.076086,8996,Dentífrico Herbal Deliplus,0.120771,l
+INE-083,IPC (INE),Higiene y cuidado personal,0.076086,35362,Desodorante aloe Deliplus antitranspirante,0.153709,l
+INE-084,IPC (INE),Higiene y cuidado personal,0.076086,47380,Compresa classic normal Deliplus sin alas,31.702482,ud
+INE-085,IPC (INE),Higiene y cuidado personal,0.076086,47038,Pañal bebé braguita talla L Pants Deliplus de 12-18 kg,4.372756,ud
+INE-086,IPC (INE),Mascotas,0.020105,52101,Comida perro adulto Compy original,1.478337,kg
+INE-087,IPC (INE),Mascotas,0.020105,15987,"Comida gato con pollo, ternera, frutas y verduras adulto Compy",0.804215,kg
+OCU-001,Estilo OCU,"Leche entera UHT, 1 l",,10380,Leche entera Hacendado,1.0,l
+OCU-002,Estilo OCU,"Leche semidesnatada UHT, 1 l",,10382,Leche semidesnatada Hacendado,1.0,l
+OCU-003,Estilo OCU,"Bebida de arroz, 1 l",,23047,Bebida de arroz sin azúcares añadidos Hacendado,1.0,l
+OCU-004,Estilo OCU,"Huevos M, docena",,31505,Huevos medianos M,12.0,ud
+OCU-005,Estilo OCU,Yogur natural,,22313,Yogur natural Hacendado,0.75188,kg
+OCU-006,Estilo OCU,Mantequilla,,20716,Mantequilla sin sal añadida Hacendado,0.25,kg
+OCU-007,Estilo OCU,Queso en lonchas,,51182,Queso lonchas fundido suave mezcla Hacendado,0.555556,kg
+OCU-008,Estilo OCU,Jamón cocido en lonchas,,13988,Jamón cocido sándwich Hacendado lonchas,0.25,kg
+OCU-009,Estilo OCU,Chorizo,,54105,Chorizo de Tarancón Bricio,1.0,kg
+OCU-010,Estilo OCU,Pan de molde blanco,,82324,Pan de molde blanco familiar Hacendado,0.821429,kg
+OCU-011,Estilo OCU,Barra de pan,,83202.1,Barra de pan,0.25,kg
+OCU-012,Estilo OCU,Galletas María,,14102,Galletas María Hacendado,0.798817,kg
+OCU-013,Estilo OCU,Cereales copos de maíz,,22966,Cereales copos de maíz Corn Flakes Hacendado 0% azúcares añadidos,0.5,kg
+OCU-014,Estilo OCU,"Arroz redondo, 1 kg",,5044,Arroz redondo Hacendado,1.0,kg
+OCU-015,Estilo OCU,"Macarrones, 1 kg",,6250,Macarrón Hacendado,1.0,kg
+OCU-016,Estilo OCU,Lentejas,,26030,Lenteja cocida Hacendado,0.56962,kg
+OCU-017,Estilo OCU,Garbanzos,,26029,Garbanzo cocido Hacendado,0.57047,kg
+OCU-018,Estilo OCU,"Harina de trigo, 1 kg",,29100,Harina de trigo Hacendado,1.0,kg
+OCU-019,Estilo OCU,"Azúcar blanco, 1 kg",,19897,Azúcar blanco Hacendado,1.0,kg
+OCU-020,Estilo OCU,"Aceite de oliva virgen extra, 1 l",,4740,Aceite de oliva virgen extra Hacendado,1.0,l
+OCU-021,Estilo OCU,"Aceite de girasol, 1 l",,4040,"Aceite de girasol refinado 0,2º Hacendado",1.0,l
+OCU-022,Estilo OCU,"Sal fina, 1 kg",,19731,Sal fina Hacendado,1.0,kg
+OCU-023,Estilo OCU,Tomate triturado,,16043,Tomate triturado Hacendado,0.8,kg
+OCU-024,Estilo OCU,Atún claro en aceite,,18055,Atún claro en aceite de girasol Hacendado,0.48,kg
+OCU-025,Estilo OCU,Sardinas en lata,,18225,Sardinas en aceite de oliva Hacendado,0.234043,kg
+OCU-026,Estilo OCU,Mayonesa,,13406,Mayonesa Hacendado,0.5,l
+OCU-027,Estilo OCU,Café molido mezcla,,15922,Café molido mezcla Hacendado,0.5,kg
+OCU-028,Estilo OCU,Cacao soluble,,11609,Cacao en polvo a la taza Hacendado,0.399568,kg
+OCU-029,Estilo OCU,"Chocolate con leche, tableta",,15101,Chocolate con leche classic Hacendado extrafino,0.125,kg
+OCU-030,Estilo OCU,Mermelada de fresa,,86755,Mermelada de fresa Hacendado,0.399449,kg
+OCU-031,Estilo OCU,"Zumo de naranja, 1 l",,39010,Zumo pura naranja Hacendado,1.0,l
+OCU-032,Estilo OCU,Agua mineral,,28060,Agua mineral grande Cortes,7.916667,l
+OCU-033,Estilo OCU,Refresco de cola,,21726,Refresco cola Hacendado,2.0,l
+OCU-034,Estilo OCU,Cerveza,,66465,Cerveza Clásica Steinburg,6.0,l
+OCU-035,Estilo OCU,Vino tinto,,66211,Vino tinto Casón Histórico,1.0,l
+OCU-036,Estilo OCU,Pechuga de pollo,,3682,Pechugas enteras familiar de pollo,1.14,kg
+OCU-037,Estilo OCU,Carne picada,,2867,Preparado de carne picada cerdo,0.5,kg
+OCU-038,Estilo OCU,Lomo de cerdo,,4590,Lomo de cerdo trozo,0.969697,kg
+OCU-039,Estilo OCU,"Plátano de Canarias, 1 kg",,3819,Plátano de Canarias IGP,1.0,kg
+OCU-040,Estilo OCU,Manzana golden,,3269,Manzanas Golden,1.5,kg
+OCU-041,Estilo OCU,Naranjas,,3485,Naranjas,5.0,kg
+OCU-042,Estilo OCU,Patatas,,69099,Patatas,5.0,kg
+OCU-043,Estilo OCU,Cebollas,,69079,Cebollas,2.0,kg
+OCU-044,Estilo OCU,"Tomates, 1 kg",,69912,Tomate pera,1.0,kg
+OCU-045,Estilo OCU,Lechuga,,69121,Lechugas corazón romana,1.988636,ud
+OCU-046,Estilo OCU,Zanahorias,,69586,Zanahorias,1.0,kg
+OCU-047,Estilo OCU,Detergente para ropa,,40530,Detergente ropa Prendas Delicadas Bosque Verde líquido,1.984127,l
+OCU-048,Estilo OCU,Lavavajillas a mano,,35998,Lavavajillas Ultra concentrado Bosque Verde,1.30137,l
+OCU-049,Estilo OCU,Lejía,,43011,Lejía normal Tradicional Bosque Verde,5.0,l
+OCU-050,Estilo OCU,Papel higiénico,,47835,Papel higiénico doble hoja Bosque Verde,11.904762,ud
+OCU-051,Estilo OCU,Servilletas de papel,,49544,Servilleta papel Bosque Verde,115.0,ud
+OCU-052,Estilo OCU,Gel de ducha,,46567,Gel de baño frescor azul Deliplus piel normal,0.748031,l
+OCU-053,Estilo OCU,Champú,,35419,Champú protección y brillo Deliplus todo tipo de cabello,1.0,l
+OCU-054,Estilo OCU,Pasta de dientes,,8996,Dentífrico Herbal Deliplus,0.1,l

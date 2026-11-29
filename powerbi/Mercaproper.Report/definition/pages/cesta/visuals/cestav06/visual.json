@@ -2,75 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav06",
   "position": {
-    "x": 744,
-    "y": 220,
+    "x": 1008,
+    "y": 112,
     "z": 1066,
-    "width": 512,
-    "height": 444,
+    "width": 248,
+    "height": 92,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CestaDiaria"
-                    }
-                  },
-                  "Property": "Producto de la cesta"
-                }
-              },
-              "queryRef": "CestaDiaria.Producto de la cesta",
-              "nativeQueryRef": "Producto de la cesta"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "CestaDiaria"
-                    }
-                  },
-                  "Property": "Unidades"
-                }
-              },
-              "queryRef": "CestaDiaria.Unidades",
-              "nativeQueryRef": "Unidades"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Cesta al inicio"
-                }
-              },
-              "queryRef": "Medidas.Cesta al inicio",
-              "nativeQueryRef": "Cesta al inicio"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Cesta ahora"
-                }
-              },
-              "queryRef": "Medidas.Cesta ahora",
-              "nativeQueryRef": "Cesta ahora"
-            },
             {
               "field": {
                 "Measure": {
@@ -87,48 +31,8 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Variación de la cesta"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Producto a producto'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

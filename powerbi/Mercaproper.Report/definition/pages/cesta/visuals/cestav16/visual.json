@@ -3,7 +3,7 @@
   "name": "cestav16",
   "position": {
     "x": 12,
-    "y": 428,
+    "y": 296,
     "z": 116,
     "width": 176,
     "height": 38,
@@ -35,7 +35,48 @@
                   "Value": "false"
                 }
               }
+            },
+            "placement": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
             }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            },
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "tileShape": {
+              "expr": {
+                "Literal": {
+                  "Value": "'rectangleRounded'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ],
@@ -71,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0A5848'"
+                      "Value": "'#108261'"
                     }
                   }
                 }
@@ -132,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Reduflación y rebajas'"
+                  "Value": "'Cesta de la compra'"
                 }
               }
             },
@@ -141,7 +182,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E5EFE9'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -164,7 +205,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -293,7 +334,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'reduflacion'"
+                  "Value": "'cesta'"
                 }
               }
             }
