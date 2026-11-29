@@ -13,6 +13,12 @@ table Medidas
 		displayFolder: Fechas
 		lineageTag: aba2b055-9afb-535d-bd4a-a20fc1942d0a
 
+	measure 'Precio medio' =
+			AVERAGE ( PreciosDiarios[precio] )
+		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
+		displayFolder: Productos
+		lineageTag: 7fd2b433-3985-5a0e-a426-a824dceb40d2
+
 	measure 'Índice de precios' =
 			VAR FechaBase = [Fecha base]
 			VAR FechaFinal = [Fecha final]
@@ -166,48 +172,60 @@ table Medidas
 		lineageTag: 35d23c92-6de0-5da6-984a-61050995a7b1
 
 	measure 'Rebajas temporales' =
-			CALCULATE ( [Bajadas], Cambios[resultado_bajada] = "rebaja temporal" )
+			CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "rebaja temporal" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: 3b4ae498-dec6-5c54-9939-3e11d60f840d
 
 	measure 'Bajadas consolidadas' =
-			CALCULATE ( [Bajadas], Cambios[resultado_bajada] = "bajada consolidada" )
+			CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "bajada consolidada" )
 		formatString: #,0
 		displayFolder: Cambios
 		lineageTag: ca4646e5-128c-55d4-a974-ab6f3d168bcb
 
 	measure 'Coste cesta' =
-			VAR FechaFinal = CALCULATE ( MAX ( PreciosDiarios[fecha] ), REMOVEFILTERS ( Productos ) )
+			VAR FechaRef = CALCULATE ( MAX ( PreciosDiarios[fecha] ), REMOVEFILTERS ( Productos ) )
 			RETURN
 			    SUMX (
 			        Cesta,
 			        VAR Id = Cesta[id_producto]
+			        VAR FechaPrecio =
+			            CALCULATE (
+			                MAX ( PreciosDiarios[fecha] ),
+			                REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
+			                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] <= FechaRef
+			            )
 			        VAR Precio =
 			            CALCULATE (
-			                LASTNONBLANKVALUE ( PreciosDiarios[fecha], MAX ( PreciosDiarios[precio] ) ),
+			                MAX ( PreciosDiarios[precio] ),
 			                REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
-			                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] <= FechaFinal
+			                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] = FechaPrecio
 			            )
-			        RETURN Cesta[unidades] * Precio
+			        RETURN Cesta[Unidades] * Precio
 			    )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Cesta
 		lineageTag: 0b66cfe7-c613-5355-bbd5-09504b883f8e
 
 	measure 'Coste cesta inicial' =
-			VAR FechaBase = CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ), REMOVEFILTERS ( Productos ) )
+			VAR FechaRef = CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ), REMOVEFILTERS ( Productos ) )
 			RETURN
 			    SUMX (
 			        Cesta,
 			        VAR Id = Cesta[id_producto]
+			        VAR FechaPrecio =
+			            CALCULATE (
+			                MIN ( PreciosDiarios[fecha] ),
+			                REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
+			                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] >= FechaRef
+			            )
 			        VAR Precio =
 			            CALCULATE (
-			                FIRSTNONBLANKVALUE ( PreciosDiarios[fecha], MAX ( PreciosDiarios[precio] ) ),
+			                MAX ( PreciosDiarios[precio] ),
 			                REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
-			                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] >= FechaBase
+			                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] = FechaPrecio
 			            )
-			        RETURN Cesta[unidades] * Precio
+			        RETURN Cesta[Unidades] * Precio
 			    )
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
 		displayFolder: Cesta

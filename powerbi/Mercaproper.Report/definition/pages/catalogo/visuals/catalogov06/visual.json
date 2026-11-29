@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "catalogov06",
   "position": {
-    "x": 10,
-    "y": 430,
+    "x": 24,
+    "y": 104,
     "z": 6000,
-    "width": 1260,
-    "height": 280,
+    "width": 608,
+    "height": 272,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Productos"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "Mes"
                 }
               },
-              "queryRef": "Productos.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Calendario.Mes",
+              "nativeQueryRef": "Mes"
             }
           ]
         },
@@ -63,24 +63,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Altas"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true,
@@ -98,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Altas y bajas por categoría'"
+                  "Value": "'Altas y bajas por mes'"
                 }
               }
             }

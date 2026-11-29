@@ -53,10 +53,13 @@ Es un proyecto **PBIP**: abre `powerbi/Mercaproper.pbip` con Power BI Desktop. L
 desde `raw.githubusercontent.com`, así que en Power BI Service puedes programar la
 actualización diaria (por ejemplo a las 09:00) sin gateway.
 
-Páginas: Resumen (índice de precios), Categorías, Productos (rankings), Frecuencia de
-cambios, Cuándo y cuánto suben (oleadas, día de la semana, tamaño del cambio, precios
-psicológicos), Marca propia, Reduflación y rebajas, Catálogo, Cesta de la compra y
-Mercadona frente al IPC.
+Páginas: Resumen (índice de precios), Categorías, Rankings, Evolución por categoría y
+producto (con imagen del producto), Frecuencia de cambios, Cuándo y cuánto suben (oleadas,
+día de la semana, tamaño del cambio, precios psicológicos), Marca propia, Reduflación y
+rebajas, Catálogo, Cesta de la compra y Mercadona frente al IPC.
+
+Estilo: kit de marca de Ayuda Excel (tema `AyudaExcel.json` del informe): fondo crema, verdes
+y una gota de mostaza, Montserrat en titulares y Lato en el texto, logo a color en el pie.
 
 **Índice de precios**: media geométrica de (precio final / precio inicial) de los productos
 presentes el primer y el último día del periodo elegido, ×100. Es el mismo método que usa el

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv03",
   "position": {
-    "x": 750,
-    "y": 70,
+    "x": 680,
+    "y": 20,
     "z": 3000,
-    "width": 260,
-    "height": 60,
+    "width": 250,
+    "height": 64,
     "tabOrder": 3
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Productos"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "Tipo de marca"
+                  "Property": "Fecha"
                 }
               },
-              "queryRef": "Productos.Tipo de marca",
-              "nativeQueryRef": "Tipo de marca"
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
             }
           ]
         }
@@ -41,29 +41,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Tipo de marca'"
+                  "Value": "'Between'"
                 }
               }
             }

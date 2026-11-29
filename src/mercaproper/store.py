@@ -32,6 +32,7 @@ PRODUCTOS_COLUMNS = [
     "peso_variable",
     "formato_envase",
     "unidad_venta",
+    "url_imagen",
     "id_categoria",
     "categoria",
     "id_subcategoria",
@@ -391,10 +392,10 @@ def finalize_productos(
 def upsert_productos(productos: pd.DataFrame, attrs: pd.DataFrame) -> pd.DataFrame:
     """Actualiza los atributos descriptivos con los más recientes conservando la marca."""
     attr_columns = [
-        "id_producto", "producto", "formato_envase", "unidad_venta",
+        "id_producto", "producto", "formato_envase", "unidad_venta", "url_imagen",
         "id_categoria", "categoria", "id_subcategoria", "subcategoria",
     ]
-    attrs = attrs[attr_columns].drop_duplicates("id_producto", keep="last")
+    attrs = attrs.reindex(columns=attr_columns).drop_duplicates("id_producto", keep="last")
     marcas = productos.set_index("id_producto")["marca"] if not productos.empty else pd.Series()
     old = productos[~productos["id_producto"].isin(attrs["id_producto"])]
     new = attrs.copy()

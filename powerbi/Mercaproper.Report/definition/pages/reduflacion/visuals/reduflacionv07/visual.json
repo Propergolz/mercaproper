@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "reduflacionv07",
+  "position": {
+    "x": 24,
+    "y": 370,
+    "z": 7000,
+    "width": 400,
+    "height": 294,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Resultado bajada"
+                }
+              },
+              "queryRef": "Cambios.Resultado bajada",
+              "nativeQueryRef": "Resultado bajada"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Bajadas"
+                }
+              },
+              "queryRef": "Medidas.Bajadas",
+              "nativeQueryRef": "Bajadas"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'¿Qué pasa después de una bajada?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

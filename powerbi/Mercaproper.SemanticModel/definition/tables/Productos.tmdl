@@ -7,15 +7,15 @@ table Productos
 		summarizeBy: none
 		sourceColumn: id_producto
 
-	column producto
+	column Producto
 		dataType: string
-		lineageTag: 2561b733-f45d-5f8e-ba79-636653fc11f6
+		lineageTag: 3e5835a4-a605-5d8b-8592-3898c2ebc85f
 		summarizeBy: none
 		sourceColumn: producto
 
-	column marca
+	column Marca
 		dataType: string
-		lineageTag: 87a57137-00a7-543f-9076-901d19d931d8
+		lineageTag: ed063920-f485-5ebd-970d-bd85b98f4580
 		summarizeBy: none
 		sourceColumn: marca
 
@@ -37,21 +37,28 @@ table Productos
 		summarizeBy: none
 		sourceColumn: formato_envase
 
-	column unidad_venta
+	column Formato
 		dataType: string
-		lineageTag: a4273958-20d5-5c02-8028-ec74a6b12af3
+		lineageTag: 42efe5e3-c9b7-5cf8-bdaf-c0ffd73ed9c5
 		summarizeBy: none
 		sourceColumn: unidad_venta
 
-	column categoria
+	column Imagen
 		dataType: string
-		lineageTag: de051580-e9ea-5112-ae63-58260e542f2a
+		lineageTag: 090d9f80-dddb-5a31-ab52-aa7732a8f510
+		summarizeBy: none
+		sourceColumn: url_imagen
+		dataCategory: ImageUrl
+
+	column 'Categoría'
+		dataType: string
+		lineageTag: 9af669b3-6c9e-544a-a5e0-0055feb8f890
 		summarizeBy: none
 		sourceColumn: categoria
 
-	column subcategoria
+	column 'Subcategoría'
 		dataType: string
-		lineageTag: c608fcff-4fbe-5a78-9151-52c1969ace44
+		lineageTag: d13fd844-7b33-59b5-b789-2c529f9d2d42
 		summarizeBy: none
 		sourceColumn: subcategoria
 
@@ -115,7 +122,7 @@ table Productos
 				        each if [precio_actual] = null then null
 				             else Number.Mod(Number.Round([precio_actual] * 100), 10), Int64.Type),
 				    Resultado = Table.SelectColumns(Terminacion, {"id_producto", "producto", "marca", "Tipo de marca",
-				        "peso_variable", "formato_envase", "unidad_venta", "categoria", "subcategoria",
+				        "peso_variable", "formato_envase", "unidad_venta", "url_imagen", "categoria", "subcategoria",
 				        "primera_fecha", "ultima_fecha", "activo", "precio_actual", "precio_referencia_actual",
 				        "Terminación precio"})
 				in

@@ -2,75 +2,19 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav06",
   "position": {
-    "x": 640,
-    "y": 250,
+    "x": 856,
+    "y": 104,
     "z": 6000,
-    "width": 630,
-    "height": 460,
+    "width": 400,
+    "height": 96,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "card",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cesta"
-                    }
-                  },
-                  "Property": "descripcion"
-                }
-              },
-              "queryRef": "Cesta.descripcion",
-              "nativeQueryRef": "descripcion"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cesta"
-                    }
-                  },
-                  "Property": "unidades"
-                }
-              },
-              "queryRef": "Cesta.unidades",
-              "nativeQueryRef": "unidades"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Coste cesta inicial"
-                }
-              },
-              "queryRef": "Medidas.Coste cesta inicial",
-              "nativeQueryRef": "Coste cesta inicial"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Coste cesta"
-                }
-              },
-              "queryRef": "Medidas.Coste cesta",
-              "nativeQueryRef": "Coste cesta"
-            },
             {
               "field": {
                 "Measure": {
@@ -87,24 +31,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Variación cesta %"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true

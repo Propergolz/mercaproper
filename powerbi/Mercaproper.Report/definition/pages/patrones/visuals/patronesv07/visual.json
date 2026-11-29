@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv07",
   "position": {
-    "x": 856,
-    "y": 420,
+    "x": 24,
+    "y": 380,
     "z": 7000,
-    "width": 414,
-    "height": 290,
+    "width": 400,
+    "height": 284,
     "tabOrder": 7
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Productos"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "Terminación precio"
+                  "Property": "Día semana"
                 }
               },
-              "queryRef": "Productos.Terminación precio",
-              "nativeQueryRef": "Terminación precio"
+              "queryRef": "Calendario.Día semana",
+              "nativeQueryRef": "Día semana"
             }
           ]
         },
@@ -41,11 +41,25 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Productos activos"
+                  "Property": "Subidas"
                 }
               },
-              "queryRef": "Medidas.Productos activos",
-              "nativeQueryRef": "Productos activos"
+              "queryRef": "Medidas.Subidas",
+              "nativeQueryRef": "Subidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Bajadas"
+                }
+              },
+              "queryRef": "Medidas.Bajadas",
+              "nativeQueryRef": "Bajadas"
             }
           ]
         }
@@ -66,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Último dígito del precio actual'"
+                  "Value": "'Por día de la semana'"
                 }
               }
             }

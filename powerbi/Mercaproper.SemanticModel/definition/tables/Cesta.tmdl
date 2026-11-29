@@ -7,16 +7,16 @@ table Cesta
 		summarizeBy: none
 		sourceColumn: id_producto
 
-	column unidades
+	column Unidades
 		dataType: double
 		formatString: 0.##
-		lineageTag: 683cd931-04b5-5110-8a50-e545a2fe86bb
+		lineageTag: e6f8ca46-77d5-5038-bf56-27716bfce16d
 		summarizeBy: none
 		sourceColumn: unidades
 
-	column descripcion
+	column 'Producto de la cesta'
 		dataType: string
-		lineageTag: c85e6516-2e5f-5676-88ad-4bf6d0d49767
+		lineageTag: 91d0d75e-1412-5c8d-9a6c-e35078ad492e
 		summarizeBy: none
 		sourceColumn: descripcion
 

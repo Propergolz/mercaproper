@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "categoriasv02",
   "position": {
-    "x": 440,
-    "y": 70,
+    "x": 942,
+    "y": 20,
     "z": 2000,
-    "width": 300,
-    "height": 60,
+    "width": 160,
+    "height": 64,
     "tabOrder": 2
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Productos"
                     }
                   },
-                  "Property": "categoria"
+                  "Property": "Categoría"
                 }
               },
-              "queryRef": "Productos.categoria",
-              "nativeQueryRef": "categoria"
+              "queryRef": "Productos.Categoría",
+              "nativeQueryRef": "Categoría"
             }
           ]
         }
@@ -42,28 +42,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Dropdown'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Categoría'"
                 }
               }
             }

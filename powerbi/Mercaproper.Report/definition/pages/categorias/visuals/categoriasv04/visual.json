@@ -2,89 +2,38 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "categoriasv04",
   "position": {
-    "x": 10,
-    "y": 140,
+    "x": 24,
+    "y": 676,
     "z": 4000,
-    "width": 620,
-    "height": 570,
+    "width": 92,
+    "height": 36,
     "tabOrder": 4
   },
   "visual": {
-    "visualType": "clusteredBarChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "categoria"
-                }
-              },
-              "queryRef": "Productos.categoria",
-              "nativeQueryRef": "categoria"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Variación índice %"
-                }
-              },
-              "queryRef": "Medidas.Variación índice %",
-              "nativeQueryRef": "Variación índice %"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Variación índice %"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
-      }
-    },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
+    "visualType": "image",
+    "objects": {
+      "general": [
         {
           "properties": {
-            "show": {
+            "imageUrl": {
               "expr": {
-                "Literal": {
-                  "Value": "true"
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo-ayuda-excel-color.png"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
               "expr": {
                 "Literal": {
-                  "Value": "'Variación por categoría'"
+                  "Value": "'Fit'"
                 }
               }
             }

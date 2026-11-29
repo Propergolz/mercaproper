@@ -2,37 +2,46 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav03",
   "position": {
-    "x": 434,
-    "y": 140,
+    "x": 756,
+    "y": 680,
     "z": 3000,
-    "width": 414,
-    "height": 100,
+    "width": 500,
+    "height": 30,
     "tabOrder": 3
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "horizontalTextAlignment": "right",
+                "textRuns": [
+                  {
+                    "value": "Datos: tienda.mercadona.es (CP 46001) e INE  ·  ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "8pt",
+                      "color": "#5B6B64"
                     }
                   },
-                  "Property": "Coste cesta"
-                }
-              },
-              "queryRef": "Medidas.Coste cesta",
-              "nativeQueryRef": "Coste cesta"
-            }
-          ]
+                  {
+                    "value": "10",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
         }
-      }
-    },
-    "drillFilterOtherVisuals": true
+      ]
+    }
   }
 }

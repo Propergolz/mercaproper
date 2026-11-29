@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "patronesv06",
   "position": {
-    "x": 433,
-    "y": 420,
+    "x": 24,
+    "y": 104,
     "z": 6000,
-    "width": 413,
-    "height": 290,
+    "width": 1232,
+    "height": 260,
     "tabOrder": 6
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Cambios"
+                      "Entity": "Calendario"
                     }
                   },
-                  "Property": "Tramo variación"
+                  "Property": "Fecha"
                 }
               },
-              "queryRef": "Cambios.Tramo variación",
-              "nativeQueryRef": "Tramo variación"
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
             }
           ]
         },
@@ -41,11 +41,25 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Nº cambios"
+                  "Property": "Subidas"
                 }
               },
-              "queryRef": "Medidas.Nº cambios",
-              "nativeQueryRef": "Nº cambios"
+              "queryRef": "Medidas.Subidas",
+              "nativeQueryRef": "Subidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Bajadas"
+                }
+              },
+              "queryRef": "Medidas.Bajadas",
+              "nativeQueryRef": "Bajadas"
             }
           ]
         }
@@ -66,7 +80,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tamaño del cambio'"
+                  "Value": "'Cambios por día (oleadas)'"
                 }
               }
             }

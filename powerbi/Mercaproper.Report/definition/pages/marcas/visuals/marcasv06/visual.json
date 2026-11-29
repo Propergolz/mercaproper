@@ -2,18 +2,54 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "marcasv06",
   "position": {
-    "x": 840,
-    "y": 430,
+    "x": 24,
+    "y": 104,
     "z": 6000,
-    "width": 430,
-    "height": 280,
+    "width": 816,
+    "height": 560,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Fecha"
+                }
+              },
+              "queryRef": "Calendario.Fecha",
+              "nativeQueryRef": "Fecha"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Índice de precios"
+                }
+              },
+              "queryRef": "Medidas.Índice de precios",
+              "nativeQueryRef": "Índice de precios"
+            }
+          ]
+        },
+        "Series": {
           "projections": [
             {
               "field": {
@@ -28,38 +64,6 @@
               },
               "queryRef": "Productos.Tipo de marca",
               "nativeQueryRef": "Tipo de marca"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "% subidas"
-                }
-              },
-              "queryRef": "Medidas.% subidas",
-              "nativeQueryRef": "% subidas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Cambios por producto"
-                }
-              },
-              "queryRef": "Medidas.Cambios por producto",
-              "nativeQueryRef": "Cambios por producto"
             }
           ]
         }
@@ -80,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Subidas y cambios'"
+                  "Value": "'Índice por tipo de marca'"
                 }
               }
             }

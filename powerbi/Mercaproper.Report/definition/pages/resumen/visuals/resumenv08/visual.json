@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "resumenv08",
   "position": {
-    "x": 1026,
-    "y": 140,
+    "x": 522,
+    "y": 104,
     "z": 8000,
-    "width": 244,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 8
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Reduflaciones"
+                  "Property": "Productos en catálogo"
                 }
               },
-              "queryRef": "Medidas.Reduflaciones",
-              "nativeQueryRef": "Reduflaciones"
+              "queryRef": "Medidas.Productos en catálogo",
+              "nativeQueryRef": "Productos en catálogo"
             }
           ]
         }

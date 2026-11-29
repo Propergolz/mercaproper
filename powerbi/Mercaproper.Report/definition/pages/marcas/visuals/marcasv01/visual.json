@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "marcasv01",
   "position": {
-    "x": 10,
-    "y": 70,
+    "x": 1114,
+    "y": 20,
     "z": 1000,
-    "width": 420,
-    "height": 60,
+    "width": 142,
+    "height": 64,
     "tabOrder": 1
   },
   "visual": {
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Productos"
                     }
                   },
-                  "Property": "Fecha"
+                  "Property": "Tipo de marca"
                 }
               },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
+              "queryRef": "Productos.Tipo de marca",
+              "nativeQueryRef": "Tipo de marca"
             }
           ]
         }
@@ -41,29 +41,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Between'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Periodo'"
+                  "Value": "'Dropdown'"
                 }
               }
             }

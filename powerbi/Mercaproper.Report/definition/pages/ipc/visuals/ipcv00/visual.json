@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "ipcv00",
   "position": {
-    "x": 10,
-    "y": 5,
+    "x": 24,
+    "y": 8,
     "z": 0,
-    "width": 1260,
-    "height": 62,
+    "width": 640,
+    "height": 90,
     "tabOrder": 0
   },
   "visual": {
@@ -19,11 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mercadona frente al IPC",
+                    "value": "MERCADONA · VALENCIA",
                     "textStyle": {
-                      "fontSize": "20pt",
+                      "fontFamily": "Montserrat",
+                      "fontSize": "9pt",
                       "fontWeight": "bold",
-                      "color": "#1B5E20"
+                      "color": "#108261"
                     }
                   }
                 ]
@@ -31,10 +32,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "IPC de alimentos y bebidas no alcohólicas (INE), rebasado a 100 en el primer mes del periodo. Mercadona: índice al final de cada mes.",
+                    "value": "Mercadona frente al IPC",
                     "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "20pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "IPC de alimentos (INE) con base 100 en el primer mes del periodo. Mercadona: índice a final de cada mes.",
+                    "textStyle": {
+                      "fontFamily": "Lato",
                       "fontSize": "10pt",
-                      "color": "#555555"
+                      "color": "#17241F"
                     }
                   }
                 ]

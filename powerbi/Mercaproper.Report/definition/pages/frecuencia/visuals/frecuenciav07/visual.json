@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "frecuenciav07",
   "position": {
-    "x": 961,
-    "y": 140,
+    "x": 336,
+    "y": 104,
     "z": 7000,
-    "width": 307,
-    "height": 100,
+    "width": 296,
+    "height": 96,
     "tabOrder": 7
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Días medios con el mismo precio"
+                  "Property": "% subidas"
                 }
               },
-              "queryRef": "Medidas.Días medios con el mismo precio",
-              "nativeQueryRef": "Días medios con el mismo precio"
+              "queryRef": "Medidas.% subidas",
+              "nativeQueryRef": "% subidas"
             }
           ]
         }

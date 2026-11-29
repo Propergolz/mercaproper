@@ -7,10 +7,10 @@ table Cambios
 		summarizeBy: none
 		sourceColumn: id_producto
 
-	column fecha
+	column 'Fecha del cambio'
 		dataType: dateTime
 		formatString: dd/mm/yyyy
-		lineageTag: d86e3004-be35-5a77-ad6d-c516f45d31e4
+		lineageTag: 40565d39-58b4-59b0-82cd-a7674ede72ee
 		summarizeBy: none
 		sourceColumn: fecha
 
@@ -22,17 +22,17 @@ table Cambios
 		summarizeBy: none
 		sourceColumn: peso_variable
 
-	column precio_anterior
+	column 'Precio antes'
 		dataType: double
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
-		lineageTag: dd04cb35-147b-5206-a591-a3fcca97eb63
+		lineageTag: c88ebab7-5248-5230-bc52-51573cbaeef0
 		summarizeBy: none
 		sourceColumn: precio_anterior
 
-	column precio_nuevo
+	column 'Precio ahora'
 		dataType: double
 		formatString: #,0.00 €;-#,0.00 €;#,0.00 €
-		lineageTag: c7ebf00d-f4e9-53c3-af2d-91498ae7550e
+		lineageTag: fda2f6b6-14b3-55e8-9fb2-27e2ef9b9c77
 		summarizeBy: none
 		sourceColumn: precio_nuevo
 
@@ -64,24 +64,24 @@ table Cambios
 		summarizeBy: none
 		sourceColumn: precio_referencia_nuevo
 
-	column variacion_referencia_pct
+	column 'Variación precio por kg-l'
 		dataType: double
 		formatString: 0.0%;-0.0%;0.0%
-		lineageTag: 60553962-6ed5-55b9-9fe9-f6a78db5ee53
+		lineageTag: 287841bc-6296-57f6-b66f-8398745bacff
 		summarizeBy: none
 		sourceColumn: variacion_referencia_pct
 
-	column cantidad_anterior
+	column 'Cantidad antes'
 		dataType: double
 		formatString: 0.###
-		lineageTag: 4c26025c-1e18-5fd7-b030-cad5522130b5
+		lineageTag: 43f083e1-737a-5265-bf1f-84b7c8ab52b3
 		summarizeBy: none
 		sourceColumn: cantidad_anterior
 
-	column cantidad_nueva
+	column 'Cantidad ahora'
 		dataType: double
 		formatString: 0.###
-		lineageTag: 57332404-d337-5095-9b2e-9e8ab6933cf0
+		lineageTag: 9bec395a-de2f-5474-bc8e-f1d009ade96a
 		summarizeBy: none
 		sourceColumn: cantidad_nueva
 
@@ -122,9 +122,9 @@ table Cambios
 		summarizeBy: none
 		sourceColumn: tras_ausencia
 
-	column resultado_bajada
+	column 'Resultado bajada'
 		dataType: string
-		lineageTag: ec039f1f-458e-5943-ba41-448bc28e8df1
+		lineageTag: fe23f6bc-e523-5a24-a0ec-619dfc89aa04
 		summarizeBy: none
 		sourceColumn: resultado_bajada
 

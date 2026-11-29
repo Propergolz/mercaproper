@@ -59,7 +59,7 @@ let
         each if [precio_actual] = null then null
              else Number.Mod(Number.Round([precio_actual] * 100), 10), Int64.Type),
     Resultado = Table.SelectColumns(Terminacion, {"id_producto", "producto", "marca", "Tipo de marca",
-        "peso_variable", "formato_envase", "unidad_venta", "categoria", "subcategoria",
+        "peso_variable", "formato_envase", "unidad_venta", "url_imagen", "categoria", "subcategoria",
         "primera_fecha", "ultima_fecha", "activo", "precio_actual", "precio_referencia_actual",
         "Terminación precio"})
 in
@@ -193,10 +193,13 @@ DATE = "dd/mm/yyyy"
 
 TABLES = {
     "Productos": (M_PRODUCTOS, [
-        ("id_producto", S, None, {}), ("producto", S, None, {}), ("marca", S, None, {}),
+        ("id_producto", S, None, {}), ("Producto", S, None, {"src": "producto"}),
+        ("Marca", S, None, {"src": "marca"}),
         ("Tipo de marca", S, None, {}), ("peso_variable", B, None, {}),
-        ("formato_envase", S, None, {}), ("unidad_venta", S, None, {}),
-        ("categoria", S, None, {}), ("subcategoria", S, None, {}),
+        ("formato_envase", S, None, {}), ("Formato", S, None, {"src": "unidad_venta"}),
+        ("Imagen", S, None, {"src": "url_imagen", "category": "ImageUrl"}),
+        ("Categoría", S, None, {"src": "categoria"}),
+        ("Subcategoría", S, None, {"src": "subcategoria"}),
         ("primera_fecha", DT, DATE, {}), ("ultima_fecha", DT, DATE, {}),
         ("activo", B, None, {}), ("precio_actual", D, EUR, {}),
         ("precio_referencia_actual", D, EUR, {}), ("Terminación precio", I, "0", {}),
@@ -207,15 +210,18 @@ TABLES = {
         ("cantidad_unidad", D, "0.###", {}),
     ]),
     "Cambios": (M_CAMBIOS, [
-        ("id_producto", S, None, {}), ("fecha", DT, DATE, {}), ("peso_variable", B, None, {}),
-        ("precio_anterior", D, EUR, {}), ("precio_nuevo", D, EUR, {}),
+        ("id_producto", S, None, {}), ("Fecha del cambio", DT, DATE, {"src": "fecha"}),
+        ("peso_variable", B, None, {}),
+        ("Precio antes", D, EUR, {"src": "precio_anterior"}),
+        ("Precio ahora", D, EUR, {"src": "precio_nuevo"}),
         ("diferencia", D, EUR, {}), ("variacion_pct", D, PCT, {}),
         ("precio_referencia_anterior", D, EUR, {}), ("precio_referencia_nuevo", D, EUR, {}),
-        ("variacion_referencia_pct", D, PCT, {}), ("cantidad_anterior", D, "0.###", {}),
-        ("cantidad_nueva", D, "0.###", {}), ("formato_cantidad", S, None, {}),
+        ("Variación precio por kg-l", D, PCT, {"src": "variacion_referencia_pct"}),
+        ("Cantidad antes", D, "0.###", {"src": "cantidad_anterior"}),
+        ("Cantidad ahora", D, "0.###", {"src": "cantidad_nueva"}), ("formato_cantidad", S, None, {}),
         ("tipo", S, None, {}), ("cambio_cantidad", B, None, {}), ("reduflacion", B, None, {}),
         ("dias_precio_anterior", I, "0", {}), ("tras_ausencia", B, None, {}),
-        ("resultado_bajada", S, None, {}),
+        ("Resultado bajada", S, None, {"src": "resultado_bajada"}),
         ("Tramo variación", S, None, {"sortBy": "Orden tramo"}),
         ("Orden tramo", I, "0", {"hidden": True}),
     ]),
@@ -230,7 +236,8 @@ TABLES = {
         ("indice", D, "0.000", {}),
     ]),
     "Cesta": (M_CESTA, [
-        ("id_producto", S, None, {}), ("unidades", D, "0.##", {}), ("descripcion", S, None, {}),
+        ("id_producto", S, None, {}), ("Unidades", D, "0.##", {"src": "unidades"}),
+        ("Producto de la cesta", S, None, {"src": "descripcion"}),
     ]),
     "Calendario": (M_CALENDARIO, [
         ("Fecha", DT, DATE, {}), ("Año", I, "0", {}), ("Mes", S, None, {}),
@@ -270,42 +277,45 @@ RETURN
 """
 
 
-CESTA_FINAL = """
-VAR FechaFinal = CALCULATE ( MAX ( PreciosDiarios[fecha] ), REMOVEFILTERS ( Productos ) )
+def cesta_measure(final: bool) -> str:
+    if final:
+        fecha = "VAR FechaRef = CALCULATE ( MAX ( PreciosDiarios[fecha] ), REMOVEFILTERS ( Productos ) )"
+        pick, cond = "MAX", "<="
+    else:
+        fecha = ("VAR FechaRef = CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ), "
+                 "REMOVEFILTERS ( Productos ) )")
+        pick, cond = "MIN", ">="
+    return f"""
+{fecha}
 RETURN
     SUMX (
         Cesta,
         VAR Id = Cesta[id_producto]
+        VAR FechaPrecio =
+            CALCULATE (
+                {pick} ( PreciosDiarios[fecha] ),
+                REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
+                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] {cond} FechaRef
+            )
         VAR Precio =
             CALCULATE (
-                LASTNONBLANKVALUE ( PreciosDiarios[fecha], MAX ( PreciosDiarios[precio] ) ),
+                MAX ( PreciosDiarios[precio] ),
                 REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
-                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] <= FechaFinal
+                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] = FechaPrecio
             )
-        RETURN Cesta[unidades] * Precio
+        RETURN Cesta[Unidades] * Precio
     )
 """
 
-CESTA_INICIAL = """
-VAR FechaBase = CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ), REMOVEFILTERS ( Productos ) )
-RETURN
-    SUMX (
-        Cesta,
-        VAR Id = Cesta[id_producto]
-        VAR Precio =
-            CALCULATE (
-                FIRSTNONBLANKVALUE ( PreciosDiarios[fecha], MAX ( PreciosDiarios[precio] ) ),
-                REMOVEFILTERS ( Calendario ), REMOVEFILTERS ( Productos ),
-                PreciosDiarios[id_producto] = Id, PreciosDiarios[fecha] >= FechaBase
-            )
-        RETURN Cesta[unidades] * Precio
-    )
-"""
+
+CESTA_FINAL = cesta_measure(True)
+CESTA_INICIAL = cesta_measure(False)
 
 # (nombre, DAX, formato, carpeta)
 MEASURES = [
     ("Fecha base", "CALCULATE ( MIN ( PreciosDiarios[fecha] ), ALLSELECTED ( Calendario ) )", DATE, "Fechas"),
     ("Fecha final", "MAX ( PreciosDiarios[fecha] )", DATE, "Fechas"),
+    ("Precio medio", "AVERAGE ( PreciosDiarios[precio] )", EUR, "Productos"),
     ("Índice de precios", index_measure("precio_comparable"), "0.0", "Índices"),
     ("Índice precio por kg-l", index_measure("precio_referencia"), "0.0", "Índices"),
     ("Variación índice %", "VAR I = [Índice de precios] RETURN IF ( NOT ISBLANK ( I ), I / 100 - 1 )", PCT, "Índices"),
@@ -339,8 +349,8 @@ RETURN IF ( PrecioIni > 0 && PrecioFin > 0, PrecioFin / PrecioIni - 1 )
     ("Cambios por producto", "DIVIDE ( [Nº cambios], [Productos en catálogo] )", "0.00", "Cambios"),
     ("Días medios con el mismo precio", f"CALCULATE ( AVERAGE ( Cambios[dias_precio_anterior] ), {NO_CAMBIO} )", "0", "Cambios"),
     ("Reduflaciones", "CALCULATE ( COUNTROWS ( Cambios ), Cambios[reduflacion] = TRUE () )", "#,0", "Cambios"),
-    ("Rebajas temporales", 'CALCULATE ( [Bajadas], Cambios[resultado_bajada] = "rebaja temporal" )', "#,0", "Cambios"),
-    ("Bajadas consolidadas", 'CALCULATE ( [Bajadas], Cambios[resultado_bajada] = "bajada consolidada" )', "#,0", "Cambios"),
+    ("Rebajas temporales", 'CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "rebaja temporal" )', "#,0", "Cambios"),
+    ("Bajadas consolidadas", 'CALCULATE ( [Bajadas], Cambios[Resultado bajada] = "bajada consolidada" )', "#,0", "Cambios"),
     ("Coste cesta", CESTA_FINAL, EUR, "Cesta"),
     ("Coste cesta inicial", CESTA_INICIAL, EUR, "Cesta"),
     ("Variación cesta %", "VAR A = [Coste cesta] VAR B = [Coste cesta inicial] RETURN IF ( B > 0, A / B - 1 )", PCT, "Cesta"),
@@ -370,7 +380,9 @@ def table_tmdl(name: str, m: str, columns: list) -> str:
             lines.append("\t\tisHidden")
         lines.append(f"\t\tlineageTag: {tag('c', name, col)}")
         lines.append("\t\tsummarizeBy: none")
-        lines.append(f"\t\tsourceColumn: {col}")
+        lines.append(f"\t\tsourceColumn: {opts.get('src', col)}")
+        if opts.get("category"):
+            lines.append(f"		dataCategory: {opts['category']}")
         if opts.get("sortBy"):
             lines.append(f"\t\tsortByColumn: {q(opts['sortBy'])}")
         lines.append("")
@@ -416,7 +428,7 @@ def measures_tmdl() -> str:
 def write_model(base: Path) -> None:
     model = base / f"{NAME}.SemanticModel"
     definition = model / "definition"
-    (definition / "tables").mkdir(parents=True)
+    (definition / "tables").mkdir(parents=True, exist_ok=True)
     write_json(model / "definition.pbism", {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
         "version": "4.0",
@@ -473,6 +485,21 @@ def write_model(base: Path) -> None:
 SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 W, H = 1280, 720
 
+# Kit de marca Ayuda Excel
+VERDE_900, VERDE_700, VERDE_500, VERDE_100 = "#0A5848", "#0D6B57", "#108261", "#E5EFE9"
+MOSTAZA, CREMA, BLANCO, TINTA = "#F0B44C", "#F8F6F0", "#FFFFFF", "#17241F"
+LINEA, MELOCOTON, ROJIZO = "#DFE5E1", "#F8E2D8", "#C4532D"
+TITULAR, TEXTO = "Montserrat", "Lato"
+
+LOGO_FILE = "logo-ayuda-excel-color.png"
+THEME_FILE = "AyudaExcel.json"
+
+# Rejilla: márgenes de 24 px, separación de 16 px
+M, G = 24, 16
+CW = W - 2 * M          # ancho útil
+Y0, Y1 = 104, 664       # zona de contenido
+CH = Y1 - Y0
+
 
 def col(entity: str, prop: str) -> dict:
     return {"Column": {"Expression": {"SourceRef": {"Entity": entity}}, "Property": prop}}
@@ -492,37 +519,79 @@ def lit(value: str) -> dict:
     return {"expr": {"Literal": {"Value": value}}}
 
 
+def text(value: str) -> dict:
+    return lit("'" + value.replace("'", "''") + "'")
+
+
+def split(n: int, total: int = CW, gap: int = G) -> int:
+    return (total - gap * (n - 1)) // n
+
+
+def slicer_objects(mode: str, search: bool = False) -> dict:
+    objects = {"data": [{"properties": {"mode": lit(f"'{mode}'")}}]}
+    if search:
+        objects["general"] = [{"properties": {"selfFilterEnabled": lit("true")}}]
+    return objects
+
+
 class Page:
-    def __init__(self, key: str, title: str, subtitle: str, slicers: bool = True) -> None:
+    def __init__(self, key: str, number: int, display: str, title: str, subtitle: str,
+                 slicers: tuple[str, ...] = ("fecha", "categoria", "marca")) -> None:
         self.key = key
-        self.title = title
+        self.display = display
         self.visuals: list[dict] = []
-        self.add_text(title, subtitle)
-        if slicers:
-            self.add("slicer", 10, 70, 420, 60, {"Values": [col("Calendario", "Fecha")]},
-                     objects={"data": [{"properties": {"mode": lit("'Between'")}}]},
-                     title="Periodo")
-            self.add("slicer", 440, 70, 300, 60, {"Values": [col("Productos", "categoria")]},
-                     objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}]},
-                     title="Categoría")
-            self.add("slicer", 750, 70, 260, 60, {"Values": [col("Productos", "Tipo de marca")]},
-                     objects={"data": [{"properties": {"mode": lit("'Dropdown'")}}]},
-                     title="Tipo de marca")
+        self._header(title, subtitle)
+        self._slicers(slicers)
+        self._footer(number)
 
-    def add_text(self, title: str, subtitle: str) -> None:
+    # -- piezas fijas -------------------------------------------------------
+    def _header(self, title: str, subtitle: str) -> None:
         paragraphs = [
-            {"textRuns": [{"value": title, "textStyle": {"fontSize": "20pt", "fontWeight": "bold",
-                                                          "color": "#1B5E20"}}]},
-            {"textRuns": [{"value": subtitle, "textStyle": {"fontSize": "10pt", "color": "#555555"}}]},
+            {"textRuns": [{"value": "MERCADONA · VALENCIA", "textStyle": {
+                "fontFamily": TITULAR, "fontSize": "9pt", "fontWeight": "bold", "color": VERDE_500}}]},
+            {"textRuns": [{"value": title, "textStyle": {
+                "fontFamily": TITULAR, "fontSize": "20pt", "fontWeight": "bold", "color": VERDE_900}}]},
+            {"textRuns": [{"value": subtitle, "textStyle": {
+                "fontFamily": TEXTO, "fontSize": "10pt", "color": TINTA}}]},
         ]
-        self.visuals.append(self._container(10, 5, W - 20, 62, {
-            "visualType": "textbox",
-            "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]},
-        }))
+        self._raw(M, 8, 640, 90, {"visualType": "textbox",
+                                  "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]}})
 
-    def add(self, vtype: str, x: int, y: int, w: int, h: int, buckets: dict, *, title: str | None = None,
-            sort: tuple[dict, str] | None = None, filters: list | None = None,
-            objects: dict | None = None) -> None:
+    def _slicers(self, which: tuple[str, ...]) -> None:
+        spec = {
+            "fecha": (250, col("Calendario", "Fecha"), "Between"),
+            "categoria": (160, col("Productos", "Categoría"), "Dropdown"),
+            "marca": (142, col("Productos", "Tipo de marca"), "Dropdown"),
+        }
+        x = W - M
+        for key in reversed(("fecha", "categoria", "marca")):
+            if key not in which:
+                continue
+            width, field, mode = spec[key]
+            x -= width
+            self.add("slicer", x, 20, width, 64, {"Values": [field]},
+                     objects=slicer_objects(mode))
+            x -= 12
+
+    def _footer(self, number: int) -> None:
+        self._raw(M, 676, 92, 36, {"visualType": "image", "objects": {
+            "general": [{"properties": {"imageUrl": {"expr": {"ResourcePackageItem": {
+                "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": LOGO_FILE}}}}}],
+            "imageScaling": [{"properties": {"imageScalingType": lit("'Fit'")}}],
+        }})
+        paragraphs = [{"horizontalTextAlignment": "right", "textRuns": [
+            {"value": "Datos: tienda.mercadona.es (CP 46001) e INE  ·  ", "textStyle": {
+                "fontFamily": TEXTO, "fontSize": "8pt", "color": "#5B6B64"}},
+            {"value": f"{number:02d}", "textStyle": {
+                "fontFamily": TITULAR, "fontSize": "9pt", "fontWeight": "bold", "color": VERDE_900}},
+        ]}]
+        self._raw(W - M - 500, 680, 500, 30, {"visualType": "textbox",
+                                              "objects": {"general": [{"properties": {"paragraphs": paragraphs}}]}})
+
+    # -- visuales -----------------------------------------------------------
+    def add(self, vtype: str, x: int, y: int, w: int, h: int, buckets: dict, *,
+            title: str | None = None, sort: tuple[dict, str] | None = None,
+            filters: list | None = None, objects: dict | None = None) -> None:
         query_state = {
             bucket: {"projections": [
                 {"field": f, "queryRef": ref(f), "nativeQueryRef": ref(f).split(".", 1)[1]}
@@ -539,20 +608,25 @@ class Page:
             visual["objects"] = objects
         if title:
             visual["visualContainerObjects"] = {"title": [{"properties": {
-                "show": lit("true"), "text": lit("'" + title.replace("'", "''") + "'")}}]}
-        container = self._container(x, y, w, h, visual)
-        if filters:
-            container["filterConfig"] = {"filters": filters}
-        self.visuals.append(container)
+                "show": lit("true"), "text": text(title)}}]}
+        self._raw(x, y, w, h, visual, filters)
 
-    def _container(self, x: int, y: int, w: int, h: int, visual: dict) -> dict:
+    def cards(self, measures: list[str], y: int = Y0, h: int = 96) -> None:
+        w = split(len(measures))
+        for i, m in enumerate(measures):
+            self.add("card", M + i * (w + G), y, w, h, {"Values": [mea(m)]})
+
+    def _raw(self, x: int, y: int, w: int, h: int, visual: dict, filters: list | None = None) -> None:
         n = len(self.visuals)
-        return {
+        container = {
             "$schema": f"{SCHEMA}/visualContainer/1.0.0/schema.json",
             "name": f"{self.key}v{n:02d}",
             "position": {"x": x, "y": y, "z": n * 1000, "width": w, "height": h, "tabOrder": n},
             "visual": visual,
         }
+        if filters:
+            container["filterConfig"] = {"filters": filters}
+        self.visuals.append(container)
 
 
 def bool_filter(name: str, entity: str, prop: str) -> dict:
@@ -572,145 +646,263 @@ def bool_filter(name: str, entity: str, prop: str) -> dict:
     }
 
 
+def table_objects(image_height: int | None = None) -> dict | None:
+    if image_height is None:
+        return None
+    return {"grid": [{"properties": {"imageHeight": lit(f"{image_height}D")}}]}
+
+
 def build_pages() -> list[Page]:
     fecha = col("Calendario", "Fecha")
-    categoria = col("Productos", "categoria")
-    top = 140
-    pages = []
+    categoria = col("Productos", "Categoría")
+    marca_tipo = col("Productos", "Tipo de marca")
+    half = split(2)
+    pages: list[Page] = []
 
-    p = Page("resumen", "Evolución de precios de Mercadona",
-             "Valencia (CP 46001). Índice base 100 = primer día del periodo elegido. "
-             "En productos a peso se compara el precio por kg.")
-    cards = ["Índice de precios", "Variación índice %", "Productos en catálogo", "Nº cambios",
-             "Reduflaciones"]
-    for i, m in enumerate(cards):
-        p.add("card", 10 + i * 254, top, 244, 100, {"Values": [mea(m)]})
-    p.add("lineChart", 10, top + 110, W - 20, 460,
+    def page(*args, **kwargs) -> Page:
+        p = Page(*args, **kwargs)
+        pages.append(p)
+        return p
+
+    p = page("resumen", 1, "Resumen", "¿Cuánto han subido los precios?",
+             "Índice base 100 el primer día del periodo. En productos a peso se compara el precio por kg.")
+    p.cards(["Índice de precios", "Variación índice %", "Productos en catálogo", "Nº cambios",
+             "Reduflaciones"])
+    p.add("lineChart", M, Y0 + 112, CW, CH - 112,
           {"Category": [fecha], "Y": [mea("Índice de precios"), mea("Índice precio por kg-l")]},
           title="Índice de precios (base 100)")
-    pages.append(p)
 
-    p = Page("categorias", "Categorías", "Variación del índice de cada categoría en el periodo.")
-    p.add("clusteredBarChart", 10, top, 620, 570, {"Category": [categoria],
+    p = page("categorias", 2, "Categorías", "Categorías",
+             "Variación del índice de cada categoría en el periodo elegido.")
+    p.add("clusteredBarChart", M, Y0, half, CH, {"Category": [categoria],
           "Y": [mea("Variación índice %")]}, title="Variación por categoría",
           sort=(mea("Variación índice %"), "Descending"))
-    p.add("pivotTable", 640, top, 630, 570, {
-        "Rows": [categoria, col("Productos", "subcategoria")],
+    p.add("pivotTable", M + half + G, Y0, half, CH, {
+        "Rows": [categoria, col("Productos", "Subcategoría")],
         "Values": [mea("Variación índice %"), mea("Nº cambios"), mea("Productos en catálogo")],
     }, title="Categoría y subcategoría")
-    pages.append(p)
 
-    p = Page("productos", "Productos que más suben y bajan",
-             "Ordena por cualquier columna. La variación compara el precio por kg en productos a peso.")
-    p.add("tableEx", 10, top, W - 20, 570, {"Values": [
-        col("Productos", "producto"), col("Productos", "marca"), col("Productos", "subcategoria"),
-        col("Productos", "unidad_venta"), mea("Precio inicial"), mea("Precio final"),
-        mea("Variación producto %"), mea("Nº cambios")]},
-        sort=(mea("Variación producto %"), "Descending"))
-    pages.append(p)
+    p = page("productos", 3, "Rankings", "Los que más suben y los que más bajan",
+             "Ordena por cualquier columna. En productos a peso la variación es del precio por kg.")
+    p.add("tableEx", M, Y0, CW, CH, {"Values": [
+        col("Productos", "Imagen"), col("Productos", "Producto"), col("Productos", "Marca"),
+        col("Productos", "Subcategoría"), col("Productos", "Formato"), mea("Precio inicial"),
+        mea("Precio final"), mea("Variación producto %"), mea("Nº cambios")]},
+        sort=(mea("Variación producto %"), "Descending"), objects=table_objects(40))
 
-    p = Page("frecuencia", "Frecuencia de cambios", "Qué productos y categorías cambian más de precio.")
-    for i, m in enumerate(["Nº cambios", "% subidas", "Productos con cambios",
-                           "Días medios con el mismo precio"]):
-        p.add("card", 10 + i * 317, top, 307, 100, {"Values": [mea(m)]})
-    p.add("clusteredBarChart", 10, top + 110, 620, 460, {"Category": [categoria],
+    p = page("evolucion", 4, "Evolución por producto", "Evolución por categoría y producto",
+             "Elige una categoría, una subcategoría o productos concretos. Puedes buscar por nombre.",
+             slicers=("fecha", "marca"))
+    left = 280
+    p.add("slicer", M, Y0, left, 64, {"Values": [categoria]}, objects=slicer_objects("Dropdown"))
+    p.add("slicer", M, Y0 + 76, left, 64, {"Values": [col("Productos", "Subcategoría")]},
+          objects=slicer_objects("Dropdown"))
+    p.add("slicer", M, Y0 + 152, left, CH - 152, {"Values": [col("Productos", "Producto")]},
+          objects=slicer_objects("Basic", search=True))
+    rx, rw = M + left + G, CW - left - G
+    p.add("tableEx", rx, Y0, rw, 250, {"Values": [
+        col("Productos", "Imagen"), col("Productos", "Producto"), col("Productos", "Marca"),
+        col("Productos", "Formato"), mea("Precio inicial"), mea("Precio final"),
+        mea("Variación producto %")]},
+        sort=(mea("Variación producto %"), "Descending"), objects=table_objects(64),
+        title="Productos de la selección")
+    rhalf = split(2, rw)
+    p.add("lineChart", rx, Y0 + 266, rhalf, CH - 266, {"Category": [fecha],
+          "Y": [mea("Precio medio")], "Series": [col("Productos", "Producto")]},
+          title="Precio de cada producto (€)")
+    p.add("lineChart", rx + rhalf + G, Y0 + 266, rhalf, CH - 266, {"Category": [fecha],
+          "Y": [mea("Índice de precios"), mea("Índice precio por kg-l")]},
+          title="Índice de la selección (base 100)")
+
+    p = page("frecuencia", 5, "Frecuencia", "¿Cada cuánto cambian los precios?",
+             "Qué productos y categorías cambian más de precio.")
+    p.cards(["Nº cambios", "% subidas", "Productos con cambios", "Días medios con el mismo precio"])
+    p.add("clusteredBarChart", M, Y0 + 112, half, CH - 112, {"Category": [categoria],
           "Y": [mea("Cambios por producto")]}, title="Cambios por producto",
           sort=(mea("Cambios por producto"), "Descending"))
-    p.add("tableEx", 640, top + 110, 630, 460, {"Values": [
-        col("Productos", "producto"), mea("Nº cambios"), mea("Subidas"), mea("Bajadas"),
-        mea("Días medios con el mismo precio")]}, sort=(mea("Nº cambios"), "Descending"))
-    pages.append(p)
+    p.add("tableEx", M + half + G, Y0 + 112, half, CH - 112, {"Values": [
+        col("Productos", "Producto"), mea("Nº cambios"), mea("Subidas"), mea("Bajadas"),
+        mea("Días medios con el mismo precio")]}, sort=(mea("Nº cambios"), "Descending"),
+        title="Productos que más cambian")
 
-    p = Page("patrones", "Cuándo y cuánto suben",
+    p = page("patrones", 6, "Cuándo y cuánto", "¿Cuándo y cuánto suben?",
              "Oleadas de cambios, día de la semana, tamaño del cambio y precios psicológicos.")
-    p.add("clusteredColumnChart", 10, top, W - 20, 270, {"Category": [fecha],
+    p.add("clusteredColumnChart", M, Y0, CW, 260, {"Category": [fecha],
           "Y": [mea("Subidas"), mea("Bajadas")]}, title="Cambios por día (oleadas)")
-    p.add("clusteredColumnChart", 10, top + 280, 413, 290,
+    third = split(3)
+    yb = Y0 + 276
+    p.add("clusteredColumnChart", M, yb, third, CH - 276,
           {"Category": [col("Calendario", "Día semana")], "Y": [mea("Subidas"), mea("Bajadas")]},
           title="Por día de la semana")
-    p.add("clusteredColumnChart", 433, top + 280, 413, 290,
+    p.add("clusteredColumnChart", M + third + G, yb, third, CH - 276,
           {"Category": [col("Cambios", "Tramo variación")], "Y": [mea("Nº cambios")]},
           title="Tamaño del cambio")
-    p.add("clusteredColumnChart", 856, top + 280, 414, 290,
+    p.add("clusteredColumnChart", M + 2 * (third + G), yb, third, CH - 276,
           {"Category": [col("Productos", "Terminación precio")], "Y": [mea("Productos activos")]},
           title="Último dígito del precio actual")
-    pages.append(p)
 
-    p = Page("marcas", "Marca propia frente a otras marcas",
+    p = page("marcas", 7, "Marca propia", "Marca propia frente a otras marcas",
              "Hacendado, Deliplus, Bosque Verde, Compy y Solcare frente al resto.")
-    p.add("lineChart", 10, top, 820, 570, {"Category": [fecha], "Y": [mea("Índice de precios")],
-          "Series": [col("Productos", "Tipo de marca")]}, title="Índice por tipo de marca")
-    p.add("clusteredBarChart", 840, top, 430, 280, {"Category": [col("Productos", "Tipo de marca")],
+    wide = 816
+    p.add("lineChart", M, Y0, wide, CH, {"Category": [fecha], "Y": [mea("Índice de precios")],
+          "Series": [marca_tipo]}, title="Índice por tipo de marca")
+    sx, sw = M + wide + G, CW - wide - G
+    sh = (CH - G) // 2
+    p.add("clusteredBarChart", sx, Y0, sw, sh, {"Category": [marca_tipo],
           "Y": [mea("Variación índice %")]}, title="Variación en el periodo")
-    p.add("clusteredBarChart", 840, top + 290, 430, 280, {"Category": [col("Productos", "Tipo de marca")],
-          "Y": [mea("% subidas"), mea("Cambios por producto")]}, title="Subidas y cambios")
-    pages.append(p)
+    p.add("clusteredBarChart", sx, Y0 + sh + G, sw, sh, {"Category": [marca_tipo],
+          "Y": [mea("% subidas")]}, title="Qué parte de los cambios son subidas")
 
-    p = Page("reduflacion", "Reduflación y rebajas",
+    p = page("reduflacion", 8, "Reduflación", "Reduflación y rebajas",
              "Reduflación: menos cantidad y sube el precio por kg/l. Rebaja temporal: el precio "
              "vuelve a subir en 30 días o menos.")
-    p.add("tableEx", 10, top, W - 20, 250, {"Values": [
-        col("Productos", "producto"), col("Cambios", "fecha"), col("Cambios", "cantidad_anterior"),
-        col("Cambios", "cantidad_nueva"), col("Cambios", "precio_anterior"),
-        col("Cambios", "precio_nuevo"), col("Cambios", "variacion_referencia_pct")]},
-        title="Casos de reduflación",
+    p.add("tableEx", M, Y0, CW, 250, {"Values": [
+        col("Productos", "Imagen"), col("Productos", "Producto"), col("Cambios", "Fecha del cambio"),
+        col("Cambios", "Cantidad antes"), col("Cambios", "Cantidad ahora"),
+        col("Cambios", "Precio antes"), col("Cambios", "Precio ahora"),
+        col("Cambios", "Variación precio por kg-l")]},
+        title="Casos de reduflación", objects=table_objects(40),
         filters=[bool_filter("soloReduflacion", "Cambios", "reduflacion")])
-    p.add("donutChart", 10, top + 260, 420, 310, {"Category": [col("Cambios", "resultado_bajada")],
-          "Y": [mea("Bajadas")]}, title="¿Qué pasa con las bajadas?")
-    p.add("lineChart", 440, top + 260, 830, 310, {"Category": [fecha],
+    p.add("donutChart", M, Y0 + 266, 400, CH - 266, {"Category": [col("Cambios", "Resultado bajada")],
+          "Y": [mea("Bajadas")]}, title="¿Qué pasa después de una bajada?")
+    p.add("lineChart", M + 400 + G, Y0 + 266, CW - 400 - G, CH - 266, {"Category": [fecha],
           "Y": [mea("Índice de precios"), mea("Índice precio por kg-l")]},
           title="Precio comparable frente a precio por kg/l")
-    pages.append(p)
 
-    p = Page("catalogo", "Catálogo: altas y bajas", "Productos que entran y salen del surtido.")
-    p.add("clusteredColumnChart", 10, top, 620, 280, {"Category": [col("Calendario", "Mes")],
+    p = page("catalogo", 9, "Catálogo", "Altas y bajas del catálogo",
+             "Productos que entran y salen del surtido.")
+    hh = (CH - G) // 2
+    p.add("clusteredColumnChart", M, Y0, half, hh, {"Category": [col("Calendario", "Mes")],
           "Y": [mea("Altas"), mea("Bajas")]}, title="Altas y bajas por mes")
-    p.add("lineChart", 640, top, 630, 280, {"Category": [fecha], "Y": [mea("Productos en catálogo")]},
-          title="Productos en catálogo")
-    p.add("clusteredBarChart", 10, top + 290, W - 20, 280, {"Category": [categoria],
+    p.add("lineChart", M + half + G, Y0, half, hh, {"Category": [fecha],
+          "Y": [mea("Productos en catálogo")]}, title="Productos en catálogo")
+    p.add("clusteredBarChart", M, Y0 + hh + G, CW, hh, {"Category": [categoria],
           "Y": [mea("Altas"), mea("Bajas")]}, title="Altas y bajas por categoría",
           sort=(mea("Altas"), "Descending"))
-    pages.append(p)
 
-    p = Page("cesta", "Cesta de la compra",
-             "Cesta tipo definida en data/cesta.csv (edítala con tus productos).", slicers=False)
-    p.add("slicer", 10, 70, 420, 60, {"Values": [fecha]},
-          objects={"data": [{"properties": {"mode": lit("'Between'")}}]}, title="Periodo")
-    for i, m in enumerate(["Coste cesta inicial", "Coste cesta", "Variación cesta %"]):
-        p.add("card", 10 + i * 424, top, 414, 100, {"Values": [mea(m)]})
-    p.add("lineChart", 10, top + 110, 620, 460, {"Category": [fecha], "Y": [mea("Coste cesta")]},
-          title="Coste de la cesta")
-    p.add("tableEx", 640, top + 110, 630, 460, {"Values": [
-        col("Cesta", "descripcion"), col("Cesta", "unidades"), mea("Coste cesta inicial"),
-        mea("Coste cesta"), mea("Variación cesta %")]}, sort=(mea("Variación cesta %"), "Descending"))
-    pages.append(p)
+    p = page("cesta", 10, "Cesta", "¿Cuánto cuesta la cesta de la compra?",
+             "Cesta tipo de data/cesta.csv: cámbiala por tus productos.", slicers=("fecha",))
+    p.cards(["Coste cesta inicial", "Coste cesta", "Variación cesta %"])
+    p.add("lineChart", M, Y0 + 112, half, CH - 112, {"Category": [fecha], "Y": [mea("Coste cesta")]},
+          title="Coste de la cesta (€)")
+    p.add("tableEx", M + half + G, Y0 + 112, half, CH - 112, {"Values": [
+        col("Cesta", "Producto de la cesta"), col("Cesta", "Unidades"), mea("Coste cesta inicial"),
+        mea("Coste cesta"), mea("Variación cesta %")]},
+        sort=(mea("Variación cesta %"), "Descending"), title="Detalle de la cesta")
 
-    p = Page("ipc", "Mercadona frente al IPC",
-             "IPC de alimentos y bebidas no alcohólicas (INE), rebasado a 100 en el primer mes "
-             "del periodo. Mercadona: índice al final de cada mes.", slicers=False)
-    p.add("slicer", 10, 70, 420, 60, {"Values": [fecha]},
-          objects={"data": [{"properties": {"mode": lit("'Between'")}}]}, title="Periodo")
-    p.add("lineChart", 10, top, W - 20, 570, {"Category": [col("Calendario", "Mes")], "Y": [
+    p = page("ipc", 11, "IPC", "Mercadona frente al IPC",
+             "IPC de alimentos (INE) con base 100 en el primer mes del periodo. Mercadona: índice "
+             "a final de cada mes.", slicers=("fecha",))
+    p.add("lineChart", M, Y0, CW, CH, {"Category": [col("Calendario", "Mes")], "Y": [
         mea("Índice de precios"), mea("IPC alimentos España"), mea("IPC alimentos C. Valenciana")]},
         title="Índice Mercadona frente a IPC de alimentos")
-    pages.append(p)
     return pages
 
 
-THEME = {
-    "name": "CY24SU10",
-    "dataColors": ["#2E7D32", "#F9A825", "#1565C0", "#C62828", "#6A1B9A", "#00838F",
-                   "#EF6C00", "#5D4037"],
-    "background": "#FFFFFF",
-    "foreground": "#212121",
-    "tableAccent": "#2E7D32",
+def solid(color: str) -> dict:
+    return {"solid": {"color": color}}
+
+
+CONTAINER = {
+    "background": [{"show": True, "color": solid(BLANCO), "transparency": 0}],
+    "border": [{"show": True, "color": solid(LINEA), "radius": 12}],
+    "dropShadow": [{"show": False}],
+    "padding": [{"top": 10, "bottom": 10, "left": 14, "right": 14}],
+    "title": [{"show": True, "fontColor": solid(VERDE_900), "fontFamily": TITULAR,
+               "fontSize": 11, "bold": True, "alignment": "left"}],
 }
+NO_CONTAINER = {
+    "background": [{"show": False}],
+    "border": [{"show": False}],
+    "dropShadow": [{"show": False}],
+    "title": [{"show": False}],
+    "visualHeader": [{"show": False}],
+}
+TABLE_STYLE = {
+    "columnHeaders": [{"fontColor": solid(VERDE_900), "backColor": solid(VERDE_100),
+                       "fontFamily": TITULAR, "fontSize": 9, "bold": True, "wordWrap": True}],
+    "values": [{"fontColorPrimary": solid(TINTA), "backColorPrimary": solid(BLANCO),
+                "fontColorSecondary": solid(TINTA), "backColorSecondary": solid(BLANCO),
+                "fontFamily": TEXTO, "fontSize": 10}],
+    "grid": [{"gridHorizontal": True, "gridHorizontalColor": solid(LINEA), "gridVertical": False,
+              "outlineColor": solid(LINEA), "rowPadding": 4}],
+    "total": [{"fontColor": solid(VERDE_900), "backColor": solid(VERDE_100), "fontFamily": TITULAR}],
+}
+AXES = {
+    "categoryAxis": [{"labelColor": solid(TINTA), "fontFamily": TEXTO, "fontSize": 9,
+                      "showAxisTitle": False, "gridlineShow": False}],
+    "valueAxis": [{"labelColor": solid(TINTA), "fontFamily": TEXTO, "fontSize": 9,
+                   "showAxisTitle": False, "gridlineColor": solid(LINEA), "gridlineStyle": "dotted"}],
+    "legend": [{"show": True, "position": "Top", "labelColor": solid(TINTA), "fontFamily": TEXTO,
+                "fontSize": 9}],
+    "labels": [{"color": solid(TINTA), "fontFamily": TEXTO, "fontSize": 9}],
+}
+
+THEME = {
+    "name": "Ayuda Excel",
+    "dataColors": [VERDE_900, MOSTAZA, VERDE_500, ROJIZO, "#7FB8A4", TINTA, "#B07A1C", VERDE_700],
+    "background": BLANCO,
+    "foreground": TINTA,
+    "tableAccent": VERDE_900,
+    "good": VERDE_500,
+    "neutral": MOSTAZA,
+    "bad": ROJIZO,
+    "maximum": VERDE_900,
+    "center": MOSTAZA,
+    "minimum": ROJIZO,
+    "textClasses": {
+        "callout": {"fontSize": 24, "fontFace": TITULAR, "color": VERDE_900},
+        "title": {"fontSize": 11, "fontFace": TITULAR, "color": VERDE_900},
+        "header": {"fontSize": 11, "fontFace": TITULAR, "color": VERDE_900},
+        "label": {"fontSize": 10, "fontFace": TEXTO, "color": TINTA},
+    },
+    "visualStyles": {
+        "*": {"*": CONTAINER},
+        "page": {"*": {
+            "background": [{"color": solid(CREMA), "transparency": 0}],
+            "outspace": [{"color": solid(CREMA), "transparency": 0}],
+        }},
+        "textbox": {"*": NO_CONTAINER},
+        "image": {"*": NO_CONTAINER},
+        "card": {"*": {
+            "labels": [{"color": solid(VERDE_900), "fontFamily": TITULAR, "fontSize": 24, "bold": True}],
+            "categoryLabels": [{"color": solid(TINTA), "fontFamily": TEXTO, "fontSize": 10}],
+            "title": [{"show": False}],
+            "border": [{"show": True, "color": solid(LINEA), "radius": 12}],
+            "accentBar": [{"show": True, "color": solid(MOSTAZA), "position": "Left", "width": 5}],
+        }},
+        "slicer": {"*": {
+            "title": [{"show": False}],
+            "header": [{"show": True, "fontColor": solid(VERDE_500), "fontFamily": TITULAR,
+                        "textSize": 9, "bold": True}],
+            "items": [{"fontColor": solid(TINTA), "fontFamily": TEXTO, "textSize": 10}],
+            "date": [{"fontColor": solid(TINTA), "fontFamily": TEXTO, "textSize": 10}],
+            "slider": [{"color": solid(VERDE_900)}],
+        }},
+        "tableEx": {"*": TABLE_STYLE},
+        "pivotTable": {"*": {**TABLE_STYLE,
+                             "rowHeaders": [{"fontColor": solid(TINTA), "fontFamily": TEXTO,
+                                             "fontSize": 10}]}},
+        "lineChart": {"*": {**AXES, "lineStyles": [{"strokeWidth": 3}]}},
+        "clusteredColumnChart": {"*": AXES},
+        "clusteredBarChart": {"*": AXES},
+        "donutChart": {"*": {
+            "legend": [{"show": True, "position": "Bottom", "labelColor": solid(TINTA),
+                        "fontFamily": TEXTO, "fontSize": 9}],
+            "labels": [{"color": solid(TINTA), "fontFamily": TEXTO, "fontSize": 9}],
+        }},
+    },
+}
+
+BASE_THEME = {"name": "CY24SU10", "dataColors": THEME["dataColors"]}
 
 
 def write_report(base: Path) -> None:
     report = base / f"{NAME}.Report"
     definition = report / "definition"
-    (definition / "pages").mkdir(parents=True)
+    for path in (definition, report / "StaticResources"):
+        clear(path)
+    (definition / "pages").mkdir(parents=True, exist_ok=True)
     write_json(report / "definition.pbir", {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
         "version": "4.0",
@@ -720,15 +912,26 @@ def write_report(base: Path) -> None:
         "$schema": f"{SCHEMA}/versionMetadata/1.0.0/schema.json", "version": "2.0.0"})
     write_json(definition / "report.json", {
         "$schema": f"{SCHEMA}/report/1.0.0/schema.json",
-        "themeCollection": {"baseTheme": {"name": "CY24SU10", "reportVersionAtImport": "5.59",
-                                          "type": "SharedResources"}},
+        "themeCollection": {
+            "baseTheme": {"name": "CY24SU10", "reportVersionAtImport": "5.59", "type": "SharedResources"},
+            "customTheme": {"name": THEME_FILE, "reportVersionAtImport": "5.59",
+                            "type": "RegisteredResources"},
+        },
         "layoutOptimization": "None",
-        "resourcePackages": [{"name": "SharedResources", "type": "SharedResources", "items": [
-            {"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}]}],
+        "resourcePackages": [
+            {"name": "SharedResources", "type": "SharedResources", "items": [
+                {"name": "CY24SU10", "path": "BaseThemes/CY24SU10.json", "type": "BaseTheme"}]},
+            {"name": "RegisteredResources", "type": "RegisteredResources", "items": [
+                {"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"},
+                {"name": LOGO_FILE, "path": LOGO_FILE, "type": "Image"}]},
+        ],
         "settings": {"useStylableVisualContainerHeader": True, "defaultDrillFilterOtherVisuals": True,
                      "allowChangeFilterTypes": True, "useEnhancedTooltips": True},
     })
-    write_json(report / "StaticResources" / "SharedResources" / "BaseThemes" / "CY24SU10.json", THEME)
+    static = report / "StaticResources"
+    write_json(static / "SharedResources" / "BaseThemes" / "CY24SU10.json", BASE_THEME)
+    write_json(static / "RegisteredResources" / THEME_FILE, THEME)
+    shutil.copyfile(ROOT / "assets" / LOGO_FILE, static / "RegisteredResources" / LOGO_FILE)
 
     pages = build_pages()
     write_json(definition / "pages" / "pages.json", {
@@ -738,10 +941,21 @@ def write_report(base: Path) -> None:
         folder = definition / "pages" / p.key
         write_json(folder / "page.json", {
             "$schema": f"{SCHEMA}/page/1.0.0/schema.json", "name": p.key,
-            "displayName": p.title if len(p.title) < 40 else p.title[:39],
-            "displayOption": "FitToPage", "height": H, "width": W})
+            "displayName": p.display, "displayOption": "FitToPage", "height": H, "width": W})
         for v in p.visuals:
             write_json(folder / "visuals" / v["name"] / "visual.json", v)
+
+
+def clear(path: Path) -> None:
+    """Borra los ficheros de una carpeta. Las carpetas vacías que no se puedan borrar
+    (Power BI Desktop las tiene abiertas) se dejan: luego se reutilizan."""
+    if not path.exists():
+        return
+    for item in sorted(path.rglob("*"), key=lambda p: len(p.parts), reverse=True):
+        try:
+            item.unlink() if item.is_file() else item.rmdir()
+        except OSError:
+            pass
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -750,15 +964,16 @@ def write_json(path: Path, data: dict) -> None:
 
 
 def main() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
-    OUT.mkdir()
+    """Regenera el modelo y el informe. Conserva las carpetas .pbi (caché de Desktop)."""
+    OUT.mkdir(exist_ok=True)
     write_json(OUT / f"{NAME}.pbip", {
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/pbip/pbipProperties/1.0.0/schema.json",
         "version": "1.0",
         "artifacts": [{"report": {"path": f"{NAME}.Report"}}],
         "settings": {"enableAutoRecovery": True},
     })
+    model_def = OUT / f"{NAME}.SemanticModel" / "definition"
+    clear(model_def)
     write_model(OUT)
     write_report(OUT)
     (OUT / ".gitignore").write_text("**/.pbi/localSettings.json\n**/.pbi/cache.abf\n", encoding="utf-8")

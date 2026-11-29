@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav04",
   "position": {
-    "x": 858,
-    "y": 140,
+    "x": 24,
+    "y": 104,
     "z": 4000,
-    "width": 414,
-    "height": 100,
+    "width": 400,
+    "height": 96,
     "tabOrder": 4
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Variación cesta %"
+                  "Property": "Coste cesta inicial"
                 }
               },
-              "queryRef": "Medidas.Variación cesta %",
-              "nativeQueryRef": "Variación cesta %"
+              "queryRef": "Medidas.Coste cesta inicial",
+              "nativeQueryRef": "Coste cesta inicial"
             }
           ]
         }

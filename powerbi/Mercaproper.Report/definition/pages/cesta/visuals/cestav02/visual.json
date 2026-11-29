@@ -2,37 +2,44 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cestav02",
   "position": {
-    "x": 10,
-    "y": 140,
+    "x": 24,
+    "y": 676,
     "z": 2000,
-    "width": 414,
-    "height": 100,
+    "width": 92,
+    "height": 36,
     "tabOrder": 2
   },
   "visual": {
-    "visualType": "card",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Coste cesta inicial"
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo-ayuda-excel-color.png"
                 }
-              },
-              "queryRef": "Medidas.Coste cesta inicial",
-              "nativeQueryRef": "Coste cesta inicial"
+              }
             }
-          ]
+          }
         }
-      }
-    },
-    "drillFilterOtherVisuals": true
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ipcv04",
+  "position": {
+    "x": 24,
+    "y": 104,
+    "z": 4000,
+    "width": 1232,
+    "height": 560,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Mes"
+                }
+              },
+              "queryRef": "Calendario.Mes",
+              "nativeQueryRef": "Mes"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Índice de precios"
+                }
+              },
+              "queryRef": "Medidas.Índice de precios",
+              "nativeQueryRef": "Índice de precios"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "IPC alimentos España"
+                }
+              },
+              "queryRef": "Medidas.IPC alimentos España",
+              "nativeQueryRef": "IPC alimentos España"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "IPC alimentos C. Valenciana"
+                }
+              },
+              "queryRef": "Medidas.IPC alimentos C. Valenciana",
+              "nativeQueryRef": "IPC alimentos C. Valenciana"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Índice Mercadona frente a IPC de alimentos'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

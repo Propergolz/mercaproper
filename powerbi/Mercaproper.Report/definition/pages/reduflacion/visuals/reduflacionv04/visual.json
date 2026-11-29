@@ -2,137 +2,38 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "reduflacionv04",
   "position": {
-    "x": 10,
-    "y": 140,
+    "x": 24,
+    "y": 676,
     "z": 4000,
-    "width": 1260,
-    "height": 250,
+    "width": 92,
+    "height": 36,
     "tabOrder": 4
   },
   "visual": {
-    "visualType": "tableEx",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "producto"
-                }
-              },
-              "queryRef": "Productos.producto",
-              "nativeQueryRef": "producto"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "fecha"
-                }
-              },
-              "queryRef": "Cambios.fecha",
-              "nativeQueryRef": "fecha"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "cantidad_anterior"
-                }
-              },
-              "queryRef": "Cambios.cantidad_anterior",
-              "nativeQueryRef": "cantidad_anterior"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "cantidad_nueva"
-                }
-              },
-              "queryRef": "Cambios.cantidad_nueva",
-              "nativeQueryRef": "cantidad_nueva"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "precio_anterior"
-                }
-              },
-              "queryRef": "Cambios.precio_anterior",
-              "nativeQueryRef": "precio_anterior"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "precio_nuevo"
-                }
-              },
-              "queryRef": "Cambios.precio_nuevo",
-              "nativeQueryRef": "precio_nuevo"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cambios"
-                    }
-                  },
-                  "Property": "variacion_referencia_pct"
-                }
-              },
-              "queryRef": "Cambios.variacion_referencia_pct",
-              "nativeQueryRef": "variacion_referencia_pct"
-            }
-          ]
-        }
-      }
-    },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
+    "visualType": "image",
+    "objects": {
+      "general": [
         {
           "properties": {
-            "show": {
+            "imageUrl": {
               "expr": {
-                "Literal": {
-                  "Value": "true"
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo-ayuda-excel-color.png"
                 }
               }
-            },
-            "text": {
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
               "expr": {
                 "Literal": {
-                  "Value": "'Casos de reduflación'"
+                  "Value": "'Fit'"
                 }
               }
             }
@@ -140,62 +41,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "soloReduflacion",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Cambios"
-              }
-            },
-            "Property": "reduflacion"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Cambios",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "reduflacion"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "true"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

@@ -58,6 +58,7 @@ def main() -> None:
             "producto": old["producto"],
             "formato_envase": old["formato_envase"],
             "unidad_venta": old["unidad_venta"],
+            "url_imagen": old["url_imagen"],
             "id_categoria": old["id_seccion"],
             "categoria": old["seccion"],
             "id_subcategoria": old["id_categoria"],

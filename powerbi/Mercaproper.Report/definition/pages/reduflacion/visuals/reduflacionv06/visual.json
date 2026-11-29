@@ -2,70 +2,151 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "reduflacionv06",
   "position": {
-    "x": 440,
-    "y": 400,
+    "x": 24,
+    "y": 104,
     "z": 6000,
-    "width": 830,
-    "height": 310,
+    "width": 1232,
+    "height": 250,
     "tabOrder": 6
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Productos"
                     }
                   },
-                  "Property": "Fecha"
+                  "Property": "Imagen"
                 }
               },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Índice de precios"
-                }
-              },
-              "queryRef": "Medidas.Índice de precios",
-              "nativeQueryRef": "Índice de precios"
+              "queryRef": "Productos.Imagen",
+              "nativeQueryRef": "Imagen"
             },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas"
+                      "Entity": "Productos"
                     }
                   },
-                  "Property": "Índice precio por kg-l"
+                  "Property": "Producto"
                 }
               },
-              "queryRef": "Medidas.Índice precio por kg-l",
-              "nativeQueryRef": "Índice precio por kg-l"
+              "queryRef": "Productos.Producto",
+              "nativeQueryRef": "Producto"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Fecha del cambio"
+                }
+              },
+              "queryRef": "Cambios.Fecha del cambio",
+              "nativeQueryRef": "Fecha del cambio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Cantidad antes"
+                }
+              },
+              "queryRef": "Cambios.Cantidad antes",
+              "nativeQueryRef": "Cantidad antes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Cantidad ahora"
+                }
+              },
+              "queryRef": "Cambios.Cantidad ahora",
+              "nativeQueryRef": "Cantidad ahora"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Precio antes"
+                }
+              },
+              "queryRef": "Cambios.Precio antes",
+              "nativeQueryRef": "Precio antes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Precio ahora"
+                }
+              },
+              "queryRef": "Cambios.Precio ahora",
+              "nativeQueryRef": "Precio ahora"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cambios"
+                    }
+                  },
+                  "Property": "Variación precio por kg-l"
+                }
+              },
+              "queryRef": "Cambios.Variación precio por kg-l",
+              "nativeQueryRef": "Variación precio por kg-l"
             }
           ]
         }
       }
     },
     "drillFilterOtherVisuals": true,
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "imageHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "40D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -80,7 +161,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Precio comparable frente a precio por kg/l'"
+                  "Value": "'Casos de reduflación'"
                 }
               }
             }
@@ -88,5 +169,62 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "soloReduflacion",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Cambios"
+              }
+            },
+            "Property": "reduflacion"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "Cambios",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "reduflacion"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

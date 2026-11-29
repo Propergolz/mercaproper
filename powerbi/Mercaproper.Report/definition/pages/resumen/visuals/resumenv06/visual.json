@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "resumenv06",
   "position": {
-    "x": 518,
-    "y": 140,
+    "x": 24,
+    "y": 104,
     "z": 6000,
-    "width": 244,
-    "height": 100,
+    "width": 233,
+    "height": 96,
     "tabOrder": 6
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Productos en catálogo"
+                  "Property": "Índice de precios"
                 }
               },
-              "queryRef": "Medidas.Productos en catálogo",
-              "nativeQueryRef": "Productos en catálogo"
+              "queryRef": "Medidas.Índice de precios",
+              "nativeQueryRef": "Índice de precios"
             }
           ]
         }

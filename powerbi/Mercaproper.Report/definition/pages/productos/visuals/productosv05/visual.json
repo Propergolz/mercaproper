@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "productosv05",
+  "position": {
+    "x": 756,
+    "y": 680,
+    "z": 5000,
+    "width": 500,
+    "height": 30,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "horizontalTextAlignment": "right",
+                "textRuns": [
+                  {
+                    "value": "Datos: tienda.mercadona.es (CP 46001) e INE  ·  ",
+                    "textStyle": {
+                      "fontFamily": "Lato",
+                      "fontSize": "8pt",
+                      "color": "#5B6B64"
+                    }
+                  },
+                  {
+                    "value": "03",
+                    "textStyle": {
+                      "fontFamily": "Montserrat",
+                      "fontSize": "9pt",
+                      "fontWeight": "bold",
+                      "color": "#0A5848"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

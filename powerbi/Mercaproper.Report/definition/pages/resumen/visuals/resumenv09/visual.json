@@ -2,36 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "resumenv09",
   "position": {
-    "x": 10,
-    "y": 250,
+    "x": 771,
+    "y": 104,
     "z": 9000,
-    "width": 1260,
-    "height": 460,
+    "width": 233,
+    "height": 96,
     "tabOrder": 9
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Fecha"
-                }
-              },
-              "queryRef": "Calendario.Fecha",
-              "nativeQueryRef": "Fecha"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -41,52 +23,16 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Índice de precios"
+                  "Property": "Nº cambios"
                 }
               },
-              "queryRef": "Medidas.Índice de precios",
-              "nativeQueryRef": "Índice de precios"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Índice precio por kg-l"
-                }
-              },
-              "queryRef": "Medidas.Índice precio por kg-l",
-              "nativeQueryRef": "Índice precio por kg-l"
+              "queryRef": "Medidas.Nº cambios",
+              "nativeQueryRef": "Nº cambios"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Índice de precios (base 100)'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }

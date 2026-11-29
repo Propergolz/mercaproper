@@ -2,36 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "frecuenciav08",
   "position": {
-    "x": 10,
-    "y": 250,
+    "x": 648,
+    "y": 104,
     "z": 8000,
-    "width": 620,
-    "height": 460,
+    "width": 296,
+    "height": 96,
     "tabOrder": 8
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "card",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Productos"
-                    }
-                  },
-                  "Property": "categoria"
-                }
-              },
-              "queryRef": "Productos.categoria",
-              "nativeQueryRef": "categoria"
-            }
-          ]
-        },
-        "Y": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -41,56 +23,16 @@
                       "Entity": "Medidas"
                     }
                   },
-                  "Property": "Cambios por producto"
+                  "Property": "Productos con cambios"
                 }
               },
-              "queryRef": "Medidas.Cambios por producto",
-              "nativeQueryRef": "Cambios por producto"
+              "queryRef": "Medidas.Productos con cambios",
+              "nativeQueryRef": "Productos con cambios"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Medidas"
-                  }
-                },
-                "Property": "Cambios por producto"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Cambios por producto'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
+    "drillFilterOtherVisuals": true
   }
 }
