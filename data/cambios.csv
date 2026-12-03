@@ -3170,9 +3170,9 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 27559,2026-11-03,False,0.95,0.99,0.04,0.042105,2.88,3.0,0.041667,0.33,0.33,l,subida,False,False,160,False,,9
 28715,2026-11-03,False,10.95,12.2,1.25,0.114155,10.95,12.2,0.114155,1.0,1.0,l,subida,False,False,31,False,,0
 28731,2026-11-03,False,8.95,9.5,0.55,0.061453,12.79,13.57,0.060985,0.7,0.7,l,subida,False,False,33,False,,0
-3238,2026-11-03,True,2.55,2.15,-0.4,-0.156863,2.55,2.15,-0.156863,0.11,0.11,kg,bajada,False,False,2,False,en observación,4
+3238,2026-11-03,True,2.55,2.15,-0.4,-0.156863,2.55,2.15,-0.156863,0.11,0.11,kg,bajada,False,False,2,False,bajada consolidada,4
 3824,2026-11-03,True,1.25,1.55,0.3,0.24,1.25,1.55,0.24,0.17,0.17,kg,subida,False,False,17,False,,6
-5503,2026-11-03,False,2.35,1.95,-0.4,-0.170213,2.35,1.95,-0.170213,1.0,1.0,kg,bajada,False,False,20,False,en observación,5
+5503,2026-11-03,False,2.35,1.95,-0.4,-0.170213,2.35,1.95,-0.170213,1.0,1.0,kg,bajada,False,False,20,False,bajada consolidada,5
 62145,2026-11-03,False,9.95,10.95,1.0,0.100503,11.06,12.17,0.100362,,,kg,subida,False,False,54,False,,5
 66026,2026-11-03,False,5.4,6.96,1.56,0.288889,1.36,1.76,0.294118,3.96,3.96,l,subida,False,False,25,False,,6
 67090,2026-11-03,False,8.82,9.9,1.08,0.122449,1.48,1.67,0.128378,5.94,5.94,l,subida,False,False,5,False,,0
@@ -3208,8 +3208,8 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 8778,2026-11-04,False,6.16,6.56,0.4,0.064935,2.33,2.48,0.064378,2.64,2.64,l,subida,False,False,9,False,,6
 8779,2026-11-04,False,6.16,6.56,0.4,0.064935,2.33,2.48,0.064378,2.64,2.64,l,subida,False,False,9,False,,6
 12157,2026-11-05,False,6.95,6.35,-0.6,-0.086331,34.75,31.75,-0.086331,0.2,0.2,kg,bajada,False,False,9,False,rebaja temporal,5
-13868,2026-11-05,False,3.95,2.95,-1.0,-0.253165,52.67,39.33,-0.253275,0.075,0.075,l,bajada,False,False,162,False,en observación,5
-13869,2026-11-05,False,4.95,3.95,-1.0,-0.20202,66.0,52.67,-0.20197,0.075,0.075,l,bajada,False,False,28,False,en observación,5
+13868,2026-11-05,False,3.95,2.95,-1.0,-0.253165,52.67,39.33,-0.253275,0.075,0.075,l,bajada,False,False,162,False,rebaja temporal,5
+13869,2026-11-05,False,4.95,3.95,-1.0,-0.20202,66.0,52.67,-0.20197,0.075,0.075,l,bajada,False,False,28,False,rebaja temporal,5
 13913,2026-11-05,False,2.5,2.85,0.35,0.14,33.33,38.0,0.140114,0.075,0.075,l,subida,False,False,28,False,,5
 16438,2026-11-05,False,2.1,2.2,0.1,0.047619,1.4,1.47,0.05,1.5,1.5,l,subida,False,False,23,False,,0
 17693,2026-11-05,False,1.7,1.5,-0.2,-0.117647,8.5,7.5,-0.117647,0.2,0.2,l,bajada,False,False,15,False,en observación,0
@@ -3747,3 +3747,80 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 87916,2026-12-02,False,2.0,2.4,0.4,0.2,5.0,6.0,0.2,0.4,0.4,kg,subida,False,False,3,True,,0
 87929,2026-12-02,False,3.45,2.55,-0.9,-0.26087,11.5,8.5,-0.26087,0.3,0.3,kg,bajada,False,False,5,True,en observación,5
 87930,2026-12-02,False,4.0,3.3,-0.7,-0.175,20.0,16.5,-0.175,0.2,0.2,kg,bajada,False,False,5,True,en observación,0
+12764,2026-12-03,False,3.35,3.25,-0.1,-0.029851,4.04,3.92,-0.029703,0.83,0.83,kg,bajada,False,False,190,False,en observación,5
+12846,2026-12-03,False,2.6,2.45,-0.15,-0.057692,13.0,12.25,-0.057692,0.2,0.2,kg,bajada,False,False,190,False,en observación,5
+12879,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,132,False,en observación,0
+13598,2026-12-03,False,1.45,1.4,-0.05,-0.034483,5.8,5.6,-0.034483,0.25,0.25,kg,bajada,False,False,190,False,en observación,0
+13868,2026-12-03,False,2.95,3.95,1.0,0.338983,39.33,52.67,0.339181,0.075,0.075,l,subida,False,False,28,False,,5
+13869,2026-12-03,False,3.95,4.95,1.0,0.253165,52.67,66.0,0.253085,0.075,0.075,l,subida,False,False,28,False,,5
+13917,2026-12-03,False,2.3,2.0,-0.3,-0.130435,5.75,5.0,-0.130435,0.4,0.4,kg,bajada,False,False,49,False,en observación,0
+14352,2026-12-03,False,1.75,1.4,-0.35,-0.2,26.92,21.54,-0.199851,0.065,0.065,kg,bajada,False,False,23,False,en observación,0
+15220,2026-12-03,False,2.1,1.9,-0.2,-0.095238,2.55,2.31,-0.094118,0.822,0.822,kg,bajada,False,False,190,False,en observación,0
+16387,2026-12-03,False,0.95,1.0,0.05,0.052632,6.33,6.67,0.053712,0.15,0.15,kg,subida,False,False,182,False,,0
+17611,2026-12-03,False,6.0,5.0,-1.0,-0.166667,6.0,5.0,-0.166667,1.0,1.0,kg,bajada,False,False,1,False,en observación,0
+17705,2026-12-03,False,1.8,1.6,-0.2,-0.111111,19.57,17.39,-0.111395,0.092,0.092,kg,bajada,False,False,97,False,en observación,0
+17721,2026-12-03,False,5.1,3.9,-1.2,-0.235294,13.78,10.54,-0.235123,0.37,0.37,l,bajada,False,False,63,False,en observación,0
+17724,2026-12-03,False,5.0,3.8,-1.2,-0.24,16.67,12.67,-0.239952,0.3,0.3,l,bajada,False,False,63,False,en observación,0
+18744,2026-12-03,False,1.25,1.0,-0.25,-0.2,13.16,10.53,-0.199848,0.095,0.095,kg,bajada,False,False,23,False,en observación,0
+21509,2026-12-03,False,2.34,2.4,0.06,0.025641,1.56,1.6,0.025641,1.5,1.5,l,subida,False,False,160,False,,0
+21510,2026-12-03,False,0.39,0.4,0.01,0.025641,1.56,1.6,0.025641,0.25,0.25,l,subida,False,False,160,False,,0
+21545,2026-12-03,False,2.85,2.45,-0.4,-0.140351,14.25,12.25,-0.140351,0.2,0.2,l,bajada,False,False,31,False,en observación,5
+21736,2026-12-03,False,3.68,3.84,0.16,0.043478,1.39,1.45,0.043165,2.64,2.64,l,subida,False,False,190,False,,4
+21737,2026-12-03,False,0.46,0.48,0.02,0.043478,1.39,1.45,0.043165,0.33,0.33,l,subida,False,False,190,False,,8
+21738,2026-12-03,False,3.6,3.76,0.16,0.044444,1.36,1.42,0.044118,2.64,2.64,l,subida,False,False,190,False,,6
+21739,2026-12-03,False,0.45,0.47,0.02,0.044444,1.36,1.42,0.044118,0.33,0.33,l,subida,False,False,190,False,,7
+21744,2026-12-03,False,3.84,4.08,0.24,0.0625,1.45,1.55,0.068966,2.64,2.64,l,subida,False,False,190,False,,8
+21745,2026-12-03,False,0.48,0.51,0.03,0.0625,1.45,1.55,0.068966,0.33,0.33,l,subida,False,False,190,False,,1
+21746,2026-12-03,False,3.6,3.72,0.12,0.033333,0.91,0.94,0.032967,3.96,3.96,l,subida,False,False,47,False,,2
+21747,2026-12-03,False,0.3,0.31,0.01,0.033333,0.91,0.94,0.032967,0.33,0.33,l,subida,False,False,47,False,,1
+22693,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+22694,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+22695,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+22696,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+22697,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+3235,2026-12-03,True,2.15,1.95,-0.2,-0.093023,2.15,1.95,-0.093023,0.32,0.32,kg,bajada,False,False,1,False,en observación,2
+3277,2026-12-03,False,4.65,4.35,-0.3,-0.064516,1.55,1.45,-0.064516,3.0,3.0,kg,bajada,False,False,31,False,en observación,5
+33641,2026-12-03,False,0.95,1.0,0.05,0.052632,6.33,6.67,0.053712,0.15,0.15,kg,subida,False,False,190,False,,0
+3485,2026-12-03,False,5.0,4.75,-0.25,-0.05,1.0,0.95,-0.05,5.0,5.0,kg,bajada,False,False,10,False,en observación,5
+3819,2026-12-03,True,3.2,2.95,-0.25,-0.078125,3.2,2.95,-0.078125,0.16,0.16,kg,bajada,False,False,8,False,en observación,7
+44365,2026-12-03,False,3.95,3.55,-0.4,-0.101266,19.75,17.75,-0.101266,0.2,0.2,l,bajada,False,False,190,False,en observación,5
+51072,2026-12-03,False,2.75,2.55,-0.2,-0.072727,11.0,10.2,-0.072727,0.25,0.25,kg,bajada,False,False,190,False,en observación,5
+52170,2026-12-03,False,8.0,7.6,-0.4,-0.05,80.0,76.0,-0.05,0.1,0.1,kg,bajada,False,False,34,False,en observación,0
+52171,2026-12-03,False,5.0,4.6,-0.4,-0.08,50.0,46.0,-0.08,0.1,0.1,kg,bajada,False,False,34,False,en observación,0
+52513,2026-12-03,False,2.3,2.0,-0.3,-0.130435,5.75,5.0,-0.130435,0.4,0.4,kg,bajada,False,False,49,False,en observación,0
+52564,2026-12-03,False,2.95,2.85,-0.1,-0.033898,16.39,15.83,-0.034167,0.18,0.18,kg,bajada,False,False,53,False,en observación,5
+60918,2026-12-03,False,1.95,1.85,-0.1,-0.051282,2.32,2.2,-0.051724,0.84,0.84,kg,bajada,False,False,190,False,en observación,5
+61371,2026-12-03,False,2.1,2.4,0.3,0.142857,11.35,12.97,0.142731,0.185,0.185,kg,subida,False,False,184,False,,0
+61416,2026-12-03,False,1.65,1.6,-0.05,-0.030303,2.2,2.13,-0.031818,0.75,0.75,kg,bajada,False,False,188,False,en observación,0
+63435,2026-12-03,False,2.1,2.55,0.45,0.214286,5.25,6.38,0.215238,0.4,0.4,kg,subida,False,False,190,False,,5
+63474,2026-12-03,False,2.85,2.7,-0.15,-0.052632,5.48,5.19,-0.05292,0.52,0.52,kg,bajada,False,False,190,False,en observación,0
+67701,2026-12-03,False,3.95,3.55,-0.4,-0.101266,19.75,17.75,-0.101266,0.2,0.2,l,bajada,False,False,190,False,en observación,5
+68279,2026-12-03,False,2.95,2.85,-0.1,-0.033898,16.39,15.83,-0.034167,0.18,0.18,kg,bajada,False,False,53,False,en observación,5
+69326,2026-12-03,True,2.2,1.5,-0.7,-0.318182,2.2,1.5,-0.318182,0.36,0.36,kg,bajada,False,False,4,False,en observación,4
+69632,2026-12-03,False,2.6,2.65,0.05,0.019231,13.0,13.25,0.019231,0.2,0.2,kg,subida,False,False,5,True,,5
+69930,2026-12-03,False,1.7,1.0,-0.7,-0.411765,5.67,3.33,-0.412698,0.3,0.3,kg,bajada,False,False,150,False,en observación,0
+72000,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73014,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73252,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73253,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73255,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73256,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73257,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73258,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73259,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73260,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73261,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73262,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73264,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73265,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73266,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73268,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73269,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73270,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73272,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73273,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+73274,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+7879,2026-12-03,False,1.9,1.8,-0.1,-0.052632,2.53,2.4,-0.051383,0.75,0.75,kg,bajada,False,False,188,False,en observación,0
+8179,2026-12-03,False,2.3,2.0,-0.3,-0.130435,5.75,5.0,-0.130435,0.4,0.4,kg,bajada,False,False,49,False,en observación,0
+86414,2026-12-03,False,3.9,3.6,-0.3,-0.076923,3.9,3.6,-0.076923,1.0,1.0,ud,bajada,False,False,190,False,en observación,0
+87916,2026-12-03,False,2.4,2.0,-0.4,-0.166667,6.0,5.0,-0.166667,0.4,0.4,kg,bajada,False,False,1,False,en observación,0
