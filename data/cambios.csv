@@ -3236,9 +3236,9 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 81204.3,2026-11-05,True,12.95,11.95,-1.0,-0.07722,12.95,11.95,-0.07722,1.48,1.48,kg,bajada,False,False,1,False,rebaja temporal,9
 81204.4,2026-11-05,True,12.95,11.95,-1.0,-0.07722,12.95,11.95,-0.07722,1.48,1.48,kg,bajada,False,False,1,False,rebaja temporal,9
 11556,2026-11-06,False,16.75,18.95,2.2,0.131343,0.35,0.39,0.114286,48.0,48.0,ud,subida,False,False,29,False,,5
-24568,2026-11-06,False,1.8,1.7,-0.1,-0.055556,15.65,14.78,-0.055591,0.115,0.115,kg,bajada,False,False,70,False,en observación,0
-30501,2026-11-06,False,4.13,3.53,-0.6,-0.145278,2.75,2.35,-0.145455,1.5,1.5,kg,bajada,False,False,13,True,en observación,3
-35286,2026-11-06,False,4.67,4.35,-0.32,-0.068522,5.7,5.3,-0.070175,0.82,0.82,kg,bajada,False,False,134,False,en observación,5
+24568,2026-11-06,False,1.8,1.7,-0.1,-0.055556,15.65,14.78,-0.055591,0.115,0.115,kg,bajada,False,False,70,False,bajada consolidada,0
+30501,2026-11-06,False,4.13,3.53,-0.6,-0.145278,2.75,2.35,-0.145455,1.5,1.5,kg,bajada,False,False,13,True,bajada consolidada,3
+35286,2026-11-06,False,4.67,4.35,-0.32,-0.068522,5.7,5.3,-0.070175,0.82,0.82,kg,bajada,False,False,134,False,bajada consolidada,5
 35390,2026-11-06,False,16.75,18.95,2.2,0.131343,0.29,0.33,0.137931,58.0,58.0,ud,subida,False,False,29,False,,5
 35391,2026-11-06,False,16.75,18.95,2.2,0.131343,0.31,0.35,0.129032,54.0,54.0,ud,subida,False,False,29,False,,5
 35504,2026-11-06,False,0.95,1.0,0.05,0.052632,0.48,0.5,0.041667,2.0,2.0,kg,subida,False,False,163,False,,0
