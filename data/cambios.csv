@@ -3323,7 +3323,7 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 26990,2026-11-12,False,1.65,1.69,0.04,0.024242,0.83,0.85,0.024096,2.0,2.0,l,subida,False,False,17,False,,9
 27845,2026-11-12,False,0.65,0.69,0.04,0.061538,1.97,2.09,0.060914,0.33,0.33,l,subida,False,False,45,False,,9
 28176,2026-11-12,False,4.88,5.2,0.32,0.065574,1.85,1.97,0.064865,2.64,2.64,l,subida,False,False,45,False,,0
-35588,2026-11-12,False,5.3,4.9,-0.4,-0.075472,21.2,19.6,-0.075472,0.25,0.25,kg,bajada,False,False,169,False,en observación,0
+35588,2026-11-12,False,5.3,4.9,-0.4,-0.075472,21.2,19.6,-0.075472,0.25,0.25,kg,bajada,False,False,169,False,bajada consolidada,0
 81100.1,2026-11-12,False,0.99,1.19,0.2,0.20202,4.95,5.95,0.20202,0.2,0.2,kg,subida,False,False,3,True,,9
 81100.2,2026-11-12,False,0.99,1.19,0.2,0.20202,4.95,5.95,0.20202,0.2,0.2,kg,subida,False,False,3,True,,9
 81661.1,2026-11-12,False,0.99,1.39,0.4,0.40404,4.95,6.95,0.40404,0.2,0.2,kg,subida,False,False,3,True,,9
@@ -3925,7 +3925,7 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 12157,2026-12-11,False,6.95,6.35,-0.6,-0.086331,34.75,31.75,-0.086331,0.2,0.2,kg,bajada,False,False,18,False,en observación,5
 15977,2026-12-11,False,6.0,5.5,-0.5,-0.083333,4.0,3.67,-0.0825,1.5,1.5,kg,bajada,False,False,198,False,en observación,0
 15979,2026-12-11,False,24.5,23.5,-1.0,-0.040816,2.45,2.35,-0.040816,10.0,10.0,kg,bajada,False,False,170,False,en observación,0
-17611,2026-12-11,False,6.0,5.0,-1.0,-0.166667,6.0,5.0,-0.166667,1.0,1.0,kg,bajada,False,False,1,False,en observación,0
+17611,2026-12-11,False,6.0,5.0,-1.0,-0.166667,6.0,5.0,-0.166667,1.0,1.0,kg,bajada,False,False,1,False,rebaja temporal,0
 17640,2026-12-11,False,1.15,1.25,0.1,0.086957,2.3,2.5,0.086957,0.5,0.5,kg,subida,False,False,45,False,,5
 23204,2026-12-11,False,6.75,6.4,-0.35,-0.051852,1.69,1.6,-0.053254,4.0,4.0,kg,bajada,False,False,198,False,en observación,0
 23207,2026-12-11,False,6.0,5.5,-0.5,-0.083333,4.0,3.67,-0.0825,1.5,1.5,kg,bajada,False,False,198,False,en observación,0
@@ -3939,6 +3939,11 @@ id_producto,fecha,peso_variable,precio_anterior,precio_nuevo,diferencia,variacio
 6371,2026-12-11,False,1.15,1.25,0.1,0.086957,2.3,2.5,0.086957,0.5,0.5,kg,subida,False,False,45,False,,5
 86117,2026-12-11,False,6.3,5.52,-0.78,-0.12381,5.25,4.6,-0.12381,1.2,1.2,l,bajada,False,False,102,False,en observación,2
 86118,2026-12-11,False,1.1,0.99,-0.11,-0.1,5.5,4.95,-0.1,0.2,0.2,l,bajada,False,False,102,False,en observación,9
-87916,2026-12-11,False,2.4,2.0,-0.4,-0.166667,6.0,5.0,-0.166667,0.4,0.4,kg,bajada,False,False,1,False,en observación,0
+87916,2026-12-11,False,2.4,2.0,-0.4,-0.166667,6.0,5.0,-0.166667,0.4,0.4,kg,bajada,False,False,1,False,rebaja temporal,0
 87929,2026-12-11,False,3.9,3.0,-0.9,-0.230769,13.0,10.0,-0.230769,0.3,0.3,kg,bajada,False,False,1,False,en observación,0
 87930,2026-12-11,False,4.4,3.6,-0.8,-0.181818,22.0,18.0,-0.181818,0.2,0.2,kg,bajada,False,False,1,False,en observación,0
+17611,2026-12-12,False,5.0,6.0,1.0,0.2,5.0,6.0,0.2,1.0,1.0,kg,subida,False,False,1,False,,0
+3715,2026-12-12,False,2.5,6.0,3.5,1.4,5.0,12.0,1.4,0.5,0.5,kg,subida,False,False,10,True,,0
+62320,2026-12-12,False,11.68,9.29,-2.39,-0.204623,16.33,13.0,-0.203919,0.715,0.715,kg,bajada,False,False,199,False,en observación,9
+68029,2026-12-12,False,1.85,1.95,0.1,0.054054,5.14,5.42,0.054475,0.36,0.36,kg,subida,False,False,14,False,,5
+87916,2026-12-12,False,2.0,2.4,0.4,0.2,5.0,6.0,0.2,0.4,0.4,kg,subida,False,False,1,False,,0
