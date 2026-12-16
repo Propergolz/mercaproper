@@ -1,5 +1,4 @@
 fecha,ambito,serie,indice
-2016-11-01,Comunitat Valenciana,IPC294168,69.568
 2016-12-01,Comunitat Valenciana,IPC294168,69.98
 2017-01-01,Comunitat Valenciana,IPC294168,70.464
 2017-02-01,Comunitat Valenciana,IPC294168,70.494
@@ -119,7 +118,7 @@ fecha,ambito,serie,indice
 2026-08-01,Comunitat Valenciana,IPC294168,101.175
 2026-09-01,Comunitat Valenciana,IPC294168,101.523
 2026-10-01,Comunitat Valenciana,IPC294168,102.87
-2016-11-01,Nacional,IPC290755,69.642
+2026-11-01,Comunitat Valenciana,IPC294168,102.827
 2016-12-01,Nacional,IPC290755,69.958
 2017-01-01,Nacional,IPC290755,70.464
 2017-02-01,Nacional,IPC290755,70.572
@@ -239,3 +238,4 @@ fecha,ambito,serie,indice
 2026-08-01,Nacional,IPC290755,101.71
 2026-09-01,Nacional,IPC290755,101.934
 2026-10-01,Nacional,IPC290755,103.154
+2026-11-01,Nacional,IPC290755,103.188
